@@ -203,18 +203,22 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
     </div>
     <section class="kpis" id="kpis" aria-label="Summary"></section>
 
-    <section id="advice"><div class="sec-head"><div class="st"><em>01</em>Advice for the Toolkit Guide</div>
+    <section id="prompt"><div class="sec-head"><div class="st"><em>01</em>One prompt to apply the advice</div>
+      <div class="cap">Open Claude Code in the ViZKiD-Cortex folder, paste this, and it applies the advice below on this PC. It is rebuilt from today's advice on every visit.</div></div>
+      <div class="cmd"><pre id="pr" style="white-space:pre-wrap">loading…</pre><button type="button" id="prc">Copy</button></div></section>
+
+    <section id="advice"><div class="sec-head"><div class="st"><em>02</em>Advice for the Toolkit Guide</div>
       <div class="cap">Agent 03 compares the news with what Agent 02 recorded. These are prompts to check, not changes made for you.</div></div>
       <ul class="list" id="adv"></ul><p class="empty" id="advE">nothing to act on today</p></section>
 
-    <section id="news"><div class="sec-head"><div class="st"><em>02</em>Latest updates</div>
+    <section id="news"><div class="sec-head"><div class="st"><em>03</em>Latest updates</div>
       <div class="cap">Newest first. Only official sources. General web feeds show only items that mention AI.</div></div>
       <div class="flt" id="flt"></div><ul class="list" id="items"></ul><p class="empty" id="itemsE">no updates match</p></section>
 
-    <section id="catalogs"><div class="sec-head"><div class="st"><em>03</em>Official catalogs</div>
+    <section id="catalogs"><div class="sec-head"><div class="st"><em>04</em>Official catalogs</div>
       <div class="cap">What exists upstream compared with what you have installed.</div></div><div id="cats"></div></section>
 
-    <section id="sources"><div class="sec-head"><div class="st"><em>04</em>Sources checked</div></div>
+    <section id="sources"><div class="sec-head"><div class="st"><em>05</em>Sources checked</div></div>
       <div class="card tw"><table><thead><tr><th>Source</th><th>Group</th><th>Status</th><th>Items</th></tr></thead><tbody id="src"></tbody></table></div></section>
 
     <footer>Maintained by Agent 03. Sources are listed in agent-03/sources.json. Advice is generated from news-data.json and toolkit-data.json; run <code>/agent-03</code> in Claude Code for a reviewed version.</footer>
@@ -222,7 +226,7 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
 </div>
 <script>
 var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
-var NAV=[["Overview","top"],["Advice","advice"],["Latest updates","news"],["Official catalogs","catalogs"],["Sources","sources"]];
+var NAV=[["Overview","top"],["One prompt","prompt"],["Advice","advice"],["Latest updates","news"],["Official catalogs","catalogs"],["Sources","sources"]];
 document.getElementById("nav").innerHTML=NAV.map(function(n,i){return '<a href="#'+n[1]+'"'+(i===0?' class="on"':"")+'><i>'+(i?"0"+i:"··")+'</i>'+n[0]+'</a>'}).join("");
 var KIND={update:["update","k"],review:["check","dup"],outdated:["outdated","rd"],add:["add","on"],replace:["replace","pk"],remove:["remove","rd"]};
 var group="All",query="",D=null;
@@ -233,8 +237,15 @@ function items(){
     return '<li class="card item"><div class="m">'+esc(i.date)+' · '+esc(i.label)+(i.breaking?' · <span class="pill dup">may affect you</span>':"")+'</div><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a>'+(i.summary&&i.summary!==i.title?'<p>'+esc(i.summary)+'</p>':"")+'</li>'}).join("");
   document.getElementById("itemsE").style.display=l.length?"none":"block";
 }
+function prompt(d){
+  if(!d.advice.length)return "Agent 03 has no advice today. Nothing to apply.";
+  return "In D:\\wamp\\www\\AI_Build\\ViZKiD-Cortex, apply Agent 03's advice for my toolkit (generated "+d.generated_at.slice(0,10)+"). Follow CLAUDE.md.\n\nFor each item: open its link, confirm it against the official page (never from memory), and skip it if it does not hold up.\n\n"+
+  d.advice.map(function(a,i){return (i+1)+". ["+a.kind+"] "+a.title+" ("+a.target+")\n   Why: "+a.why+"\n   Source: "+a.evidence.map(function(e){return e[1]}).join(" ")}).join("\n")+
+  "\n\nRules: on this PC, run the update or install commands for update and add items, and tell me before removing or replacing anything. Then add curated purposes, categories and checks to agent-02/curated.json, run agent-02/run-daily.ps1 and agent-03/run-daily.ps1, and report what changed and what you could not verify.";
+}
 function render(d){
   D=d;
+  document.getElementById("pr").textContent=prompt(d);
   var kpi=function(l,v,s,c){return '<div class="card kpi" style="--c:'+c+'"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'};
   var bad=d.sources.filter(function(s){return s.status!=="ok"}).length;
   document.getElementById("kpis").innerHTML=kpi("Advice",d.counts.advice,"for the guide","255,43,214")+kpi("New today",d.counts.new_today,"of "+d.counts.items+" kept","0,240,255")+
@@ -255,6 +266,7 @@ function render(d){
   var groupOf={};d.items.forEach(function(i){groupOf[i.source]=i.group});
   document.getElementById("src").innerHTML=d.sources.map(function(s){return '<tr><td>'+esc(s.label)+'</td><td>'+esc(groupOf[s.id]||"")+'</td><td><span class="pill '+(s.status==="ok"?"on":"dup")+'">'+esc(s.status)+'</span></td><td>'+(s.count==null?"":s.count)+'</td></tr>'}).join("");
 }
+document.getElementById("prc").addEventListener("click",function(){var b=this;navigator.clipboard.writeText(document.getElementById("pr").textContent).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});
 document.getElementById("q").addEventListener("input",function(e){query=e.target.value.trim().toLowerCase();if(D)items()});
 fetch("news-data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
  .catch(function(err){document.getElementById("kpis").innerHTML='<div class="card kpi" style="--c:255,43,94"><div class="l">Error</div><div class="s">Could not load news-data.json ('+esc(err.message)+'). Open this page from the site, not from a file.</div></div>'});
