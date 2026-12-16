@@ -15,6 +15,7 @@ try {
         git commit -m "Agent 03: frontend AI news ($stamp)"
         git push origin main
     }
+    try { powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'notify.ps1') } catch { }
     if ($generatorFailed) { exit 1 }
 }
 finally {

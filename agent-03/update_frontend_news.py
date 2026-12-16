@@ -117,11 +117,13 @@ def advise(items, cats, tk, cur, now):
                 why="Advice such as editor choice ages quickly. Re-check the sources and update the reviewed date.", evidence=r["sources"][:2])
 
     terms = {p["name"] for p in tk.get("plugins", [])} | {m["name"] for m in tk.get("mcp", [])} | {d["name"] for d in tk.get("dependencies", [])}
-    terms |= {"claude mcp add", "npx skills", "/plugin", "winget", "Claude Code"}
+    terms |= {"claude mcp add", "npx skills", "/plugin", "winget"}
     for it in items:
-        if not it["breaking"]:
+        text = f"{it['title']} {it['summary']}"
+        # Release notes of Claude Code are scanned in full; everything else must say it in the title.
+        if not BREAKING.search(text if it["group"] == "Claude Code" else it["title"]):
             continue
-        hit = [t for t in terms if len(t) > 5 and re.search(re.escape(t.split(" (")[0]), f"{it['title']} {it['summary']}", re.I)]
+        hit = [t for t in terms if len(t) > 5 and re.search(re.escape(t.split(" (")[0]), text, re.I)]
         if hit and (now.date() - datetime.strptime(it["date"], "%Y-%m-%d").date()).days <= 14:
             add(kind="review", target=", ".join(sorted(hit)[:3]), title=it["title"],
                 why="A recent notice mentions a removal, rename or deprecation near something the guide covers. It may not affect the guide; read it and check the wording.",

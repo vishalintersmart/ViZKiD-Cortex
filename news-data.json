@@ -1105,30 +1105,6 @@
    ]
   },
   {
-   "kind": "review",
-   "target": "Antigravity",
-   "title": "antigravity: Move MCP config to plugin root (#147)",
-   "why": "A recent notice mentions a removal, rename or deprecation near something the guide covers. It may not affect the guide; read it and check the wording.",
-   "evidence": [
-    [
-     "Figma MCP guide",
-     "https://github.com/figma/mcp-server-guide/commit/68e6bc05f47ab860cb320d422a264e9a119f7c81"
-    ]
-   ]
-  },
-  {
-   "kind": "review",
-   "target": "chrome-devtools (and -mobile)",
-   "title": "chrome-devtools-mcp: v1.16.0",
-   "why": "A recent notice mentions a removal, rename or deprecation near something the guide covers. It may not affect the guide; read it and check the wording.",
-   "evidence": [
-    [
-     "Chrome DevTools MCP releases",
-     "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.16.0"
-    ]
-   ]
-  },
-  {
    "kind": "update",
    "target": "vercel-labs/agent-skills",
    "title": "1 new change(s) in vercel-labs/agent-skills",
@@ -1157,7 +1133,7 @@
  "counts": {
   "items": 68,
   "new_today": 0,
-  "advice": 5
+  "advice": 3
  },
- "generated_at": "2026-12-17T00:04+05:30"
+ "generated_at": "2026-12-17T00:08+05:30"
 }
