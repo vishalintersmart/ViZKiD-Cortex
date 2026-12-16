@@ -1,12 +1,14 @@
 ---
 description: Run Agent 03 (frontend AI news), then review its advice for the Toolkit Guide
-allowed-tools: Bash(pwsh:*), Bash(python:*), Bash(git:*), Read, Edit, WebFetch
+allowed-tools: Bash(pwsh:*), Bash(python:*), Bash(git:*), Read, Grep, Edit, WebFetch
 ---
 Run Agent 03 and report what matters for the Toolkit Guide.
 
 1. Run `pwsh -NoProfile -File agent-03/run-daily.ps1`. It pulls, collects the official sources, writes `news-data.json`, and pushes if anything changed. If it fails, show the error and stop.
-2. Read `news-data.json` (`advice`, then `items` first seen today) and `toolkit-data.json`.
-3. For each advice entry, open its evidence link and confirm it against the official page. Never rely on memory (project rule 2). Drop entries that do not hold up.
+2. Do not read `news-data.json` or `toolkit-data.json` whole (about 25k tokens). Print only what is needed:
+   `python -X utf8 -c "import json;n=json.load(open('news-data.json',encoding='utf-8'));print(json.dumps(n['advice'],indent=1,ensure_ascii=False));[print(i['date'],i['label'],i['title'],i['url']) for i in [x for x in n['items'] if x['first_seen']==n['generated_at'][:10]][:5]]"`
+   If the guide needs a closer look at one skill, plugin or MCP server, search `toolkit-data.json` for that name with Grep instead of reading the file.
+3. For each advice entry (not the other items), open its evidence link and confirm it against the official page. Never rely on memory (project rule 2). Drop entries that do not hold up.
 4. Reply in plain words, three short lists: **Outdated or needs a check**, **Remove or replace**, **Worth adding** (with a one-line purpose and category, as `agent-02/curated.json` expects). Add today's top 3 updates for frontend work. If nothing needs action, say so.
 5. Change nothing in `agent-02/curated.json` or the guide until the user agrees. When they do, follow the rules in CLAUDE.md (curated purpose, `checks` entry, syntax check, browser test) and rerun `agent-02/run-daily.ps1`.
 
