@@ -1,0 +1,27 @@
+{
+ "_about": "Official sources only. type: atom or rss feed. ai_only: keep only items that mention AI, agents, MCP or Claude (for general web feeds). toolkit_source: matches a skills source in toolkit-data.json so new commits become an update advice.",
+ "feeds": [
+  {"id": "claude-code", "label": "Claude Code releases", "url": "https://github.com/anthropics/claude-code/releases.atom", "group": "Claude Code", "limit": 12},
+  {"id": "mcp-spec", "label": "Model Context Protocol releases", "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom", "group": "MCP", "limit": 6},
+  {"id": "chrome-devtools-mcp", "label": "Chrome DevTools MCP releases", "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases.atom", "group": "MCP", "limit": 5},
+  {"id": "playwright-mcp", "label": "Playwright MCP releases", "url": "https://github.com/microsoft/playwright-mcp/releases.atom", "group": "MCP", "limit": 5},
+  {"id": "figma-mcp", "label": "Figma MCP guide", "url": "https://github.com/figma/mcp-server-guide/commits/main.atom", "group": "MCP", "limit": 5},
+  {"id": "anthropic-skills", "label": "anthropics/skills", "url": "https://github.com/anthropics/skills/commits/main.atom", "group": "Skills and plugins", "limit": 8},
+  {"id": "anthropic-plugins", "label": "anthropics/claude-plugins-official", "url": "https://github.com/anthropics/claude-plugins-official/commits/main.atom", "group": "Skills and plugins", "limit": 8},
+  {"id": "vercel-skills", "label": "vercel-labs/agent-skills", "url": "https://github.com/vercel-labs/agent-skills/commits/main.atom", "group": "Skills and plugins", "limit": 6, "toolkit_source": "vercel-labs/agent-skills"},
+  {"id": "emil-skills", "label": "emilkowalski/skills", "url": "https://github.com/emilkowalski/skills/commits/main.atom", "group": "Skills and plugins", "limit": 6, "toolkit_source": "emilkowalski/skills"},
+  {"id": "chrome-blog", "label": "Chrome for Developers", "url": "https://developer.chrome.com/static/blog/feed.xml", "group": "Web platform", "ai_only": true, "limit": 8},
+  {"id": "webdev", "label": "web.dev", "url": "https://web.dev/static/blog/feed.xml", "group": "Web platform", "ai_only": true, "limit": 8},
+  {"id": "mdn-blog", "label": "MDN blog", "url": "https://developer.mozilla.org/en-US/blog/rss.xml", "group": "Web platform", "ai_only": true, "limit": 8},
+  {"id": "react-blog", "label": "React blog", "url": "https://react.dev/rss.xml", "group": "Frameworks", "ai_only": true, "limit": 8},
+  {"id": "nextjs-blog", "label": "Next.js blog", "url": "https://nextjs.org/feed.xml", "group": "Frameworks", "ai_only": true, "limit": 8},
+  {"id": "vercel-blog", "label": "Vercel", "url": "https://vercel.com/atom", "group": "Frameworks", "ai_only": true, "limit": 8},
+  {"id": "tailwind-blog", "label": "Tailwind CSS", "url": "https://tailwindcss.com/feeds/feed.xml", "group": "Frameworks", "ai_only": true, "limit": 8},
+  {"id": "shadcn", "label": "shadcn/ui releases", "url": "https://github.com/shadcn-ui/ui/releases.atom", "group": "Frameworks", "ai_only": true, "limit": 8}
+ ],
+ "catalogs": [
+  {"label": "Official Anthropic skills", "repo": "anthropics/skills", "path": "skills", "official": true},
+  {"label": "Official Anthropic plugins", "repo": "anthropics/claude-plugins-official", "path": "plugins", "official": true},
+  {"label": "Vercel agent skills", "repo": "vercel-labs/agent-skills", "path": "skills", "official": false}
+ ]
+}

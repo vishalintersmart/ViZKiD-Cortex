@@ -1,7 +1,7 @@
 {
   "system": {
     "name": "Agent Web",
-    "updated_at": "2026-12-16T17:27:59Z"
+    "updated_at": "2026-12-16T18:06:55Z"
   },
   "hub": {
     "name": "Orchestrator",
@@ -45,13 +45,18 @@
     {
       "id": "a3",
       "name": "Agent 03",
-      "role": "Role to be defined",
+      "role": "Frontend AI news and advisor",
       "status": "idle",
       "task": null,
-      "tags": [],
-      "last_active": null,
-      "tasks_done": 0,
-      "tasks_total": 0
+      "tags": [
+        "frontend-news",
+        "advice",
+        "9:45 IST"
+      ],
+      "last_active": "2026-12-16T18:06:55Z",
+      "tasks_done": 2,
+      "tasks_total": 4,
+      "source": "news"
     },
     {
       "id": "a4",

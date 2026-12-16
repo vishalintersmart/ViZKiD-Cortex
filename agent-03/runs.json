@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2026-12-16",
+  "at": "2026-12-16T23:36+05:30",
+  "status": "success",
+  "new_items": 68,
+  "advice": 5
+ },
+ {
+  "date": "2026-12-16",
+  "at": "2026-12-16T23:36+05:30",
+  "status": "failed",
+  "new_items": 0,
+  "advice": 0,
+  "error": "no source reachable; keeping the previous news file"
+ },
+ {
+  "date": "2026-12-16",
+  "at": "2026-12-16T23:36+05:30",
+  "status": "failed",
+  "new_items": 0,
+  "advice": 0,
+  "error": "no source reachable; keeping the previous news file"
+ },
+ {
+  "date": "2026-12-16",
+  "at": "2026-12-16T23:36+05:30",
+  "status": "success",
+  "new_items": 68,
+  "advice": 5
+ }
+]

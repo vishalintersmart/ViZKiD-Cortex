@@ -1,0 +1,226 @@
+"""Agent 03: collect genuine AI updates that matter to frontend work, then advise Agent 02's toolkit guide.
+Standard library only. Writes news-data.json; never raises past main()."""
+import html, json, re, sys, traceback, urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DATA, RUNS, AGENTS = ROOT / "news-data.json", HERE / "runs.json", ROOT / "agents.json"
+TOOLKIT, CURATED = ROOT / "toolkit-data.json", ROOT / "agent-02" / "curated.json"
+IST = timezone(timedelta(hours=5, minutes=30))
+KEEP_DAYS, MAX_ITEMS = 60, 250
+AI = re.compile(r"\b(ai|llms?|agents?|agentic|mcp|claude|gemini|copilot|skills?|prompt|model context)\b", re.I)
+BREAKING = re.compile(r"\b(deprecat\w*|removed?|breaking|renamed?|sunset\w*|no longer|end of life|migrat\w*)\b", re.I)
+NS = {"a": "http://www.w3.org/2005/Atom"}
+
+
+def load(p, default=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def get(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": "agent-03-frontend-news"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def clean(raw, n=260):
+    t = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", " ", raw or ""))
+    t = re.sub(r"\s+", " ", html.unescape(t)).strip()
+    return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def when(s):
+    s = (s or "").strip()
+    try:
+        d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        from email.utils import parsedate_to_datetime
+        d = parsedate_to_datetime(s)
+    return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+
+
+def parse(xml):
+    """Yield (title, url, date, summary) from an Atom or RSS document."""
+    root = ET.fromstring(xml)
+    for e in root.findall("a:entry", NS):
+        link = e.find("a:link", NS)
+        yield (e.findtext("a:title", "", NS), link.get("href") if link is not None else "",
+               e.findtext("a:updated", "", NS) or e.findtext("a:published", "", NS),
+               e.findtext("a:content", "", NS) or e.findtext("a:summary", "", NS))
+    for e in root.iter("item"):
+        yield (e.findtext("title", ""), e.findtext("link", ""), e.findtext("pubDate", "") or e.findtext("{http://purl.org/dc/elements/1.1/}date", ""),
+               e.findtext("description", ""))
+
+
+def collect_feeds(feeds, now):
+    items, status = [], []
+    for f in feeds:
+        try:
+            got = []
+            for title, url, date, body in parse(get(f["url"])):
+                try:
+                    d = when(date)
+                except Exception:
+                    continue
+                text = f"{title} {clean(body, 600)}"
+                if f.get("ai_only") and not AI.search(text):
+                    continue
+                got.append({"id": f"{f['id']}:{url or title}", "source": f["id"], "group": f["group"], "label": f["label"],
+                            "title": clean(title, 140), "url": url, "date": d.strftime("%Y-%m-%d"),
+                            "summary": clean(body), "breaking": bool(BREAKING.search(text))})
+            got.sort(key=lambda x: x["date"], reverse=True)
+            items += got[: f.get("limit", 8)]
+            status.append({"id": f["id"], "label": f["label"], "status": "ok", "count": len(got)})
+        except Exception as e:
+            status.append({"id": f["id"], "label": f["label"], "status": "unreachable", "error": str(e)[:80]})
+    return items, status
+
+
+def collect_catalogs(cats, installed, old):
+    """List each official catalog and compare with what is installed and with the last run."""
+    out = []
+    for c in cats:
+        try:
+            names = sorted(x["name"] for x in json.loads(get(f"https://api.github.com/repos/{c['repo']}/contents/{c['path']}"))
+                           if x["type"] == "dir")
+        except Exception as e:
+            out.append({**c, "status": "unreachable", "error": str(e)[:80]})
+            continue
+        prev = next((o for o in old if o["repo"] == c["repo"] and o.get("names")), None)
+        have = lambda n: any(i == n or i.endswith("-" + n) or n.endswith("-" + i) for i in installed)
+        out.append({**c, "status": "ok", "names": names, "total": len(names),
+                    "not_installed": [n for n in names if not have(n)],
+                    "new": [n for n in names if prev and n not in prev["names"]]})
+    return out
+
+
+def advise(items, cats, tk, cur, now):
+    adv, add = [], lambda **k: adv.append(k)
+    fr = tk.get("freshness", {})
+    if fr.get("claude_latest") and fr.get("claude_local") and fr["claude_latest"] != fr["claude_local"]:
+        add(kind="update", target="Claude Code", title=f"Claude Code {fr['claude_local']} → {fr['claude_latest']}",
+            why="Your installed version is behind the newest release. Run `claude update`, then read the release notes below for anything the guide should mention.",
+            evidence=[["Claude Code releases", "https://github.com/anthropics/claude-code/releases"]])
+    for c in fr.get("checks", []):
+        if c["status"] == "changed":
+            add(kind="outdated", target=c["label"], title=f"Guide claim no longer found: {c['label']}",
+                why="The official page no longer contains the text the guide relies on. Re-read the page and fix the guide and its check.", evidence=[["Official page", c["url"]]])
+    for r in fr.get("reviewed", []):
+        if r.get("stale"):
+            add(kind="review", target=r["item"], title=f"Judgment call is over 30 days old: {r['item']}",
+                why="Advice such as editor choice ages quickly. Re-check the sources and update the reviewed date.", evidence=r["sources"][:2])
+
+    terms = {p["name"] for p in tk.get("plugins", [])} | {m["name"] for m in tk.get("mcp", [])} | {d["name"] for d in tk.get("dependencies", [])}
+    terms |= {"claude mcp add", "npx skills", "/plugin", "winget", "Claude Code"}
+    for it in items:
+        if not it["breaking"]:
+            continue
+        hit = [t for t in terms if len(t) > 5 and re.search(re.escape(t.split(" (")[0]), f"{it['title']} {it['summary']}", re.I)]
+        if hit and (now.date() - datetime.strptime(it["date"], "%Y-%m-%d").date()).days <= 14:
+            add(kind="review", target=", ".join(sorted(hit)[:3]), title=it["title"],
+                why="A recent notice mentions a removal, rename or deprecation near something the guide covers. It may not affect the guide; read it and check the wording.",
+                evidence=[[it["label"], it["url"]]])
+
+    installed_src = {g["source"]: g for g in tk.get("skills", [])}
+    for sid, g in {f["toolkit_source"]: f for f in cur.get("_feeds", []) if f.get("toolkit_source")}.items():
+        recent = [i for i in items if i["source"] == g["id"] and (now.date() - datetime.strptime(i["date"], "%Y-%m-%d").date()).days <= 7]
+        if recent and sid in installed_src:
+            add(kind="update", target=sid, title=f"{len(recent)} new change(s) in {sid}",
+                why=f"You use {len(installed_src[sid]['skills'])} skills from here. Refresh with `{installed_src[sid]['command']}` and check the guide's purpose lines.",
+                evidence=[[recent[0]["title"], recent[0]["url"]]])
+
+    skills = {s["name"]: g["source"] for g in tk.get("skills", []) for s in g["skills"]}
+    for c in cats:
+        if c.get("status") != "ok":
+            continue
+        for n in c["new"]:
+            add(kind="add", target=n, title=f"New in {c['repo']}: {n}",
+                why="Appeared in the official catalog since the last run. Read its description; if it helps frontend work, add it with a curated purpose and category.",
+                evidence=[[c["repo"], f"https://github.com/{c['repo']}/tree/HEAD/{c['path']}/{n}"]])
+        if c["official"]:
+            for n in c["names"]:
+                for have, src in skills.items():
+                    if (have == n or have.endswith("-" + n)) and not src.startswith("anthropics/") and src != "No recorded source":
+                        add(kind="replace", target=have, title=f"Official version of {have} exists",
+                            why=f"{c['repo']} ships `{n}`, and your copy comes from {src}. Compare them; keep the official one if it covers the same job.",
+                            evidence=[[c["repo"], f"https://github.com/{c['repo']}/tree/HEAD/{c['path']}/{n}"]])
+    seen = set()
+    return [a for a in adv if not (a["title"] in seen or seen.add(a["title"]))]
+
+
+def update_agent(now, status, new=0, adv=0, error=None):
+    runs = (load(RUNS, []) or [])
+    runs.insert(0, {"date": now.strftime("%Y-%m-%d"), "at": now.isoformat(timespec="minutes"), "status": status,
+                    "new_items": new, "advice": adv, **({"error": error[:200]} if error else {})})
+    runs = runs[:60]
+    RUNS.write_text(json.dumps(runs, indent=1) + "\n", encoding="utf-8")
+    ag = load(AGENTS, {}) or {}
+    utc = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for x in ag.get("agents", []):
+        if x.get("id") == "a3":
+            x.update({"name": "Agent 03", "role": "Frontend AI news and advisor", "source": "news",
+                      "status": "idle" if status == "success" else "error",
+                      "task": None if status == "success" else "Last run failed: " + (error or "")[:80],
+                      "tags": ["frontend-news", "advice", "9:45 IST"], "last_active": utc,
+                      "tasks_done": sum(1 for r in runs if r["status"] == "success"), "tasks_total": len(runs)})
+    ag.setdefault("system", {})["updated_at"] = utc
+    AGENTS.write_text(json.dumps(ag, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def main():
+    now = datetime.now(IST)
+    src = load(HERE / "sources.json")
+    tk, cur = load(TOOLKIT, {}) or {}, load(CURATED, {}) or {}
+    old = load(DATA, {}) or {}
+    fresh, status = collect_feeds(src["feeds"], now)
+    if not any(s["status"] == "ok" for s in status):
+        raise RuntimeError("no source reachable; keeping the previous news file")
+    cutoff = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+    first = {i["id"]: i.get("first_seen", i["date"]) for i in old.get("items", [])}
+    merged = {i["id"]: i for i in old.get("items", [])}
+    # a source that failed today keeps its old items; one that worked is replaced by today's pick
+    ok = {s["id"] for s in status if s["status"] == "ok"}
+    merged = {k: v for k, v in merged.items() if v["source"] not in ok}
+    for i in fresh:
+        i["first_seen"] = first.get(i["id"], now.strftime("%Y-%m-%d"))
+        merged[i["id"]] = i
+    items = sorted((i for i in merged.values() if i["date"] >= cutoff), key=lambda i: (i["date"], i["id"]), reverse=True)[:MAX_ITEMS]
+    new_today = sum(1 for i in items if i["first_seen"] == now.strftime("%Y-%m-%d"))
+
+    installed = [s["name"] for g in tk.get("skills", []) for s in g["skills"]]
+    cats = collect_catalogs(src["catalogs"], installed, old.get("catalogs", []))
+    for c in cats:  # keep last good snapshot if the API call failed
+        if c["status"] != "ok":
+            prev = next((o for o in old.get("catalogs", []) if o["repo"] == c["repo"]), None)
+            if prev:
+                c.update({k: prev[k] for k in ("names", "total", "not_installed", "new") if k in prev}, status="stale")
+    adv = advise(items, cats, tk, {"_feeds": src["feeds"]}, now) if tk else []
+
+    out = {"sources": status, "items": items, "catalogs": cats, "advice": adv, "toolkit_generated_at": tk.get("generated_at"),
+           "counts": {"items": len(items), "new_today": new_today, "advice": len(adv)}}
+    stable = lambda d: json.dumps({k: v for k, v in d.items() if k != "generated_at"}, sort_keys=True)
+    out["generated_at"] = now.isoformat(timespec="minutes")
+    DATA.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    update_agent(now, "success", new_today, len(adv))
+    bad = [s["label"] for s in status if s["status"] != "ok"]
+    if bad:
+        print("unreachable sources:", "; ".join(bad))
+    print(f"ok: items={len(items)} new_today={new_today} advice={len(adv)} unchanged={bool(old) and stable(old) == stable(out)}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        traceback.print_exc()
+        try:
+            update_agent(datetime.now(IST), "failed", error=str(e))
+        except Exception:
+            pass
+        sys.exit(1)
