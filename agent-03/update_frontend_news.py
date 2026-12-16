@@ -13,6 +13,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 KEEP_DAYS, MAX_ITEMS = 60, 250
 AI = re.compile(r"\b(ai|llms?|agents?|agentic|mcp|claude|gemini|copilot|skills?|prompt|model context)\b", re.I)
 BREAKING = re.compile(r"\b(deprecat\w*|removed?|breaking|renamed?|sunset\w*|no longer|end of life|migrat\w*)\b", re.I)
+NOISE = re.compile(r"^(merge|revert|chore|docs?|ci|test|style|build|bump)\b|readme|banner|badge|\bimages?\b|\bicons?\b|typo|lint|format|directory review|hidden characters|\bbump\b|\bcidr\b", re.I)
 NS = {"a": "http://www.w3.org/2005/Atom"}
 
 
@@ -69,7 +70,9 @@ def collect_feeds(feeds, now):
                 except Exception:
                     continue
                 text = f"{title} {clean(body, 600)}"
-                if f.get("ai_only") and not AI.search(text):
+                if f.get("ai_only") and not AI.search(clean(title)):
+                    continue
+                if f.get("commits") and NOISE.search(clean(title)):
                     continue
                 got.append({"id": f"{f['id']}:{url or title}", "source": f["id"], "group": f["group"], "label": f["label"],
                             "title": clean(title, 140), "url": url, "date": d.strftime("%Y-%m-%d"),
@@ -188,7 +191,8 @@ def main():
     merged = {i["id"]: i for i in old.get("items", [])}
     # a source that failed today keeps its old items; one that worked is replaced by today's pick
     ok = {s["id"] for s in status if s["status"] == "ok"}
-    merged = {k: v for k, v in merged.items() if v["source"] not in ok}
+    known = {f["id"] for f in src["feeds"]}  # also drops items of sources removed from sources.json
+    merged = {k: v for k, v in merged.items() if v["source"] in known and v["source"] not in ok}
     for i in fresh:
         i["first_seen"] = first.get(i["id"], now.strftime("%Y-%m-%d"))
         merged[i["id"]] = i

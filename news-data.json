@@ -28,7 +28,7 @@
    "id": "figma-mcp",
    "label": "Figma MCP guide",
    "status": "ok",
-   "count": 20
+   "count": 15
   },
   {
    "id": "anthropic-skills",
@@ -37,28 +37,22 @@
    "count": 20
   },
   {
-   "id": "anthropic-plugins",
-   "label": "anthropics/claude-plugins-official",
-   "status": "ok",
-   "count": 20
-  },
-  {
    "id": "vercel-skills",
    "label": "vercel-labs/agent-skills",
    "status": "ok",
-   "count": 20
+   "count": 14
   },
   {
    "id": "emil-skills",
    "label": "emilkowalski/skills",
    "status": "ok",
-   "count": 20
+   "count": 9
   },
   {
    "id": "chrome-blog",
    "label": "Chrome for Developers",
    "status": "ok",
-   "count": 6
+   "count": 4
   },
   {
    "id": "webdev",
@@ -70,7 +64,7 @@
    "id": "mdn-blog",
    "label": "MDN blog",
    "status": "ok",
-   "count": 6
+   "count": 4
   },
   {
    "id": "react-blog",
@@ -82,100 +76,22 @@
    "id": "nextjs-blog",
    "label": "Next.js blog",
    "status": "ok",
-   "count": 10
-  },
-  {
-   "id": "vercel-blog",
-   "label": "Vercel",
-   "status": "ok",
-   "count": 39
+   "count": 5
   },
   {
    "id": "tailwind-blog",
    "label": "Tailwind CSS",
    "status": "ok",
-   "count": 1
+   "count": 0
   },
   {
    "id": "shadcn",
    "label": "shadcn/ui releases",
    "status": "ok",
-   "count": 1
+   "count": 0
   }
  ],
  "items": [
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/d7c60cc8e0dc39d0ac3109cb31cbb6dacd177a5d",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Remove hidden characters so the plugin passes directory review",
-   "url": "https://github.com/emilkowalski/skills/commit/d7c60cc8e0dc39d0ac3109cb31cbb6dacd177a5d",
-   "date": "2026-12-16",
-   "summary": "Remove hidden characters so the plugin passes directory review The automated review refused 26190d5 for characters that don't show on screen. PLAN-TEMPLATE.md hid zero-width spaces in front of its inner code fences; a four-backtick outer fence does the same…",
-   "breaking": true,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/7ead17681c1739b1aaa15c775f2e31fff0e9f85b",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Keep the README banner and badge",
-   "url": "https://github.com/emilkowalski/skills/commit/7ead17681c1739b1aaa15c775f2e31fff0e9f85b",
-   "date": "2026-12-16",
-   "summary": "Keep the README banner and badge Matt Pocock's plugin passed the directory review with the same remote README images, so they aren't what the check refuses. Only the icon file needs to go. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/467c9a5a98cf2044a3287796d84b6aa7c78b0391",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Remove every image so the plugin passes directory review",
-   "url": "https://github.com/emilkowalski/skills/commit/467c9a5a98cf2044a3287796d84b6aa7c78b0391",
-   "date": "2026-12-16",
-   "summary": "Remove every image so the plugin passes directory review The automated review still refused 3974db4 for images it can't check. Drop the plugin icon and the README's remote banner and badge images, so the plugin ships with no images at all. Co-Authored-By:…",
-   "breaking": true,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/43685f6e6cd2b74cb9c29ab8495c7f30a40e37d0",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Remove the README's banner and badge images",
-   "url": "https://github.com/emilkowalski/skills/commit/43685f6e6cd2b74cb9c29ab8495c7f30a40e37d0",
-   "date": "2026-12-16",
-   "summary": "Remove the README's banner and badge images The automated review counts text that points to an image. Both were remote images the check can't scan. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-   "breaking": true,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Merge pull request #71 from emilkowalski/remove-hidden-characters",
-   "url": "https://github.com/emilkowalski/skills/commit/2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
-   "date": "2026-12-16",
-   "summary": "Merge pull request #71 from emilkowalski/remove-hidden-characters Remove hidden characters so the plugin passes directory review",
-   "breaking": true,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/26190d575e94a9d5842012a141438fa64ae6ae7b",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Merge pull request #70 from emilkowalski/remove-all-images",
-   "url": "https://github.com/emilkowalski/skills/commit/26190d575e94a9d5842012a141438fa64ae6ae7b",
-   "date": "2026-12-16",
-   "summary": "Merge pull request #70 from emilkowalski/remove-all-images Remove the plugin icon so the plugin passes directory review",
-   "breaking": true,
-   "first_seen": "2026-12-16"
-  },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
    "source": "claude-code",
@@ -185,66 +101,6 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
    "date": "2026-12-16",
    "summary": "What's changed Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at https://github.com/anthropics/claude-code/issues Added Claude Platform, a built-in plugin that…",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "anthropic-plugins:https://github.com/anthropics/claude-plugins-official/commit/9e4737cc9952deb4cf4774b1d0322cefdc618d74",
-   "source": "anthropic-plugins",
-   "group": "Skills and plugins",
-   "label": "anthropics/claude-plugins-official",
-   "title": "Add new CIDR range for Anthropic IPs",
-   "url": "https://github.com/anthropics/claude-plugins-official/commit/9e4737cc9952deb4cf4774b1d0322cefdc618d74",
-   "date": "2026-12-16",
-   "summary": "Add new CIDR range for Anthropic IPs Updated CIDR ranges for Anthropic IPs in the abuse protection documentation and code example.",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "anthropic-plugins:https://github.com/anthropics/claude-plugins-official/commit/03ee161f621d745fa84a4b88e935cebdbf446fd3",
-   "source": "anthropic-plugins",
-   "group": "Skills and plugins",
-   "label": "anthropics/claude-plugins-official",
-   "title": "Merge pull request #7384 from anthropics/strickland/20261216-public-i…",
-   "url": "https://github.com/anthropics/claude-plugins-official/commit/03ee161f621d745fa84a4b88e935cebdbf446fd3",
-   "date": "2026-12-16",
-   "summary": "Merge pull request #7384 from anthropics/strickland/20261216-public-ip-range mcp-server-dev: add second connector range from the IP address page",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-blog:https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free",
-   "source": "vercel-blog",
-   "group": "Frameworks",
-   "label": "Vercel",
-   "title": "QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free",
-   "url": "https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free",
-   "date": "2026-12-15",
-   "summary": "",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-blog:https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
-   "source": "vercel-blog",
-   "group": "Frameworks",
-   "label": "Vercel",
-   "title": "Gemini Decision 2 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
-   "date": "2026-12-15",
-   "summary": "",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/e148867014aba9505c83f8f44c6567a729f77ef6",
-   "source": "figma-mcp",
-   "group": "MCP",
-   "label": "Figma MCP guide",
-   "title": "mcp: Update Figma skills and bump plugin version to 2.2.268 (#149)",
-   "url": "https://github.com/figma/mcp-server-guide/commit/e148867014aba9505c83f8f44c6567a729f77ef6",
-   "date": "2026-12-15",
-   "summary": "mcp: Update Figma skills and bump plugin version to 2.2.268 (#149)",
    "breaking": false,
    "first_seen": "2026-12-16"
   },
@@ -261,78 +117,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "id": "anthropic-plugins:https://github.com/anthropics/claude-plugins-official/commit/bc40d6c17bf879d255bcda60ce11684ea1bdcbb5",
-   "source": "anthropic-plugins",
-   "group": "Skills and plugins",
-   "label": "anthropics/claude-plugins-official",
-   "title": "security-guidance: workflow warning only for risky edits (#7369)",
-   "url": "https://github.com/anthropics/claude-plugins-official/commit/bc40d6c17bf879d255bcda60ce11684ea1bdcbb5",
-   "date": "2026-12-15",
-   "summary": "security-guidance: workflow warning only for risky edits (#7369) * security-guidance: workflow warning only for risky edits The GitHub Actions warning came on every edit of a workflow file. Now it comes when the workflow puts text or code that an outsider…",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "anthropic-plugins:https://github.com/anthropics/claude-plugins-official/commit/ae4ff9a1dcc0254fe2b7b494ce641f5fd99a33ea",
-   "source": "anthropic-plugins",
-   "group": "Skills and plugins",
-   "label": "anthropics/claude-plugins-official",
-   "title": "security-guidance: leave more renamed and encrypted files out of revi…",
-   "url": "https://github.com/anthropics/claude-plugins-official/commit/ae4ff9a1dcc0254fe2b7b494ce641f5fd99a33ea",
-   "date": "2026-12-15",
-   "summary": "security-guidance: leave more renamed and encrypted files out of reviews (#7374) A key or settings file that gets a code name (prod.env, server.key, api_keys.txt) stays out of reviews, and so does a template of a secret file that becomes code. A template…",
-   "breaking": true,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "anthropic-plugins:https://github.com/anthropics/claude-plugins-official/commit/823cd82ff92aa0223cff8599b61971d136fe3ecc",
-   "source": "anthropic-plugins",
-   "group": "Skills and plugins",
-   "label": "anthropics/claude-plugins-official",
-   "title": "security-guidance: install the Agent SDK only where a review can run …",
-   "url": "https://github.com/anthropics/claude-plugins-official/commit/823cd82ff92aa0223cff8599b61971d136fe3ecc",
-   "date": "2026-12-15",
-   "summary": "security-guidance: install the Agent SDK only where a review can run (#7375) With no credential, cloud provider or gateway sign-in, no review can run and nothing is installed. The install starts as soon as the session has one, also when the sign-in comes…",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "anthropic-plugins:https://github.com/anthropics/claude-plugins-official/commit/2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
-   "source": "anthropic-plugins",
-   "group": "Skills and plugins",
-   "label": "anthropics/claude-plugins-official",
-   "title": "security-guidance: bump to 2.0.27 (#7376)",
-   "url": "https://github.com/anthropics/claude-plugins-official/commit/2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
-   "date": "2026-12-15",
-   "summary": "security-guidance: bump to 2.0.27 (#7376) Co-authored-by: Claude <noreply@anthropic.com>",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-blog:https://vercel.com/changelog/vercel-agent-can-now-clean-up-vercel-flags",
-   "source": "vercel-blog",
-   "group": "Frameworks",
-   "label": "Vercel",
-   "title": "Vercel Agent can now clean up Vercel Flags",
-   "url": "https://vercel.com/changelog/vercel-agent-can-now-clean-up-vercel-flags",
-   "date": "2026-12-14",
-   "summary": "",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-blog:https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway",
-   "source": "vercel-blog",
-   "group": "Frameworks",
-   "label": "Vercel",
-   "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway",
-   "date": "2026-12-14",
-   "summary": "",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
    "source": "claude-code",
    "group": "Claude Code",
@@ -345,28 +129,16 @@
    "first_seen": "2026-12-16"
   },
   {
-   "id": "anthropic-plugins:https://github.com/anthropics/claude-plugins-official/commit/b0128d0087f8ba1c019f5eb68be4484c415c0e0f",
-   "source": "anthropic-plugins",
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/afa942f602af8fdd8f3bb4cd7fc984847f3975d3",
+   "source": "emil-skills",
    "group": "Skills and plugins",
-   "label": "anthropics/claude-plugins-official",
-   "title": "Merge pull request #7364 from anthropics/fix/manufacturing-lockout",
-   "url": "https://github.com/anthropics/claude-plugins-official/commit/b0128d0087f8ba1c019f5eb68be4484c415c0e0f",
-   "date": "2026-12-14",
-   "summary": "Merge pull request #7364 from anthropics/fix/manufacturing-lockout claude-for-manufacturing 1.0.1: always show lockout advice for seized machines",
+   "label": "emilkowalski/skills",
+   "title": "Link each skill to its page on aiforui.dev",
+   "url": "https://github.com/emilkowalski/skills/commit/afa942f602af8fdd8f3bb4cd7fc984847f3975d3",
+   "date": "2026-12-13",
+   "summary": "Link each skill to its page on aiforui.dev Adds one line at the end of every SKILL.md that has a page (all but write-swift). It sits after the instructions so it doesn't change how the skill triggers or reads, and copies of the skill on other sites carry it.…",
    "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "anthropic-plugins:https://github.com/anthropics/claude-plugins-official/commit/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c",
-   "source": "anthropic-plugins",
-   "group": "Skills and plugins",
-   "label": "anthropics/claude-plugins-official",
-   "title": "Remove preview wording from MCP tunnels README and setup command (#7361)",
-   "url": "https://github.com/anthropics/claude-plugins-official/commit/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c",
-   "date": "2026-12-14",
-   "summary": "Remove preview wording from MCP tunnels README and setup command (#7361) * Reword MCP tunnels README intro * Remove preview wording from MCP tunnels setup command --------- Co-authored-by: Claude <noreply@anthropic.com>",
-   "breaking": true,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-17"
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/18e8440f8e9eebe072fe1617bf19af957e942a97",
@@ -377,18 +149,6 @@
    "url": "https://github.com/vercel-labs/agent-skills/commit/18e8440f8e9eebe072fe1617bf19af957e942a97",
    "date": "2026-12-11",
    "summary": "fix: Use REFERENCE.md files instead of AGENTS.md to not leak tokens (#388) * fix: Use REFERENCE.md files instead of AGENTS.md to not leak tokens * Implement Review suggestions",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-blog:https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
-   "source": "vercel-blog",
-   "group": "Frameworks",
-   "label": "Vercel",
-   "title": "GPT-6.3 Astra now available on AI Gateway",
-   "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
-   "date": "2026-12-11",
-   "summary": "",
    "breaking": false,
    "first_seen": "2026-12-16"
   },
@@ -429,18 +189,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "id": "vercel-blog:https://vercel.com/changelog/happywan-and-happywan-prime-now-available-on-ai-gateway",
-   "source": "vercel-blog",
-   "group": "Frameworks",
-   "label": "Vercel",
-   "title": "HappyWan and HappyWan Prime now available on AI Gateway",
-   "url": "https://vercel.com/changelog/happywan-and-happywan-prime-now-available-on-ai-gateway",
-   "date": "2026-12-10",
-   "summary": "",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
    "source": "playwright-mcp",
    "group": "MCP",
@@ -453,16 +201,28 @@
    "first_seen": "2026-12-16"
   },
   {
-   "id": "nextjs-blog:https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release",
-   "source": "nextjs-blog",
-   "group": "Frameworks",
-   "label": "Next.js blog",
-   "title": "How Next.js makes your apps safer, faster, and better with every release",
-   "url": "https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release",
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/5eb02f79fddaeb6599f0a7c793048022ea60c636",
+   "source": "emil-skills",
+   "group": "Skills and plugins",
+   "label": "emilkowalski/skills",
+   "title": "Add evals for the skills (#65)",
+   "url": "https://github.com/emilkowalski/skills/commit/5eb02f79fddaeb6599f0a7c793048022ea60c636",
    "date": "2026-12-10",
-   "summary": "Learn how we invest in security hardening, daily canary benchmarks, and full-app agent evals across Next.js releases.",
+   "summary": "Add evals for the skills (#65) Lint, trigger, behavior, taste and compare checks, run through `claude plugin eval`. See evals/README.md. Also moves the last three skills off the old greeting wording. Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/17a34418ac3085aa806f09be5669100ad13117a5",
+   "source": "emil-skills",
+   "group": "Skills and plugins",
+   "label": "emilkowalski/skills",
+   "title": "Unhobble skill prompts per Anthropic's prompt-audit (#63)",
+   "url": "https://github.com/emilkowalski/skills/commit/17a34418ac3085aa806f09be5669100ad13117a5",
+   "date": "2026-12-10",
+   "summary": "Unhobble skill prompts per Anthropic's prompt-audit (#63) Remove shouting (ONE, MUST, REQUIRED, Critical), make subagent fan-out in improve-animations optional instead of mandatory, and replace the re-read ritual with the reason findings need checking.…",
+   "breaking": true,
+   "first_seen": "2026-12-17"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
@@ -473,42 +233,6 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
    "date": "2026-12-10",
    "summary": "What's changed Added a way to resume workflows that failed or that you stopped: press p in /workflows . Agents that had finished don't run again Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end.…",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-blog:https://vercel.com/changelog/vercel-board-now-supports-mcp-events",
-   "source": "vercel-blog",
-   "group": "Frameworks",
-   "label": "Vercel",
-   "title": "Vercel Board now supports MCP Events",
-   "url": "https://vercel.com/changelog/vercel-board-now-supports-mcp-events",
-   "date": "2026-12-09",
-   "summary": "",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-blog:https://vercel.com/blog/the-state-of-production-ai-in-2026",
-   "source": "vercel-blog",
-   "group": "Frameworks",
-   "label": "Vercel",
-   "title": "The State of Production AI in 2026",
-   "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
-   "date": "2026-12-09",
-   "summary": "",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/fd763fbd0ea72d62ebb976647a42029722071c7d",
-   "source": "figma-mcp",
-   "group": "MCP",
-   "label": "Figma MCP guide",
-   "title": "mcp: Sync plugin skills and bump version to 2.2.263 (#146)",
-   "url": "https://github.com/figma/mcp-server-guide/commit/fd763fbd0ea72d62ebb976647a42029722071c7d",
-   "date": "2026-12-09",
-   "summary": "mcp: Sync plugin skills and bump version to 2.2.263 (#146)",
    "breaking": false,
    "first_seen": "2026-12-16"
   },
@@ -535,6 +259,42 @@
    "summary": "skills: Sync Figma skills to 2.2.261 (#144)",
    "breaking": false,
    "first_seen": "2026-12-16"
+  },
+  {
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/c81f8e8a9c7bc36bd453c348050440f111cc527a",
+   "source": "emil-skills",
+   "group": "Skills and plugins",
+   "label": "emilkowalski/skills",
+   "title": "Drop the bundled script from fix-layout-shift",
+   "url": "https://github.com/emilkowalski/skills/commit/c81f8e8a9c7bc36bd453c348050440f111cc527a",
+   "date": "2026-12-09",
+   "summary": "Drop the bundled script from fix-layout-shift The plugin directory accepts scripts only from Verified organizations. The skill now describes the harness (observer, throttling, CLS, outlines, side-by-side videos) and Claude writes it in the project instead of…",
+   "breaking": false,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+   "source": "emil-skills",
+   "group": "Skills and plugins",
+   "label": "emilkowalski/skills",
+   "title": "Stop auto-loaded skills from replying with only a greeting (#64)",
+   "url": "https://github.com/emilkowalski/skills/commit/5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+   "date": "2026-12-09",
+   "summary": "Stop auto-loaded skills from replying with only a greeting (#64) The Initial Response block told Claude to reply with a canned line \"when first invoked without a specific question\". Claude loads most of these skills on its own mid-task, so it could print the…",
+   "breaking": false,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/1251a9da920a3bb161f5210fa812c0d5e3405712",
+   "source": "emil-skills",
+   "group": "Skills and plugins",
+   "label": "emilkowalski/skills",
+   "title": "Prepare plugin for the Claude directory",
+   "url": "https://github.com/emilkowalski/skills/commit/1251a9da920a3bb161f5210fa812c0d5e3405712",
+   "date": "2026-12-09",
+   "summary": "Prepare plugin for the Claude directory Remove the empty .pl file the directory blocks as a script, and a stray note in fix-layout-shift. Add a version to plugin.json. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "breaking": true,
+   "first_seen": "2026-12-17"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
@@ -621,6 +381,18 @@
    "first_seen": "2026-12-16"
   },
   {
+   "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/32148902b8b40873145127839ed5bd8df8d48e4f",
+   "source": "figma-mcp",
+   "group": "MCP",
+   "label": "Figma MCP guide",
+   "title": "skills: Update Figma and FigQuery skills to 2.2.257 (#142)",
+   "url": "https://github.com/figma/mcp-server-guide/commit/32148902b8b40873145127839ed5bd8df8d48e4f",
+   "date": "2026-12-03",
+   "summary": "skills: Update Figma and FigQuery skills to 2.2.257 (#142)",
+   "breaking": false,
+   "first_seen": "2026-12-17"
+  },
+  {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
    "source": "claude-code",
    "group": "Claude Code",
@@ -631,6 +403,18 @@
    "summary": "What's changed Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console Added support for a base URL on Amazon Bedrock, Mantle,…",
    "breaking": false,
    "first_seen": "2026-12-16"
+  },
+  {
+   "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/ab3170b44cc3a5b1c7a721bc3166537c48ca89e1",
+   "source": "figma-mcp",
+   "group": "MCP",
+   "label": "Figma MCP guide",
+   "title": "skills: Update Figma skills to 2.2.254 (#141)",
+   "url": "https://github.com/figma/mcp-server-guide/commit/ab3170b44cc3a5b1c7a721bc3166537c48ca89e1",
+   "date": "2026-12-02",
+   "summary": "skills: Update Figma skills to 2.2.254 (#141)",
+   "breaking": false,
+   "first_seen": "2026-12-17"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
@@ -665,18 +449,6 @@
    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0",
    "date": "2026-11-24",
    "summary": "1.14.0 (2026-11-24) 🎉 Features add --backgroundNewPages to keep new_page tabs in the background ( #3539 ) ( 7a39d6d ) add abort and allow-origin network mocks ( #3421 ) ( eb4b53d ) add inspect-in-devtools skill and claude plugin command ( #2696 ) ( aa977a6 )…",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/5a37a6329fbad3666c3207392a6a7c0110e92efb",
-   "source": "vercel-skills",
-   "group": "Skills and plugins",
-   "label": "vercel-labs/agent-skills",
-   "title": "Merge pull request #358 from jaryalarshita/fix/web-design-guidelines-…",
-   "url": "https://github.com/vercel-labs/agent-skills/commit/5a37a6329fbad3666c3207392a6a7c0110e92efb",
-   "date": "2026-11-20",
-   "summary": "Merge pull request #358 from jaryalarshita/fix/web-design-guidelines-pin-rules fix(web-design-guidelines): bundle pinned guidelines instead of fetching from main",
    "breaking": false,
    "first_seen": "2026-12-16"
   },
@@ -741,18 +513,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "id": "chrome-blog:https://developer.chrome.com/blog/new-in-devtools-december-2026?hl=en",
-   "source": "chrome-blog",
-   "group": "Web platform",
-   "label": "Chrome for Developers",
-   "title": "New in DevTools - December 2026",
-   "url": "https://developer.chrome.com/blog/new-in-devtools-december-2026?hl=en",
-   "date": "2026-11-13",
-   "summary": "DevTools MCP server updates, AI innovations, and Force :buffering and :stalled in Elements.",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
    "id": "chrome-blog:https://developer.chrome.com/blog/mwg-technical-deep-dive?hl=en",
    "source": "chrome-blog",
    "group": "Web platform",
@@ -761,18 +521,6 @@
    "url": "https://developer.chrome.com/blog/mwg-technical-deep-dive?hl=en",
    "date": "2026-11-12",
    "summary": "How we shrunk Modern Web Guidance's local vector search to a 7-line loop while improving search accuracy.",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "chrome-blog:https://developer.chrome.com/blog/cross-browser-by-default?hl=en",
-   "source": "chrome-blog",
-   "group": "Web platform",
-   "label": "Chrome for Developers",
-   "title": "Cross-browser by default: How Baseline fallbacks work in Modern Web Guidance",
-   "url": "https://developer.chrome.com/blog/cross-browser-by-default?hl=en",
-   "date": "2026-11-12",
-   "summary": "Learn how Modern Web Guidance pairs Baseline compatibility data with verified fallback patterns so your coding agent writes cross-browser code.",
    "breaking": false,
    "first_seen": "2026-12-16"
   },
@@ -797,30 +545,6 @@
    "url": "https://github.com/vercel-labs/agent-skills/commit/f766b64a952cd9bd5595c8d00f56cdb5c0b61ae2",
    "date": "2026-11-09",
    "summary": "fix(web-design-guidelines): bundle pinned guidelines instead of fetching from main",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/840f3b003550f8f4c7cd51626641438782157a47",
-   "source": "vercel-skills",
-   "group": "Skills and plugins",
-   "label": "vercel-labs/agent-skills",
-   "title": "chore(web-design-guidelines): regenerate zip with bundled guidelines",
-   "url": "https://github.com/vercel-labs/agent-skills/commit/840f3b003550f8f4c7cd51626641438782157a47",
-   "date": "2026-11-09",
-   "summary": "chore(web-design-guidelines): regenerate zip with bundled guidelines",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/53b6e3ddf96b3fa83af97b1783ed805b582ad3a7",
-   "source": "vercel-skills",
-   "group": "Skills and plugins",
-   "label": "vercel-labs/agent-skills",
-   "title": "docs(web-design-guidelines): expand guideline update steps",
-   "url": "https://github.com/vercel-labs/agent-skills/commit/53b6e3ddf96b3fa83af97b1783ed805b582ad3a7",
-   "date": "2026-11-09",
-   "summary": "docs(web-design-guidelines): expand guideline update steps",
    "breaking": false,
    "first_seen": "2026-12-16"
   },
@@ -885,28 +609,52 @@
    "first_seen": "2026-12-16"
   },
   {
-   "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+   "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/dfeeb54cbe87d70d157cdbeb422365f7d4ec8796",
    "source": "vercel-skills",
    "group": "Skills and plugins",
    "label": "vercel-labs/agent-skills",
-   "title": "Merge pull request #350 from t-mdo/tmo/temporary-deploy-fallback",
-   "url": "https://github.com/vercel-labs/agent-skills/commit/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+   "title": "fix(deploy-to-vercel): clarify sandbox login check",
+   "url": "https://github.com/vercel-labs/agent-skills/commit/dfeeb54cbe87d70d157cdbeb422365f7d4ec8796",
    "date": "2026-10-27",
-   "summary": "Merge pull request #350 from t-mdo/tmo/temporary-deploy-fallback fix(deploy-to-vercel): use vercel deploy --temporary for no-auth deploys",
+   "summary": "fix(deploy-to-vercel): clarify sandbox login check",
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-17"
   },
   {
-   "id": "shadcn:https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.23.0",
-   "source": "shadcn",
-   "group": "Frameworks",
-   "label": "shadcn/ui releases",
-   "title": "shadcn@4.23.0",
-   "url": "https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.23.0",
+   "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/add393b86db0a53d07435e80b308514260fc6f27",
+   "source": "vercel-skills",
+   "group": "Skills and plugins",
+   "label": "vercel-labs/agent-skills",
+   "title": "fix(deploy-to-vercel): use vercel deploy --temporary for no-auth deploys",
+   "url": "https://github.com/vercel-labs/agent-skills/commit/add393b86db0a53d07435e80b308514260fc6f27",
    "date": "2026-10-27",
-   "summary": "Minor Changes #12296 15f59b4 Thanks @mattzcarey ! - Upgrade the MCP server to MCP TypeScript SDK v2 ( @modelcontextprotocol/server ). shadcn mcp now serves MCP protocol 2026-07-28 as well as earlier versions. The shadcn/mcp export is now an McpServer , and a…",
+   "summary": "fix(deploy-to-vercel): use vercel deploy --temporary for no-auth deploys",
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/6ec269328bc400712ee225a173a14b6b29128df7",
+   "source": "vercel-skills",
+   "group": "Skills and plugins",
+   "label": "vercel-labs/agent-skills",
+   "title": "fix: recommend stable React 19.3 for view transitions",
+   "url": "https://github.com/vercel-labs/agent-skills/commit/6ec269328bc400712ee225a173a14b6b29128df7",
+   "date": "2026-10-27",
+   "summary": "fix: recommend stable React 19.3 for view transitions fix: recommend stable React 19.3 for view transitions",
+   "breaking": false,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/4f8ed6022d21339a541a9bcd81e0fd921df99cac",
+   "source": "vercel-skills",
+   "group": "Skills and plugins",
+   "label": "vercel-labs/agent-skills",
+   "title": "fix(deploy-to-vercel): run project checks before the no-auth fallback…",
+   "url": "https://github.com/vercel-labs/agent-skills/commit/4f8ed6022d21339a541a9bcd81e0fd921df99cac",
+   "date": "2026-10-27",
+   "summary": "fix(deploy-to-vercel): run project checks before the no-auth fallback in sandboxes",
+   "breaking": false,
+   "first_seen": "2026-12-17"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.12.0",
@@ -1119,21 +867,21 @@
   {
    "kind": "update",
    "target": "emilkowalski/skills",
-   "title": "6 new change(s) in emilkowalski/skills",
+   "title": "3 new change(s) in emilkowalski/skills",
    "why": "You use 21 skills from here. Refresh with `npx skills add emilkowalski/skills` and check the guide's purpose lines.",
    "evidence": [
     [
-     "Remove hidden characters so the plugin passes directory review",
-     "https://github.com/emilkowalski/skills/commit/d7c60cc8e0dc39d0ac3109cb31cbb6dacd177a5d"
+     "Link each skill to its page on aiforui.dev",
+     "https://github.com/emilkowalski/skills/commit/afa942f602af8fdd8f3bb4cd7fc984847f3975d3"
     ]
    ]
   }
  ],
  "toolkit_generated_at": "2026-12-16T23:59+05:30",
  "counts": {
-  "items": 68,
-  "new_today": 0,
+  "items": 48,
+  "new_today": 12,
   "advice": 3
  },
- "generated_at": "2026-12-17T00:08+05:30"
+ "generated_at": "2026-12-17T00:24+05:30"
 }
