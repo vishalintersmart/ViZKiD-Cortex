@@ -963,6 +963,212 @@
    "keep": "`ponytail`"
   }
  ],
+ "dependencies": [
+  {
+   "name": "Node.js (22 or newer)",
+   "group": "Required",
+   "purpose": "Runs npx, the skills installer and most MCP servers. Also needed to build Next.js projects.",
+   "needed_by": "Skills installer, MCP servers, Remotion, Next.js",
+   "winget": "OpenJS.NodeJS.LTS",
+   "extra": "",
+   "installed": true,
+   "version": "26.12.1"
+  },
+  {
+   "name": "Git",
+   "group": "Required",
+   "purpose": "Version control. Also gives Claude Code its Bash tool on Windows (optional but recommended).",
+   "needed_by": "Every project, plugin marketplaces",
+   "winget": "Git.Git",
+   "extra": "",
+   "installed": true,
+   "version": "2.56.1"
+  },
+  {
+   "name": "GitHub CLI (gh)",
+   "group": "Recommended",
+   "purpose": "Sign in to GitHub once, then push, open pull requests and read issues from the terminal.",
+   "needed_by": "Publishing the Agent Web pages, PRs",
+   "winget": "GitHub.cli",
+   "extra": "After installing run: gh auth login",
+   "installed": true,
+   "version": "2.106.1"
+  },
+  {
+   "name": "Python 3",
+   "group": "Recommended",
+   "purpose": "Runs the helper scripts that some skills ship with, and the Agent 02 guide updater.",
+   "needed_by": "ui-ux-pro-max, design, graphify, Agent 02",
+   "winget": "Python.Python.3.13",
+   "extra": "",
+   "installed": true,
+   "version": "3.14.10"
+  },
+  {
+   "name": "uv",
+   "group": "Recommended",
+   "purpose": "Fast Python tool runner. Some skills and MCP servers start with uvx.",
+   "needed_by": "graphify, impeccable",
+   "winget": "astral-sh.uv",
+   "extra": "",
+   "installed": true,
+   "version": "0.13.7"
+  },
+  {
+   "name": "PowerShell 7",
+   "group": "Recommended",
+   "purpose": "Modern PowerShell. The daily Agent 02 task runs on it.",
+   "needed_by": "Agent 02 scheduled task",
+   "winget": "Microsoft.PowerShell",
+   "extra": "",
+   "installed": true,
+   "version": "7.6.11"
+  },
+  {
+   "name": "FFmpeg (with ffprobe)",
+   "group": "Recommended",
+   "purpose": "Compress, convert and cut video and audio. AI skills call it for video and transcription work. Example: ffmpeg -i in.mp4 -vcodec libx264 -crf 28 out.mp4",
+   "needed_by": "Remotion video skills, graphify, any video or audio task",
+   "winget": "Gyan.FFmpeg",
+   "extra": "Open a new terminal after installing so it is on PATH.",
+   "installed": true,
+   "version": "9.1"
+  },
+  {
+   "name": "Google Chrome",
+   "group": "Recommended",
+   "purpose": "The real browser that Playwright, the Chrome DevTools server and hallmark drive to screenshot and test pages.",
+   "needed_by": "Playwright, chrome-devtools, hallmark",
+   "winget": "Google.Chrome",
+   "extra": "",
+   "installed": true,
+   "version": ""
+  },
+  {
+   "name": "Bun",
+   "group": "Optional",
+   "purpose": "Fast JavaScript runtime. A few skills prefer it over Node.",
+   "needed_by": "shadcn, remotion-best-practices",
+   "winget": "Oven-sh.Bun",
+   "extra": "",
+   "installed": true,
+   "version": "1.4.5"
+  },
+  {
+   "name": "ImageMagick",
+   "group": "Optional",
+   "purpose": "Resize and convert images from the command line.",
+   "needed_by": "brand, cloud plugins",
+   "winget": "ImageMagick.ImageMagick",
+   "extra": "",
+   "installed": false,
+   "version": ""
+  },
+  {
+   "name": "Tesseract OCR",
+   "group": "Optional",
+   "purpose": "Reads text out of images and scanned PDFs.",
+   "needed_by": "cloud plugins (document skills)",
+   "winget": "UB-Mannheim.TesseractOCR",
+   "extra": "",
+   "installed": false,
+   "version": ""
+  },
+  {
+   "name": "Pandoc",
+   "group": "Optional",
+   "purpose": "Converts documents between Markdown, Word, PDF and HTML.",
+   "needed_by": "cloud plugins (document skills)",
+   "winget": "JohnMacFarlane.Pandoc",
+   "extra": "",
+   "installed": false,
+   "version": ""
+  },
+  {
+   "name": "yt-dlp",
+   "group": "Optional",
+   "purpose": "Downloads video or audio from a link, for transcription or analysis.",
+   "needed_by": "graphify",
+   "winget": "yt-dlp.yt-dlp",
+   "extra": "",
+   "installed": false,
+   "version": ""
+  },
+  {
+   "name": "Visual Studio Code",
+   "group": "Editor",
+   "purpose": "Claude Code has an official VS Code extension.",
+   "needed_by": "",
+   "winget": "Microsoft.VisualStudioCode",
+   "extra": "",
+   "installed": true,
+   "version": "1.149.1"
+  },
+  {
+   "name": "Antigravity",
+   "group": "Editor",
+   "purpose": "Google's agent-first editor.",
+   "needed_by": "",
+   "winget": "Google.Antigravity",
+   "extra": "",
+   "installed": true,
+   "version": ""
+  },
+  {
+   "name": "Cursor",
+   "group": "Editor",
+   "purpose": "AI editor based on VS Code.",
+   "needed_by": "",
+   "winget": "Anysphere.Cursor",
+   "extra": "",
+   "installed": false,
+   "version": ""
+  }
+ ],
+ "api_keys": [
+  {
+   "name": "Claude account login",
+   "env": "",
+   "needed_by": "Claude Code itself",
+   "how": "Run claude and sign in through the browser. No key to paste.",
+   "set": false
+  },
+  {
+   "name": "GEMINI_API_KEY",
+   "env": "GEMINI_API_KEY",
+   "needed_by": "design, graphify",
+   "how": "Create a key in Google AI Studio. Used for AI image and logo generation.",
+   "set": false
+  },
+  {
+   "name": "TOGETHER_API_KEY",
+   "env": "TOGETHER_API_KEY",
+   "needed_by": "hallmark",
+   "how": "Create a key at together.ai. Only needed if you want hallmark to generate images.",
+   "set": false
+  },
+  {
+   "name": "VERCEL_TOKEN",
+   "env": "VERCEL_TOKEN",
+   "needed_by": "vercel-cli-with-tokens, vercel-optimize",
+   "how": "Create a token in your Vercel account settings. Needed to deploy or read metrics from scripts.",
+   "set": false
+  },
+  {
+   "name": "GitHub sign-in",
+   "env": "",
+   "needed_by": "gh, publishing",
+   "how": "Run gh auth login and follow the prompts.",
+   "set": false
+  },
+  {
+   "name": "Figma sign-in",
+   "env": "",
+   "needed_by": "figma cloud plugin",
+   "how": "Connect Figma from claude.ai or approve the sign-in prompt the first time a Figma tool runs.",
+   "set": false
+  }
+ ],
  "changes": [
   {
    "date": "2026-12-16",
@@ -995,5 +1201,5 @@
   "cloud": 8,
   "skills": 82
  },
- "generated_at": "2026-12-16T21:54+05:30"
+ "generated_at": "2026-12-16T22:39+05:30"
 }
