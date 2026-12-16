@@ -1,0 +1,283 @@
+{
+ "_about": "Hand-written text for the toolkit guide. The generator prefers these over auto-read descriptions. Edit freely; add new entries when a skill or plugin has no good one-line purpose.",
+ "plugins": {
+  "ponytail": {
+   "purpose": "Lazy senior dev mode: the smallest change that solves the task and a short reply. Adds `ponytail-review`, `-audit`, `-debt`, `-gain` and `-help`."
+  },
+  "unslop": {
+   "purpose": "Turns AI-looking UI into a designed interface: spacing, color, icons, copy, type and layout, one layer at a time."
+  },
+  "claude-memory": {
+   "purpose": "Structured memory for Claude across sessions."
+  },
+  "frontend-design": {
+   "purpose": "Guidance for distinctive visual design on new UI. Overlaps impeccable and unslop."
+  },
+  "agent-skills": {
+   "purpose": "Engineering process skills: spec, plan, TDD, review, security, shipping. Its content is also available as separate skills."
+  },
+  "claude-mem": {
+   "purpose": "Persistent cross-session memory database with search and timeline. Marketplace is added, plugin is not."
+  }
+ },
+ "cloud": {
+  "engineering": "Team workflows: architecture decision records, structured debugging, deploy checklists, docs, incident response, standup, system design, tech debt, test strategy.",
+  "design": "Accessibility audit (WCAG 2.1 AA), design critique, developer handoff specs, research synthesis, user research, UX copy.",
+  "figma": "Figma to code and code to Figma, design systems, Code Connect, FigJam, Slides, motion, shaders. Needs the Figma tool server.",
+  "desktop-commander": "Persistent shells and REPLs, PC health check, MCP setup repair, Markdown knowledge base, Obsidian vault tools.",
+  "modern-web-guidance": "Best-practice search for HTML, CSS and client JS, plus Chrome extension (Manifest V3) guidance.",
+  "cowork-plugin-management": "Create a new plugin or customize one for an organization's tools.",
+  "frontend-design": "Distinctive visual design guidance (also installed from the marketplace, disabled).",
+  "playwright": "Tool server only: browser automation.",
+  "github": "Tool server only: GitHub access. Currently fails to connect."
+ },
+ "figma_groups": [
+  [
+   "Design to code",
+   [
+    "figma-design-to-code",
+    "figma-code-connect",
+    "figma-code-workflows",
+    "figma-swiftui"
+   ]
+  ],
+  [
+   "Code to Figma",
+   [
+    "figma-generate-design",
+    "figma-generate-library",
+    "figma-generate-diagram"
+   ]
+  ],
+  [
+   "File work",
+   [
+    "figma-use",
+    "figma-create-new-file",
+    "figma-use-figjam",
+    "figma-use-slides",
+    "figma-spec"
+   ]
+  ],
+  [
+   "Motion and effects",
+   [
+    "figma-use-motion",
+    "figma-implement-motion",
+    "figma-3d-transforms",
+    "figma-shaders",
+    "figma-generative-plugins"
+   ]
+  ],
+  [
+   "Workflows",
+   [
+    "generate-project-plan",
+    "video-interaction-mapper"
+   ]
+  ]
+ ],
+ "skills": {
+  "ask-emil": "Router: tells you which skill fits your situation.",
+  "animate": "Build one web animation, deciding purpose, tool, properties, curve and exit.",
+  "choreograph": "Coordinate several elements animating together: staggers, entrances, view swaps.",
+  "gestures": "Drag, swipe and sheet interactions that follow the finger and stay interruptible.",
+  "animate-expo": "Animation and gestures in React Native and Expo.",
+  "animation-performance": "Fix janky or dropped-frame animation.",
+  "animation-vocabulary": "Turns a vague description of an effect into its exact name.",
+  "review-animations": "Strict review of motion code against a craft bar.",
+  "improve-animations": "Read-only motion audit with prioritized plans for other agents.",
+  "find-animation-opportunities": "Finds places that should animate and proposes exact values.",
+  "remove-animations": "Removes motion that has no purpose.",
+  "emil-design-eng": "Core philosophy for UI polish and component details.",
+  "apple-design": "Apple-style fluid, physical interaction on the web.",
+  "break-ui": "Stress-tests UI with worst-case data behind a toggle.",
+  "mobile-native": "Makes a web app feel native on a phone.",
+  "fix-layout-shift": "Finds and fixes layout shift, with before and after video.",
+  "prototype": "Builds several different versions behind a live picker.",
+  "pick-ui-library": "Chooses a library from a curated list for a frontend task.",
+  "ask-sonner": "Guide to the Sonner toast library.",
+  "learn-taste": "Turns a session's design corrections into rules.",
+  "write-swift": "Modern Swift 6 and iOS code.",
+  "vercel-react-best-practices": "React and Next.js performance rules from Vercel engineering.",
+  "vercel-composition-patterns": "React component composition patterns.",
+  "vercel-react-view-transitions": "React View Transition API for native-feeling animation.",
+  "vercel-react-native-skills": "React Native guidance.",
+  "vercel-optimize": "Cost and performance tuning for deployed Vercel projects.",
+  "deploy-to-vercel": "Deploy an app and return the link.",
+  "vercel-cli-with-tokens": "Vercel CLI using access tokens instead of login.",
+  "web-design-guidelines": "Reviews UI code against Web Interface Guidelines, including accessibility.",
+  "find-skills": "Finds and installs skills when you ask how to do something.",
+  "gsap-core": "Tweens, easing, stagger, matchMedia.",
+  "gsap-timeline": "Sequencing with timelines.",
+  "gsap-scrolltrigger": "Scroll-linked animation and pinning.",
+  "gsap-react": "The useGSAP hook and cleanup.",
+  "gsap-frameworks": "Vue, Svelte and other frameworks.",
+  "gsap-plugins": "Flip, Draggable, SplitText and other plugins.",
+  "gsap-utils": "clamp, mapRange, snap and other helpers.",
+  "gsap-performance": "Smooth 60fps animation.",
+  "test-driven-development": "Red, green, refactor loop.",
+  "code-review-and-quality": "Multi-axis review before merge.",
+  "performance-optimization": "Frontend, backend and query performance.",
+  "browser-testing-with-devtools": "Real-browser debugging through Chrome DevTools.",
+  "api-and-interface-design": "Stable APIs and module boundaries.",
+  "ci-cd-and-automation": "Build and deploy pipelines.",
+  "code-simplification": "Refactor for clarity.",
+  "constraint-driven-development": "Writes the quality bar down so agents do not lower it.",
+  "context-engineering": "Set up agent context well.",
+  "debugging-and-error-recovery": "Root-cause debugging.",
+  "deprecation-and-migration": "Retire old systems safely.",
+  "documentation-and-adrs": "Decision records and docs.",
+  "doubt-driven-development": "Adversarial review of each decision.",
+  "frontend-ui-engineering": "Accessible, responsive production UI.",
+  "git-workflow-and-versioning": "Commits, branches and conflicts.",
+  "idea-refine": "Turns a vague idea into a sharp concept.",
+  "incremental-implementation": "Thin, verifiable slices.",
+  "interview-me": "One-question-at-a-time requirements interview.",
+  "observability-and-instrumentation": "Logging, metrics and tracing.",
+  "planning-and-task-breakdown": "Splits a spec into tasks.",
+  "security-and-hardening": "Hardens input, auth and storage.",
+  "shipping-and-launch": "Pre-launch checklist.",
+  "source-driven-development": "Grounds decisions in official docs.",
+  "spec-driven-development": "Writes the spec before code.",
+  "using-agent-skills": "Picks which skill applies.",
+  "bencium-controlled-ux-designer": "UI/UX guidance that asks before making design decisions.",
+  "bencium-impact-designer": "Distinctive production frontends that avoid generic AI looks.",
+  "bencium-innovative-ux-designer": "Builds an original visual language from ten type-led directions.",
+  "bencium-aeo": "Content tuned for AI search citations.",
+  "bencium-code-conventions": "One author's code style and stack conventions.",
+  "design-audit": "Visual audit and phased polish plan.",
+  "design-qe": "Checks a page against its design tokens in a real browser.",
+  "ui-typography": "Typography guidance for interfaces.",
+  "agentic-ux-design-relationship-centric-interfaces": "UI for AI products that build memory and trust.",
+  "adaptive-communication": "Handles ambiguous or hedged requests.",
+  "human-architect-mindset": "Architectural thinking and problem decomposition.",
+  "renaissance-architecture": "Principles for building new solutions, not derivative ones.",
+  "negentropy-lens": "A lens for reducing disorder in a system.",
+  "vanity-engineering-review": "Reviews work for engineering done for show.",
+  "insurgent-campaign": "Campaign strategy framework.",
+  "eu-ai-act-reviewer": "Flags EU AI Act provisions with citations. Not legal advice.",
+  "hungarian-humanizer": "Removes AI markers from Hungarian text.",
+  "avoid-ai-design": "Audits and rewrites UI to remove generic AI design patterns.",
+  "impeccable": "Design, redesign, critique, audit and polish a frontend, with sub-commands for each.",
+  "ui-ux-pro-max": "UI/UX design data: styles, palettes, font pairings and stack guidance.",
+  "design": "Brand identity, logos, banners, slides and icons.",
+  "banner-design": "Social, ad and web banners.",
+  "brand": "Brand voice and visual identity.",
+  "slides": "HTML presentations with Chart.js.",
+  "ui-styling": "shadcn/ui and Tailwind styling.",
+  "responsive-design-tester": "Screenshots and checks across six viewport sizes.",
+  "security-audit": "Security review and pen-test guidance.",
+  "graphify": "Builds a knowledge graph of a codebase or documents.",
+  "writing-guidelines": "Reviews docs against a writing handbook."
+ },
+ "source_notes": {
+  "emilkowalski/skills": "Animation and interface-polish family. Start with `ask-emil`, which routes you to the right one.",
+  "vercel-labs/agent-skills": "React, Next.js and Vercel deployment.",
+  "vercel-labs/skills": "The skills tool's own helper.",
+  "greensock/gsap-skills": "Official GSAP animation library guidance.",
+  "addyosmani/agent-skills": "Engineering process skills. Four are live; the rest sit in `~/.claude/skills-disabled`. The same content ships in the Addy plugin, so install one or the other.",
+  "bencium/bencium-marketplace": "Design, strategy and writing skills. The three UX designers disagree: `controlled` asks before every decision, `impact` just builds.",
+  "funboy322/avoid-ai-design": "Single skill with a detection script.",
+  "No recorded source": "Copied in by hand, so there is no install command. Ask whoever set up this machine, or copy the folder from `~/.claude/skills`."
+ },
+ "mcp": [
+  {
+   "name": "claude-in-chrome",
+   "use": "Drive your real Chrome: click, fill forms, screenshots, console.",
+   "note": "Needs the Chrome extension."
+  },
+  {
+   "name": "chrome-devtools (and -mobile)",
+   "use": "Inspect DOM, Lighthouse audits, performance traces, device emulation.",
+   "note": "Two copies: desktop and mobile profile."
+  },
+  {
+   "name": "playwright",
+   "use": "Scripted browser automation and testing.",
+   "note": "Installed twice; keep one."
+  },
+  {
+   "name": "context7",
+   "use": "Current library docs before writing code.",
+   "note": "Free tier has quotas."
+  },
+  {
+   "name": "cloudflare-api",
+   "use": "Workers, D1, R2, KV and DNS.",
+   "note": "Needs a Cloudflare token with the right scopes."
+  },
+  {
+   "name": "figma",
+   "use": "Read and write Figma files, Code Connect, FigJam.",
+   "note": "Cloud plugin. The desktop variant fails with a refused connection."
+  },
+  {
+   "name": "github",
+   "use": "Repos, issues and pull requests.",
+   "note": "Fails with a malformed Authorization header. Re-enter the token."
+  },
+  {
+   "name": "gmail, google calendar, claude docs",
+   "use": "Mail, calendar and documents from your claude.ai account.",
+   "note": "Calendar needs sign-in."
+  },
+  {
+   "name": "atlassian, datadog, linear, notion, slack, intercom",
+   "use": "Team tools from the engineering and design plugins.",
+   "note": "Each needs its own sign-in."
+  },
+  {
+   "name": "desktop-commander",
+   "use": "Persistent terminals and file tools beyond the workspace.",
+   "note": "Built-in shell and file tools cover most needs."
+  }
+ ],
+ "overlaps": [
+  {
+   "job": "Remove the AI look from UI",
+   "tools": "`unslop`, `avoid-ai-design`, `impeccable`, `frontend-design`, `design-audit`",
+   "keep": "`impeccable` and `unslop`"
+  },
+  {
+   "job": "Build a distinctive UI",
+   "tools": "`impeccable`, `ui-ux-pro-max`, three `bencium-*` designers, `design`, `frontend-design`",
+   "keep": "`impeccable`, `ui-ux-pro-max`"
+  },
+  {
+   "job": "Code review",
+   "tools": "`code-review`, `code-review-and-quality`, `engineering:code-review`, `ponytail-review`",
+   "keep": "`code-review`"
+  },
+  {
+   "job": "Test-driven development",
+   "tools": "Local, Addy and superpowers copies all differ",
+   "keep": "One copy only"
+  },
+  {
+   "job": "Browser control",
+   "tools": "claude-in-chrome, Chrome DevTools, Chrome DevTools mobile, two Playwright servers",
+   "keep": "DevTools plus one automation server"
+  },
+  {
+   "job": "Accessibility",
+   "tools": "`accessibility-review`, `web-design-guidelines`, `design-qe`",
+   "keep": "`accessibility-review`"
+  },
+  {
+   "job": "Docs and decision records",
+   "tools": "`documentation-and-adrs`, `engineering:documentation`, `engineering:architecture`",
+   "keep": "The engineering plugin"
+  },
+  {
+   "job": "Memory",
+   "tools": "`claude-memory`, `claude-mem`, built-in file memory",
+   "keep": "One of them"
+  },
+  {
+   "job": "Terse replies and small diffs",
+   "tools": "`ponytail`, caveman (removed)",
+   "keep": "`ponytail`"
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code Toolkit Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap">
+<style>
+/* Layout: single reading column, sticky section nav, searchable tables per section */
+:root{
+  --bg:#f6f8f9; --surface:#ffffff; --fg:#17212b; --muted:#566574; --line:#dbe2e8;
+  --accent:#0b7a6b; --accent-soft:#dff3ef; --code-bg:#eef2f5; --warn:#8a5a00; --warn-soft:#fbf0d6;
+  --off:#6b7885; --off-soft:#e9edf0;
+  --f-display:"IBM Plex Serif",Georgia,serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161c; --surface:#161f27; --fg:#e4eaef; --muted:#9aa8b5; --line:#27333e;
+  --accent:#4fcbb8; --accent-soft:#12312c; --code-bg:#1c2833; --warn:#e9b955; --warn-soft:#33290f;
+  --off:#8c99a6; --off-soft:#212c36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --surface:#161f27; --fg:#e4eaef; --muted:#9aa8b5; --line:#27333e;
+  --accent:#4fcbb8; --accent-soft:#12312c; --code-bg:#1c2833; --warn:#e9b955; --warn-soft:#33290f;
+  --off:#8c99a6; --off-soft:#212c36; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);padding-inline:16px}
+.back{font-size:.85rem;display:inline-block;margin-bottom:12px}
+.chg{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.chg li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.chg b{font-variant-numeric:tabular-nums}
+.chg p{margin:.3rem 0 0;font-size:.9rem;max-width:none}
+.wrap{max-width:60rem;margin-inline:auto;padding-block:32px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.45rem;margin-top:0}
+h3{font-size:1.05rem;font-family:var(--f-body);font-weight:600;margin-top:1.5rem}
+p{margin:.6rem 0;max-width:68ch}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--code-bg);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+header p{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:.85rem;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:24px -16px 0;padding:10px 16px;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+nav a{font-size:.85rem;text-decoration:none;color:var(--muted);padding:2px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--fg);border-color:var(--accent)}
+#q{margin-left:auto;font:inherit;font-size:.85rem;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);width:min(100%,14rem)}
+#q:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding-top:40px}
+.note{background:var(--warn-soft);color:var(--fg);border:1px solid var(--warn);padding:12px 16px;border-radius:6px;font-size:.9rem;margin:14px 0;max-width:68ch}
+.cmd{position:relative;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;margin:10px 0;max-width:100%}
+.cmd pre{margin:0;padding:12px 76px 12px 14px;overflow-x:auto;font:.84rem/1.55 var(--f-mono)}
+.cmd button{position:absolute;top:8px;right:8px;font:500 .75rem var(--f-body);padding:3px 10px;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.cmd button:hover{border-color:var(--accent);color:var(--accent)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-family:var(--f-mono);font-size:.84rem;font-weight:500}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.on{background:var(--accent-soft);color:var(--accent)}
+.off{background:var(--off-soft);color:var(--off)}
+.dup{background:var(--warn-soft);color:var(--warn)}
+.src{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:2rem}
+.src span{color:var(--muted);font-size:.85rem}
+.empty{display:none;color:var(--muted);padding:20px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:16px;margin-top:12px}
+.cols>div{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.cols h3{margin-top:0}
+.cols ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.9rem}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:560px){h1{font-size:1.6rem}#q{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <a class="back" href="./">&larr; Agent Web</a>
+  <h1>Claude Code Toolkit Guide</h1>
+  <p>Every plugin, skill and tool server set up on this machine, what each one does, where it comes from and how to install it. Written so a teammate can reproduce the setup.</p>
+  <div class="meta" id="meta"></div>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#start">Quick start</a><a href="#plugins">Plugins</a><a href="#cloud">Cloud plugins</a><a href="#skills">Skills</a><a href="#mcp">Tool servers</a><a href="#changes">Changes</a><a href="#overlap">Overlaps</a>
+  <input id="q" type="search" placeholder="Filter tables…" aria-label="Filter tables">
+</nav>
+
+<section id="start">
+  <h2>Quick start</h2>
+  <p>There are three ways things get installed. Plugins come from a marketplace inside Claude Code. Skills come from a GitHub repo through the <code>skills</code> command line tool and land in <code>~/.agents/skills</code>, with a link into <code>~/.claude/skills</code>. Tool servers (MCP) are added with <code>claude mcp add</code> or from your claude.ai account.</p>
+  <h3>1. Install a plugin</h3>
+  <div class="cmd"><pre id="c1">/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail</pre><button data-c="c1">Copy</button></div>
+  <p>The pattern is always <code>/plugin marketplace add &lt;owner/repo&gt;</code>, then <code>/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</code>. Use <code>/plugin</code> with no arguments to browse and toggle what is installed.</p>
+  <h3>2. Install skills from a repo</h3>
+  <div class="cmd"><pre id="c2">npx skills add emilkowalski/skills</pre><button data-c="c2">Copy</button></div>
+  <h3>3. Turn something off or remove it</h3>
+  <div class="cmd"><pre id="c3">claude plugin uninstall &lt;plugin&gt;@&lt;marketplace&gt;
+claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Copy</button></div>
+  <p>To disable without removing, set the plugin to <code>false</code> under <code>enabledPlugins</code> in <code>~/.claude/settings.json</code>. Restart Claude Code after any change so the session's skill list refreshes.</p>
+  <div class="note">The uninstall commands were run on this machine. The add and install commands follow each repo's documented pattern but were not re-run while writing this guide. If a flag differs, the repo README is the reference.</div>
+</section>
+
+<section id="plugins">
+  <h2>Plugins on this machine</h2>
+  <p>Installed from marketplaces through Claude Code. State is taken from <code>enabledPlugins</code> in <code>settings.json</code>.</p>
+  <div class="tw"><table data-filter>
+    <thead><tr><th>Plugin</th><th>State</th><th>What it does</th><th>Install</th></tr></thead>
+    <tbody id="plug"></tbody>
+  </table></div>
+  <p class="empty">No rows match.</p>
+</section>
+
+<section id="cloud">
+  <h2>Cloud-synced plugins</h2>
+  <p>These sync from your claude.ai account into <code>~/.claude/plugins/synced</code>, so they are enabled or removed from the account side, not from <code>settings.json</code>. Any teammate with the same account features gets them automatically.</p>
+  <div class="tw"><table data-filter>
+    <thead><tr><th>Plugin</th><th>Skills</th><th>What it does</th></tr></thead>
+    <tbody id="cloudt"></tbody>
+  </table></div>
+  <p class="empty">No rows match.</p>
+  <h3>Figma skills, grouped</h3>
+  <div class="cols" id="figma"></div>
+  <div class="note">The Figma plugin ships two copies of every skill (<code>skills</code> and <code>skills-figquery</code>). The second set is wired to Cursor, so Claude Code only uses the first.</div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <p>Grouped by where they came from, because that is also how you install them. Each group shows its install command, then every skill in it.</p>
+  <div id="skillgroups"></div>
+</section>
+
+<section id="mcp">
+  <h2>Tool servers (MCP)</h2>
+  <p>Servers give Claude actions: browsing, files, email, design tools. Add one with <code>claude mcp add</code>, or connect it from your claude.ai account under connectors.</p>
+  <div class="tw"><table data-filter>
+    <thead><tr><th>Server</th><th>Use it for</th><th>Notes</th></tr></thead>
+    <tbody id="mcpt"></tbody>
+  </table></div>
+  <p class="empty">No rows match.</p>
+</section>
+
+<section id="changes">
+  <h2>Recent changes</h2>
+  <p>Agent 02 compares the setup with the previous run every day at 9:30 AM IST and records what was added, removed or switched on or off.</p>
+  <ul class="chg" id="chg"></ul>
+</section>
+
+<section id="overlap">
+  <h2>Overlaps and a lean setup</h2>
+  <p>Several installed skills answer the same request, and all of their descriptions load into every session. These are the groups that compete.</p>
+  <div class="tw"><table data-filter>
+    <thead><tr><th>Job</th><th>Competing tools</th><th>Suggested keep</th></tr></thead>
+    <tbody id="ov"></tbody>
+  </table></div>
+  <p class="empty">No rows match.</p>
+  <h3>Not duplicates</h3>
+  <p>The Emil Kowalski set (animate, choreograph, gestures, the review and improve skills, and the rest) is one designed family with <code>ask-emil</code> as its router. The eight GSAP skills are slices of one official library guide. Keep both as they are.</p>
+</section>
+
+<footer>Maintained by Agent 02 (Toolkit guide updater). Generated from the local Claude Code setup and the hand-written notes in <code>agent-02/curated.json</code>. Skills with no recorded source were copied in by hand, so there is no install command for them.</footer>
+</div>
+
+<script>
+var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
+var fmt=function(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>")};
+var pill=function(t){var c=t==="Enabled"||t==="Active"?"on":t==="Disabled"?"off":"dup";return '<span class="pill '+c+'">'+esc(t)+'</span>'};
+var rows=function(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")};
+var cell=function(v){return "<td>"+v+"</td>"};
+
+function render(d){
+  var when=new Date(d.generated_at);
+  var ist=isNaN(when)?d.generated_at:when.toLocaleString("en-GB",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" IST";
+  document.getElementById("meta").innerHTML=
+    "<span><b>Updated</b> "+esc(ist)+"</span><span><b>Plugins</b> "+d.counts.plugins+" local, "+d.counts.cloud+" cloud-synced</span><span><b>Skills</b> "+d.counts.skills+"</span><span><b>Refresh</b> daily, 9:30 AM IST</span>";
+
+  rows("plug",d.plugins,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(pill(p.state))+cell(fmt(p.purpose))+cell("<code>"+esc(p.install).replace(/ then /g,"</code><br><code>")+"</code>")+"</tr>"});
+  rows("cloudt",d.cloud,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(p.skills)+cell(fmt(p.purpose))+"</tr>"});
+  document.getElementById("figma").innerHTML=d.figma_groups.map(function(g){return "<div><h3>"+esc(g[0])+"</h3><ul>"+g[1].map(function(x){return "<li><code>"+esc(x)+"</code></li>"}).join("")+"</ul></div>"}).join("");
+
+  document.getElementById("skillgroups").innerHTML=d.skills.map(function(g,i){
+    var cmd=g.command?'<div class="cmd"><pre id="g'+i+'">'+esc(g.command)+'</pre><button data-c="g'+i+'">Copy</button></div>':"";
+    var note=g.source==="No recorded source"?"Copied in by hand, so there is no install command. Copy the folder from the machine that has it.":g.note;
+    return '<div class="src"><h3 style="margin:0">'+esc(g.source)+'</h3><span>'+g.skills.length+' skills</span></div>'+(note?'<p>'+fmt(note)+'</p>':"")+cmd+
+     '<div class="tw"><table data-filter><thead><tr><th>Skill</th><th>What it does</th></tr></thead><tbody>'+
+     g.skills.map(function(x){return "<tr><td>"+esc(x.name)+(x.state==="Disabled"?" "+pill("Disabled"):"")+"</td>"+cell(fmt(x.purpose))+"</tr>"}).join("")+
+     '</tbody></table></div><p class="empty">No rows match.</p>';
+  }).join("");
+
+  rows("mcpt",d.mcp,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.use))+cell(fmt(p.note))+"</tr>"});
+  rows("ov",d.overlaps,function(p){return "<tr><td style=\"white-space:normal;font-family:var(--f-body)\">"+esc(p.job)+"</td>"+cell(fmt(p.tools))+cell(fmt(p.keep))+"</tr>"});
+
+  var ch=d.changes||[];
+  document.getElementById("chg").innerHTML=ch.length?ch.map(function(c){
+    var parts=[["Added",c.added],["Removed",c.removed],["Changed",c.changed]].filter(function(x){return x[1]&&x[1].length})
+      .map(function(x){return "<p><b>"+x[0]+"</b> "+x[1].map(function(n){return "<code>"+esc(n)+"</code>"}).join(" ")+"</p>"}).join("");
+    return "<li><b>"+esc(c.date)+"</b>"+parts+"</li>"}).join(""):"<li>No changes recorded since Agent 02 started tracking. New, removed or switched plugins and skills will appear here.</li>";
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-c]"); if(!b) return;
+  var el=document.getElementById(b.dataset.c), done=function(t){b.textContent=t;setTimeout(function(){b.textContent="Copy"},1400)};
+  var sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done("Selected")};
+  try{navigator.clipboard.writeText(el.textContent).then(function(){done("Copied")},sel)}catch(x){sel()}
+});
+document.getElementById("q").addEventListener("input",function(e){
+  var v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll("table[data-filter]").forEach(function(t){
+    var n=0; t.querySelectorAll("tbody tr").forEach(function(tr){var m=!v||tr.textContent.toLowerCase().indexOf(v)>-1;tr.hidden=!m;if(m)n++});
+    var em=t.parentElement.nextElementSibling;
+    if(em&&em.classList.contains("empty")) em.style.display=n?"none":"block";
+  });
+});
+
+fetch("toolkit-data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
+ .catch(function(err){document.getElementById("meta").textContent="Could not load toolkit-data.json ("+err.message+"). Open this page from the site, not from a file.";});
+</script>
+</body>
+</html>

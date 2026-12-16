@@ -536,7 +536,7 @@
       <div class="navlbl">Contents</div>
       <nav id="nav"></nav>
     </div>
-    <div class="foot-card"><b>agent-web</b> v0.1<br>6 agents · 1 role defined</div>
+    <div class="foot-card"><b>agent-web</b> v0.1<br>6 agents · 2 roles defined</div>
   </aside>
 
   <main id="top">
@@ -2034,11 +2034,11 @@
   }
 
   /* ---------- sidebar ---------- */
-  var NAV = [["Overview", "top"], ["Topology", "network"], ["Workers", "workers-head"], ["Daily brief", "brief-head"]];
+  var NAV = [["Overview", "top"], ["Topology", "network"], ["Workers", "workers-head"], ["Daily brief", "brief-head"], ["Toolkit guide", "toolkit-guide.html"]];
   function buildNav() {
     var nav = el("nav"); clear(nav);
     NAV.forEach(function (n, i) {
-      var a = h("a"); a.href = "#" + n[1];
+      var a = h("a"); a.href = /\.html$/.test(n[1]) ? n[1] : "#" + n[1];
       if (i === 0) a.className = "on";
       a.appendChild(h("i", "0" + (i + 1)));
       a.appendChild(document.createTextNode(n[0]));
