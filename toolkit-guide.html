@@ -157,7 +157,13 @@
   .chg p b { color: #ff9bf0; margin-right: 6px; }
 
   footer { margin-top: 48px; color: var(--faint); font: 12px var(--mono); border-top: 1px solid rgba(255,43,214,.35); padding-top: 14px; max-width: 90ch; }
-.from{margin:14px 0 6px;color:var(--muted,#9aa)}
+details.cat, details.more { margin: 12px 0; }
+details.cat > summary, details.more > summary { cursor: pointer; list-style: none; font: 700 13px var(--mono); letter-spacing: .06em; color: var(--yellow); text-transform: uppercase; padding: 8px 0; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+ "; color: var(--pink); }
+details[open] > summary::before { content: "- "; }
+details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-transform: none; letter-spacing: 0; margin-left: 8px; }
+.blurb { margin: 0 0 8px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -178,37 +184,63 @@
     <div class="top">
       <div>
         <h1>Toolkit Guide</h1>
-        <div class="lead">Everything already switched on first, then what needs a manual step, with install commands.</div>
+        <div class="lead">What is installed in Claude Code on this machine, what each thing is for, and how to add it on yours.</div>
       </div>
       <label class="search">
         <span>$</span>
-        <input id="q" type="search" placeholder="grep skills, plugins, tools…" autocomplete="off" aria-label="Filter tables">
+        <input id="q" type="search" placeholder="search by name or purpose…" autocomplete="off" aria-label="Filter tables">
       </label>
     </div>
 
     <section class="kpis" id="kpis" aria-label="Summary"></section>
 
-    <section id="ready">
-      <div class="sec-head"><div class="st"><em>§01</em>Ready to use</div>
-        <div class="cap">Already installed and switched on. Nothing to do. Grouped by what each one is for.</div></div>
+    <section id="start">
+      <div class="sec-head"><div class="st"><em>01</em>Start here</div>
+        <div class="cap">New to this? Read this part first. It takes two minutes.</div></div>
+      <div class="cols">
+        <div class="card"><h3>Plugin</h3><p>A bundle of skills and tools you add from a marketplace. Example: <code>ponytail</code>.</p></div>
+        <div class="card"><h3>Skill</h3><p>A set of instructions Claude loads when your request matches it. Example: <code>animate</code> for building an animation.</p></div>
+        <div class="card"><h3>Tool server</h3><p>Lets Claude do things outside the chat: browse a page, read files, send mail.</p></div>
+      </div>
+      <p>This page is arranged in the order you will need it: <b>find</b> a skill by what you want to do, <b>install</b> it, then <b>turn it on or off</b>. Anything marked <span class="pill off">Off</span> is on the machine but not loaded.</p>
+      <h3>Install a plugin</h3>
+      <div class="cmd"><pre id="c1">/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail</pre><button data-c="c1">Copy</button></div>
+      <p>The pattern is always <code>/plugin marketplace add &lt;owner/repo&gt;</code>, then <code>/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</code>. Run <code>/plugin</code> with no arguments to browse and toggle what is installed.</p>
+      <h3>Install skills from a repo</h3>
+      <div class="cmd"><pre id="c2">npx skills add emilkowalski/skills</pre><button data-c="c2">Copy</button></div>
+      <p>Skills land in <code>~/.agents/skills</code> and are linked into <code>~/.claude/skills</code>. Every install command for this machine is in <a href="#install">Install commands</a>.</p>
+      <h3>Turn something off or remove it</h3>
+      <div class="cmd"><pre id="c3">claude plugin uninstall &lt;plugin&gt;@&lt;marketplace&gt;
+claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Copy</button></div>
+      <p>To switch a plugin off without removing it, set it to <code>false</code> under <code>enabledPlugins</code> in <code>~/.claude/settings.json</code>. Restart Claude Code after any change so the skill list refreshes.</p>
+      <div class="note">The uninstall commands were run on this machine. The add and install commands follow each repo's documented pattern but were not re-run when this guide was written. If a flag differs, the repo README is the reference.</div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><div class="st"><em>02</em>Find a skill by task</div>
+        <div class="cap">Pick the group that matches what you want to do. Each skill has one line on what it does and the repo it comes from.</div></div>
+      <div id="skillcats"></div>
+    </section>
+
+    <section id="plugins">
+      <div class="sec-head"><div class="st"><em>03</em>Plugins and tool servers</div>
+        <div class="cap">The bigger add-ons. Plugins bundle skills, tool servers let Claude act outside the chat.</div></div>
       <h3>Plugins</h3>
       <div class="card tw"><table data-filter>
-        <thead><tr><th>Plugin</th><th>What it does</th></tr></thead>
+        <thead><tr><th>Plugin</th><th>Status</th><th>What it does</th></tr></thead>
         <tbody id="plug"></tbody>
       </table></div>
       <p class="empty">no rows match</p>
       <h3>Cloud plugins</h3>
-      <p>Synced from your claude.ai account, so they are switched on or off from the account, not from settings.json.</p>
+      <p>These come from your claude.ai account, so you switch them on or off there, not in settings.json.</p>
       <div class="card tw"><table data-filter>
         <thead><tr><th>Plugin</th><th>Skills</th><th>What it does</th></tr></thead>
         <tbody id="cloudt"></tbody>
       </table></div>
       <p class="empty">no rows match</p>
-      <div class="cols" id="figma"></div>
-      <h3>Skills, by purpose</h3>
-      <div id="skillcats"></div>
+      <details class="more"><summary>Figma skills, grouped</summary><div class="cols" id="figma"></div></details>
       <h3>Tool servers</h3>
-      <p>Servers give Claude actions: browsing, files, mail, design tools. Add one with claude mcp add or connect it in claude.ai.</p>
       <div class="card tw"><table data-filter>
         <thead><tr><th>Server</th><th>Use it for</th><th>Notes</th></tr></thead>
         <tbody id="mcpt"></tbody>
@@ -216,51 +248,36 @@
       <p class="empty">no rows match</p>
     </section>
 
-    <section id="sources">
-      <div class="sec-head"><div class="st"><em>§02</em>Install sources</div>
-        <div class="cap">Grouped by purpose, then by where each skill group comes from. Run the command on a new machine to get the whole group.</div></div>
-      <div id="srcs"></div>
-    </section>
-
-    <section id="start">
-      <div class="sec-head"><div class="st"><em>§03</em>Quick start</div>
-        <div class="cap">Three ways things get installed: plugins from a marketplace, skills from a GitHub repo, tool servers with the mcp command.</div></div>
-      <h3>1. Install a plugin</h3>
-      <div class="cmd"><pre id="c1">/plugin marketplace add DietrichGebert/ponytail
-/plugin install ponytail@ponytail</pre><button data-c="c1">Copy</button></div>
-      <p>The pattern is always <code>/plugin marketplace add &lt;owner/repo&gt;</code>, then <code>/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</code>. Run <code>/plugin</code> with no arguments to browse and toggle what is installed.</p>
-      <h3>2. Install skills from a repo</h3>
-      <div class="cmd"><pre id="c2">npx skills add emilkowalski/skills</pre><button data-c="c2">Copy</button></div>
-      <p>Skills land in <code>~/.agents/skills</code> and are linked into <code>~/.claude/skills</code>.</p>
-      <h3>3. Turn something off or remove it</h3>
-      <div class="cmd"><pre id="c3">claude plugin uninstall &lt;plugin&gt;@&lt;marketplace&gt;
-claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Copy</button></div>
-      <p>To disable without removing, set the plugin to <code>false</code> under <code>enabledPlugins</code> in <code>~/.claude/settings.json</code>. Restart Claude Code after any change so the skill list refreshes.</p>
-      <div class="note">The uninstall commands were run on this machine. The add and install commands follow each repo's documented pattern but were not re-run when this guide was written. If a flag differs, the repo README is the reference.</div>
-    </section>
-
-    <section id="changes">
-      <div class="sec-head"><div class="st"><em>§04</em>Recent changes</div>
-        <div class="cap">Agent 02 compares the setup with its last run every day at 9:30 AM IST and logs what moved.</div></div>
-      <ul class="chg" id="chg"></ul>
-    </section>
-
-    <section id="overlap">
-      <div class="sec-head"><div class="st"><em>§05</em>Overlaps</div>
-        <div class="cap">Several installed tools answer the same request, and every description loads into every session. These compete.</div></div>
+    <section id="install">
+      <div class="sec-head"><div class="st"><em>04</em>Install commands</div>
+        <div class="cap">One command per source. Run it on a new machine to get that whole set of skills.</div></div>
       <div class="card tw"><table data-filter>
-        <thead><tr><th>Job</th><th>Competing tools</th><th>Suggested keep</th></tr></thead>
-        <tbody id="ov"></tbody>
+        <thead><tr><th>Source</th><th>Skills</th><th>About</th><th>Command</th></tr></thead>
+        <tbody id="srcs"></tbody>
       </table></div>
       <p class="empty">no rows match</p>
-      <h3>Not duplicates</h3>
-      <p>The Emil Kowalski set (animate, choreograph, gestures, the review and improve skills and the rest) is one designed family with <code>ask-emil</code> as its router. The eight GSAP skills are slices of one official library guide. Keep both.</p>
     </section>
 
     <section id="action">
-      <div class="sec-head"><div class="st"><em>§06</em>Needs a manual step</div>
-        <div class="cap">Present on this machine but switched off, or added but never installed. Run the command to turn each one on.</div></div>
+      <div class="sec-head"><div class="st"><em>05</em>Turn things on</div>
+        <div class="cap">On this machine but switched off, or added but never installed. Run the command to turn each one on, then restart Claude Code.</div></div>
       <div id="todo"></div>
+    </section>
+
+    <section id="more">
+      <div class="sec-head"><div class="st"><em>06</em>Housekeeping</div>
+        <div class="cap">Not needed to get started. Useful when you tidy your setup.</div></div>
+      <details class="more" open><summary>Recent changes</summary>
+        <p>Agent 02 compares the setup with its last run every day at 9:30 AM IST and logs what moved.</p>
+        <ul class="chg" id="chg"></ul></details>
+      <details class="more"><summary>Overlaps: tools that do the same job</summary>
+        <p>Several installed tools answer the same request, and every description loads into every session. These compete.</p>
+        <div class="card tw"><table data-filter>
+          <thead><tr><th>Job</th><th>Competing tools</th><th>Suggested keep</th></tr></thead>
+          <tbody id="ov"></tbody>
+        </table></div>
+        <p class="empty">no rows match</p>
+        <p><b>Not duplicates:</b> the Emil Kowalski set (animate, choreograph, gestures, the review and improve skills and the rest) is one designed family with <code>ask-emil</code> as its router. The eight GSAP skills are slices of one official library guide. Keep both.</p></details>
     </section>
 
     <footer>Maintained by Agent 02, the toolkit guide updater. Built from the local Claude Code setup plus the hand-written notes in agent-02/curated.json. Skills with no recorded source were copied in by hand, so there is no install command for them.</footer>
@@ -274,10 +291,10 @@ var pill=function(t){var c=t==="Enabled"||t==="Active"?"on":t==="Disabled"?"off"
 var rows=function(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")};
 var cell=function(v){return "<td>"+v+"</td>"};
 
-var NAV=[["Overview","top"],["Ready to use","ready"],["Install sources","sources"],["Quick start","start"],["Changes","changes"],["Overlaps","overlap"],["Needs a step","action"]];
+var NAV=[["Overview","top"],["Start here","start"],["Find a skill","skills"],["Plugins & tools","plugins"],["Install commands","install"],["Turn things on","action"],["Housekeeping","more"]];
 (function(){
   var nav=document.getElementById("nav");
-  nav.innerHTML=NAV.map(function(n,i){return '<a href="#'+n[1]+'"'+(i===0?' class="on"':"")+'><i>0'+(i+1)+'</i>'+n[0]+'</a>'}).join("");
+  nav.innerHTML=NAV.map(function(n,i){return '<a href="#'+n[1]+'"'+(i===0?' class="on"':"")+'><i>'+(i?'0'+i:'··')+'</i>'+n[0]+'</a>'}).join("");
   var links=nav.querySelectorAll("a");
   var mark=function(id){links.forEach(function(a){a.className=a.getAttribute("href")==="#"+id?"on":""})};
   links.forEach(function(a){a.addEventListener("click",function(){mark(a.getAttribute("href").slice(1))})});
@@ -292,50 +309,48 @@ var NAV=[["Overview","top"],["Ready to use","ready"],["Install sources","sources
   track();
 })();
 
+var BLURB={"Design and UI":"Make interfaces look designed: layout, type, color, components.","Animation and motion":"Add motion that feels right, and fix janky or pointless animation.","Frontend and React":"React and Next.js code quality, performance and deployment.","Writing and content":"Docs, copy and tone of voice.","Thinking and strategy":"Ways of reasoning about a problem before building.","Video":"Make videos from code with Remotion.","Testing and quality":"Find bugs, review work, test before shipping.","Planning and process":"Specs, task breakdown, git and release habits.","Security and compliance":"Security review and regulatory checks.","Skills tooling":"Helpers for finding and managing skills."};
 function render(d){
   var when=new Date(d.generated_at);
   var ist=isNaN(when)?d.generated_at:when.toLocaleString("en-GB",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" IST";
+  var all=[];
+  d.skills.forEach(function(g){g.skills.forEach(function(x){all.push({n:x.name,st:x.state,p:x.purpose,c:x.category||"Other",src:g.source})})});
+  var active=all.filter(function(x){return x.st==="Active"}), off=all.filter(function(x){return x.st==="Disabled"});
+  var dp=d.plugins.filter(function(p){return p.state==="Disabled"}), np=d.plugins.filter(function(p){return p.state==="Not installed"});
   var kpi=function(label,val,sub,rgb,sm){return '<div class="card kpi" style="--c:'+rgb+'"><div class="l">'+label+'</div><div class="v'+(sm?" sm":"")+'">'+val+'</div><div class="s">'+sub+'</div></div>'};
-  var dis=d.plugins.filter(function(p){return p.state==="Disabled"}).length;
   document.getElementById("kpis").innerHTML=
-    kpi("Plugins",d.counts.plugins,dis+" disabled","0,240,255")+
-    kpi("Cloud plugins",d.counts.cloud,"synced from claude.ai","255,43,214")+
-    kpi("Skills",d.counts.skills,d.skills.length+" sources","252,238,10")+
+    kpi("Skills ready",active.length,"across "+d.skills.length+" sources","252,238,10")+
+    kpi("Plugins on",d.plugins.filter(function(p){return p.state==="Enabled"}).length,d.counts.cloud+" more from claude.ai","0,240,255")+
+    kpi("Needs turning on",off.length+dp.length+np.length,"see section 05","255,43,214")+
     kpi("Updated",esc(ist),"refreshes daily, 9:30 AM IST","57,255,136",true);
   document.getElementById("foot").innerHTML="<b>agent-02</b> toolkit guide<br>"+d.counts.plugins+" plugins · "+d.counts.skills+" skills";
 
-  var on=function(x){return x.state==="Enabled"};
-  rows("plug",d.plugins.filter(on),function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.purpose))+"</tr>"});
+  var srcName=function(x){return x==="No recorded source"?"copied by hand":x};
+  var cats={};all.forEach(function(x){(cats[x.c]=cats[x.c]||[]).push(x)});
+  var order=Object.keys(cats).sort(function(a,b){return a==="Other"?1:b==="Other"?-1:cats[b].length-cats[a].length||a.localeCompare(b)});
+  document.getElementById("skillcats").innerHTML=order.map(function(c){
+    var list=cats[c].slice().sort(function(a,b){return (a.st==="Disabled")-(b.st==="Disabled")||a.n.localeCompare(b.n)});
+    return '<details class="cat" open><summary>'+esc(c)+'<small>'+list.length+' skills</small></summary>'+(BLURB[c]?'<p class="blurb">'+esc(BLURB[c])+'</p>':"")+
+      '<div class="card tw"><table data-filter><thead><tr><th>Skill</th><th>What it does</th><th>From</th></tr></thead><tbody>'+
+      list.map(function(x){return "<tr><td>"+esc(x.n)+(x.st==="Disabled"?" "+pill("Disabled"):"")+"</td>"+cell(fmt(x.p))+cell("<code>"+esc(srcName(x.src))+"</code>")+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p></details>'}).join("");
+
+  rows("plug",d.plugins,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(pill(p.state))+cell(fmt(p.purpose))+"</tr>"});
   rows("cloudt",d.cloud,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(p.skills)+cell(fmt(p.purpose))+"</tr>"});
   document.getElementById("figma").innerHTML=d.figma_groups.map(function(g){return '<div class="card"><h3>'+esc(g[0])+"</h3><ul>"+g[1].map(function(x){return "<li><code>"+esc(x)+"</code></li>"}).join("")+"</ul></div>"}).join("");
+  rows("mcpt",d.mcp,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.use))+cell(fmt(p.note))+"</tr>"});
 
-  var all=[];
-  d.skills.forEach(function(g){g.skills.forEach(function(x){all.push({n:x.name,st:x.state,p:x.purpose,c:x.category||"Other",src:g.source})})});
-  var cats={};all.filter(function(x){return x.st==="Active"}).forEach(function(x){(cats[x.c]=cats[x.c]||[]).push(x)});
-  var order=Object.keys(cats).sort(function(a,b){return a==="Other"?1:b==="Other"?-1:cats[b].length-cats[a].length||a.localeCompare(b)});
-  var bySrc=function(list){var m={};list.forEach(function(x){(m[x.src]=m[x.src]||[]).push(x)});return Object.keys(m).sort(function(a,b){return a==="No recorded source"?1:b==="No recorded source"?-1:m[b].length-m[a].length||a.localeCompare(b)}).map(function(k){return [k,m[k]]})};
-  var srcName=function(x){return x==="No recorded source"?"Copied by hand":x};
-  var cmdOf={};d.skills.forEach(function(g){cmdOf[g.source]=g.command});
-  document.getElementById("skillcats").innerHTML=order.map(function(c){
-    return '<div class="src"><h3>'+esc(c)+'</h3><span>'+cats[c].length+' skills</span></div>'+bySrc(cats[c]).map(function(g){
-      return '<p class="from">From <code>'+esc(srcName(g[0]))+'</code> · '+g[1].length+'</p><div class="card tw"><table data-filter><thead><tr><th>Skill</th><th>What it does</th></tr></thead><tbody>'+
-      g[1].map(function(x){return "<tr><td>"+esc(x.n)+"</td>"+cell(fmt(x.p))+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p>'}).join("")}).join("");
-  var k=0;
-  document.getElementById("srcs").innerHTML=order.map(function(c){
-    return '<div class="src"><h3>'+esc(c)+'</h3><span>'+cats[c].length+' skills</span></div>'+bySrc(cats[c]).map(function(g){
-      var id="g"+(k++), cmd=cmdOf[g[0]], note=g[0]==="No recorded source"?"Copied in by hand, so there is no install command. Copy the folder from the machine that has it.":((d.skills.filter(function(x){return x.source===g[0]})[0]||{}).note||"");
-      return '<p class="from">From <code>'+esc(srcName(g[0]))+'</code> · '+g[1].length+' skills: '+g[1].map(function(x){return "<code>"+esc(x.n)+"</code>"}).join(" ")+'</p>'+(note?'<p>'+fmt(note)+'</p>':"")+(cmd?'<div class="cmd"><pre id="'+id+'">'+esc(cmd)+'</pre><button data-c="'+id+'">Copy</button></div>':"")}).join("")}).join("");
+  document.getElementById("srcs").innerHTML=d.skills.map(function(g,i){
+    var note=g.source==="No recorded source"?"Copied in by hand. Copy the folder from the machine that has it.":g.note;
+    var cmd=g.command?'<div class="cmd"><pre id="g'+i+'">'+esc(g.command)+'</pre><button data-c="g'+i+'">Copy</button></div>':"none";
+    return "<tr><td>"+esc(srcName(g.source))+"</td>"+cell(g.skills.length)+'<td style="white-space:normal">'+fmt(note||"")+"</td>"+cell(cmd)+"</tr>"}).join("");
 
-  var todo="", tbl=function(title,note,head,body){return '<div class="src"><h3>'+title+'</h3></div><p>'+note+'</p><div class="card tw"><table data-filter><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div><p class="empty">no rows match</p>'};
-  var dp=d.plugins.filter(function(p){return p.state==="Disabled"}), np=d.plugins.filter(function(p){return p.state==="Not installed"}), ds=all.filter(function(x){return x.st==="Disabled"});
-  if(dp.length) todo+=tbl("Plugins installed but disabled","Run the command, then restart Claude Code.","<th>Plugin</th><th>What it does</th><th>Enable</th>",dp.map(function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.purpose))+cell("<code>"+esc(p.install)+"</code>")+"</tr>"}).join(""));
-  if(np.length) todo+=tbl("Marketplaces added, plugin not installed","The marketplace is registered but no plugin was installed from it.","<th>Plugin</th><th>What it does</th><th>Install</th>",np.map(function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.purpose))+cell("<code>"+esc(p.install)+"</code>")+"</tr>"}).join(""));
-  if(ds.length) todo+=tbl("Skills parked in skills-disabled","Kept on disk but not loaded. Move the folder back to switch one on.","<th>Skill</th><th>What it does</th><th>Enable</th>",ds.map(function(x){return "<tr><td>"+esc(x.n)+"</td>"+cell(fmt(x.p))+cell("<code>mv ~/.claude/skills-disabled/"+esc(x.n)+" ~/.claude/skills/"+esc(x.n)+"</code>")+"</tr>"}).join(""));
+  var todo="", tbl=function(title,note,head,body){return '<h3>'+title+'</h3><p>'+note+'</p><div class="card tw"><table data-filter><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div><p class="empty">no rows match</p>'};
+  if(dp.length) todo+=tbl("Plugins installed but off","Run the command, then restart Claude Code.","<th>Plugin</th><th>What it does</th><th>Turn on</th>",dp.map(function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.purpose))+cell("<code>"+esc(p.install)+"</code>")+"</tr>"}).join(""));
+  if(np.length) todo+=tbl("Added but not installed","The marketplace is registered but no plugin was installed from it.","<th>Plugin</th><th>What it does</th><th>Install</th>",np.map(function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.purpose))+cell("<code>"+esc(p.install)+"</code>")+"</tr>"}).join(""));
+  if(off.length) todo+=tbl("Skills parked in skills-disabled","Kept on disk but not loaded. Move the folder back to turn one on.","<th>Skill</th><th>What it does</th><th>Turn on</th>",off.map(function(x){return "<tr><td>"+esc(x.n)+"</td>"+cell(fmt(x.p))+cell("<code>mv ~/.claude/skills-disabled/"+esc(x.n)+" ~/.claude/skills/"+esc(x.n)+"</code>")+"</tr>"}).join(""));
   document.getElementById("todo").innerHTML=todo||"<p>Nothing waiting. Everything on this machine is switched on.</p>";
 
-  rows("mcpt",d.mcp,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.use))+cell(fmt(p.note))+"</tr>"});
   rows("ov",d.overlaps,function(p){return '<tr><td style="white-space:normal;font-family:var(--sans);color:var(--text)">'+esc(p.job)+"</td>"+cell(fmt(p.tools))+cell(fmt(p.keep))+"</tr>"});
-
   var ch=d.changes||[];
   document.getElementById("chg").innerHTML=ch.length?ch.map(function(c){
     var parts=[["Added",c.added],["Removed",c.removed],["Changed",c.changed]].filter(function(x){return x[1]&&x[1].length})
@@ -351,6 +366,7 @@ document.addEventListener("click",function(e){
 });
 document.getElementById("q").addEventListener("input",function(e){
   var v=e.target.value.trim().toLowerCase();
+  if(v)document.querySelectorAll("details").forEach(function(x){x.open=true});
   document.querySelectorAll("table[data-filter]").forEach(function(t){
     var n=0; t.querySelectorAll("tbody tr").forEach(function(tr){var m=!v||tr.textContent.toLowerCase().indexOf(v)>-1;tr.hidden=!m;if(m)n++});
     var em=t.parentElement.nextElementSibling;
