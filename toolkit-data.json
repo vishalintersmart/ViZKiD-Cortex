@@ -560,27 +560,27 @@
   {
    "source": "remotion-dev/skills",
    "command": "npx skills add remotion-dev/skills",
-   "note": "",
+   "note": "Programmatic video in React. Only 4 of 14 installed.",
    "skills": [
     {
      "name": "remotion-best-practices",
      "state": "Active",
-     "purpose": "Router for all Remotion skills"
+     "purpose": "Router for all Remotion skills: picks the right one for a video task."
     },
     {
      "name": "remotion-create",
      "state": "Active",
-     "purpose": "Create a new Remotion video"
+     "purpose": "Start a new Remotion video project."
     },
     {
      "name": "remotion-docs",
      "state": "Active",
-     "purpose": "Search Remotion documentation"
+     "purpose": "Search the Remotion documentation."
     },
     {
      "name": "remotion-render",
      "state": "Active",
-     "purpose": "Export a Remotion video, still image, or editable OpenTimelineIO timeline"
+     "purpose": "Export a Remotion video, still image or editable timeline."
     }
    ]
   },
@@ -592,19 +592,19 @@
     {
      "name": "hallmark",
      "state": "Active",
-     "purpose": "Design skill for websites and new pages that look designed, not generated."
+     "purpose": "Builds new websites and pages that look designed, not generated. Opt-in only."
     }
    ]
   },
   {
    "source": "alexburlis/glassyui",
    "command": "npx skills add alexburlis/glassyui",
-   "note": "",
+   "note": "Glass-style UI library.",
    "skills": [
     {
      "name": "glassyui",
      "state": "Active",
-     "purpose": "Build or restyle React, Next.js, and Expo interfaces with Glassy UI."
+     "purpose": "Build or restyle React, Next.js and Expo screens with the Glassy UI glass components."
     }
    ]
   },
@@ -623,12 +623,12 @@
   {
    "source": "shadcn-ui/ui",
    "command": "npx skills add shadcn-ui/ui",
-   "note": "",
+   "note": "Official shadcn/ui skill.",
    "skills": [
     {
      "name": "shadcn",
      "state": "Active",
-     "purpose": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces."
+     "purpose": "Add, fix, style and compose shadcn/ui components and presets (official skill)."
     }
    ]
   },
@@ -829,5 +829,5 @@
   "cloud": 9,
   "skills": 82
  },
- "generated_at": "2026-12-16T18:21+05:30"
+ "generated_at": "2026-12-16T18:22+05:30"
 }
