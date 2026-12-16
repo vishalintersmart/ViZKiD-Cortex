@@ -105,6 +105,18 @@
  ],
  "items": [
   {
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/d7c60cc8e0dc39d0ac3109cb31cbb6dacd177a5d",
+   "source": "emil-skills",
+   "group": "Skills and plugins",
+   "label": "emilkowalski/skills",
+   "title": "Remove hidden characters so the plugin passes directory review",
+   "url": "https://github.com/emilkowalski/skills/commit/d7c60cc8e0dc39d0ac3109cb31cbb6dacd177a5d",
+   "date": "2026-12-16",
+   "summary": "Remove hidden characters so the plugin passes directory review The automated review refused 26190d5 for characters that don't show on screen. PLAN-TEMPLATE.md hid zero-width spaces in front of its inner code fences; a four-backtick outer fence does the same…",
+   "breaking": true,
+   "first_seen": "2026-12-16"
+  },
+  {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/7ead17681c1739b1aaa15c775f2e31fff0e9f85b",
    "source": "emil-skills",
    "group": "Skills and plugins",
@@ -114,18 +126,6 @@
    "date": "2026-12-16",
    "summary": "Keep the README banner and badge Matt Pocock's plugin passed the directory review with the same remote README images, so they aren't what the check refuses. Only the icon file needs to go. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
    "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/688ad9e892e9815f41519459520db2a6cb00caa3",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Remove icon reference from plugin.json so the plugin passes directory…",
-   "url": "https://github.com/emilkowalski/skills/commit/688ad9e892e9815f41519459520db2a6cb00caa3",
-   "date": "2026-12-16",
-   "summary": "Remove icon reference from plugin.json so the plugin passes directory review The directory's automated check refuses a new plugin when any text points to the icon. The manifest's icon field was the only reference. Co-Authored-By: Claude Opus 5.5…",
-   "breaking": true,
    "first_seen": "2026-12-16"
   },
   {
@@ -153,14 +153,14 @@
    "first_seen": "2026-12-16"
   },
   {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/3974db40a0dafead7e1829cd933ba4e7addd0d3a",
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
    "source": "emil-skills",
    "group": "Skills and plugins",
    "label": "emilkowalski/skills",
-   "title": "Merge pull request #69 from emilkowalski/remove-icon-reference",
-   "url": "https://github.com/emilkowalski/skills/commit/3974db40a0dafead7e1829cd933ba4e7addd0d3a",
+   "title": "Merge pull request #71 from emilkowalski/remove-hidden-characters",
+   "url": "https://github.com/emilkowalski/skills/commit/2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
    "date": "2026-12-16",
-   "summary": "Merge pull request #69 from emilkowalski/remove-icon-reference Remove icon reference from plugin.json",
+   "summary": "Merge pull request #71 from emilkowalski/remove-hidden-characters Remove hidden characters so the plugin passes directory review",
    "breaking": true,
    "first_seen": "2026-12-16"
   },
@@ -174,6 +174,18 @@
    "date": "2026-12-16",
    "summary": "Merge pull request #70 from emilkowalski/remove-all-images Remove the plugin icon so the plugin passes directory review",
    "breaking": true,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "v2.1.349",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+   "date": "2026-12-16",
+   "summary": "What's changed Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at https://github.com/anthropics/claude-code/issues Added Claude Platform, a built-in plugin that…",
+   "breaking": false,
    "first_seen": "2026-12-16"
   },
   {
@@ -617,18 +629,6 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
    "date": "2026-12-03",
    "summary": "What's changed Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console Added support for a base URL on Amazon Bedrock, Mantle,…",
-   "breaking": false,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
-   "source": "claude-code",
-   "group": "Claude Code",
-   "label": "Claude Code releases",
-   "title": "v2.1.335",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
-   "date": "2026-12-03",
-   "summary": "What's changed Added claude mcp add --web to add a remote MCP server as a claude.ai connector from your terminal, on paid plans Added Tab completion for /model , /effort , /mcp , /advisor , /tui and /color arguments; in these and the /plugin and /config…",
    "breaking": false,
    "first_seen": "2026-12-16"
   },
@@ -1095,7 +1095,7 @@
   {
    "kind": "update",
    "target": "Claude Code",
-   "title": "Claude Code 2.1.293 → 2.1.348",
+   "title": "Claude Code 2.1.348 → 2.1.349",
    "why": "Your installed version is behind the newest release. Run `claude update`, then read the release notes below for anything the guide should mention.",
    "evidence": [
     [
@@ -1147,17 +1147,17 @@
    "why": "You use 21 skills from here. Refresh with `npx skills add emilkowalski/skills` and check the guide's purpose lines.",
    "evidence": [
     [
-     "Keep the README banner and badge",
-     "https://github.com/emilkowalski/skills/commit/7ead17681c1739b1aaa15c775f2e31fff0e9f85b"
+     "Remove hidden characters so the plugin passes directory review",
+     "https://github.com/emilkowalski/skills/commit/d7c60cc8e0dc39d0ac3109cb31cbb6dacd177a5d"
     ]
    ]
   }
  ],
- "toolkit_generated_at": "2026-12-16T22:57+05:30",
+ "toolkit_generated_at": "2026-12-16T23:59+05:30",
  "counts": {
   "items": 68,
   "new_today": 68,
   "advice": 5
  },
- "generated_at": "2026-12-16T23:36+05:30"
+ "generated_at": "2026-12-16T23:59+05:30"
 }
