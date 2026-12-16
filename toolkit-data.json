@@ -26,14 +26,14 @@
    "id": "agent-skills@addy-agent-skills",
    "state": "Disabled",
    "purpose": "Engineering process skills: spec, plan, TDD, review, security, shipping. Its content is also available as separate skills.",
-   "install": "/plugin marketplace add https://github.com/addyosmani/agent-skills.git then /plugin install agent-skills@addy-agent-skills"
+   "install": "claude plugin enable agent-skills@addy-agent-skills"
   },
   {
    "name": "frontend-design",
    "id": "frontend-design@claude-plugins-official",
    "state": "Disabled",
    "purpose": "Guidance for distinctive visual design on new UI. Overlaps impeccable and unslop.",
-   "install": "/plugin marketplace add anthropics/claude-plugins-official then /plugin install frontend-design@claude-plugins-official"
+   "install": "claude plugin enable frontend-design@claude-plugins-official"
   },
   {
    "name": "claude-mem",
@@ -151,13 +151,6 @@
    "version": "",
    "purpose": "Tool server only: GitHub access. Currently fails to connect.",
    "skill_names": []
-  },
-  {
-   "name": "playwright",
-   "skills": 0,
-   "version": "",
-   "purpose": "Tool server only: browser automation.",
-   "skill_names": []
   }
  ],
  "figma_groups": [
@@ -215,107 +208,149 @@
     {
      "name": "animate",
      "state": "Active",
-     "purpose": "Build one web animation, deciding purpose, tool, properties, curve and exit."
+     "purpose": "Build one web animation, deciding purpose, tool, properties, curve and exit.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "animate-expo",
      "state": "Active",
-     "purpose": "Animation and gestures in React Native and Expo."
+     "purpose": "Animation and gestures in React Native and Expo.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "animation-performance",
      "state": "Active",
-     "purpose": "Fix janky or dropped-frame animation."
+     "purpose": "Fix janky or dropped-frame animation.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "animation-vocabulary",
      "state": "Active",
-     "purpose": "Turns a vague description of an effect into its exact name."
+     "purpose": "Turns a vague description of an effect into its exact name.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "apple-design",
      "state": "Active",
-     "purpose": "Apple-style fluid, physical interaction on the web."
+     "purpose": "Apple-style fluid, physical interaction on the web.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "ask-emil",
      "state": "Active",
-     "purpose": "Router: tells you which skill fits your situation."
+     "purpose": "Router: tells you which skill fits your situation.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "ask-sonner",
      "state": "Active",
-     "purpose": "Guide to the Sonner toast library."
+     "purpose": "Guide to the Sonner toast library.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "break-ui",
      "state": "Active",
-     "purpose": "Stress-tests UI with worst-case data behind a toggle."
+     "purpose": "Stress-tests UI with worst-case data behind a toggle.",
+     "category": "Testing and quality",
+     "curated": true
     },
     {
      "name": "choreograph",
      "state": "Active",
-     "purpose": "Coordinate several elements animating together: staggers, entrances, view swaps."
+     "purpose": "Coordinate several elements animating together: staggers, entrances, view swaps.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "emil-design-eng",
      "state": "Active",
-     "purpose": "Core philosophy for UI polish and component details."
+     "purpose": "Core philosophy for UI polish and component details.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "find-animation-opportunities",
      "state": "Active",
-     "purpose": "Finds places that should animate and proposes exact values."
+     "purpose": "Finds places that should animate and proposes exact values.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "fix-layout-shift",
      "state": "Active",
-     "purpose": "Finds and fixes layout shift, with before and after video."
+     "purpose": "Finds and fixes layout shift, with before and after video.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "gestures",
      "state": "Active",
-     "purpose": "Drag, swipe and sheet interactions that follow the finger and stay interruptible."
+     "purpose": "Drag, swipe and sheet interactions that follow the finger and stay interruptible.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "improve-animations",
      "state": "Active",
-     "purpose": "Read-only motion audit with prioritized plans for other agents."
+     "purpose": "Read-only motion audit with prioritized plans for other agents.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "learn-taste",
      "state": "Active",
-     "purpose": "Turns a session's design corrections into rules."
+     "purpose": "Turns a session's design corrections into rules.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "mobile-native",
      "state": "Active",
-     "purpose": "Makes a web app feel native on a phone."
+     "purpose": "Makes a web app feel native on a phone.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "pick-ui-library",
      "state": "Active",
-     "purpose": "Chooses a library from a curated list for a frontend task."
+     "purpose": "Chooses a library from a curated list for a frontend task.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "prototype",
      "state": "Active",
-     "purpose": "Builds several different versions behind a live picker."
+     "purpose": "Builds several different versions behind a live picker.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "remove-animations",
      "state": "Active",
-     "purpose": "Removes motion that has no purpose."
+     "purpose": "Removes motion that has no purpose.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "review-animations",
      "state": "Active",
-     "purpose": "Strict review of motion code against a craft bar."
+     "purpose": "Strict review of motion code against a craft bar.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "write-swift",
      "state": "Active",
-     "purpose": "Modern Swift 6 and iOS code."
+     "purpose": "Modern Swift 6 and iOS code.",
+     "category": "Design and UI",
+     "curated": true
     }
    ]
   },
@@ -327,87 +362,121 @@
     {
      "name": "adaptive-communication",
      "state": "Active",
-     "purpose": "Handles ambiguous or hedged requests."
+     "purpose": "Handles ambiguous or hedged requests.",
+     "category": "Writing and content",
+     "curated": true
     },
     {
      "name": "agentic-ux-design-relationship-centric-interfaces",
      "state": "Active",
-     "purpose": "UI for AI products that build memory and trust."
+     "purpose": "UI for AI products that build memory and trust.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "bencium-aeo",
      "state": "Active",
-     "purpose": "Content tuned for AI search citations."
+     "purpose": "Content tuned for AI search citations.",
+     "category": "Writing and content",
+     "curated": true
     },
     {
      "name": "bencium-code-conventions",
      "state": "Active",
-     "purpose": "One author's code style and stack conventions."
+     "purpose": "One author's code style and stack conventions.",
+     "category": "Planning and process",
+     "curated": true
     },
     {
      "name": "bencium-controlled-ux-designer",
      "state": "Active",
-     "purpose": "UI/UX guidance that asks before making design decisions."
+     "purpose": "UI/UX guidance that asks before making design decisions.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "bencium-impact-designer",
      "state": "Active",
-     "purpose": "Distinctive production frontends that avoid generic AI looks."
+     "purpose": "Distinctive production frontends that avoid generic AI looks.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "bencium-innovative-ux-designer",
      "state": "Active",
-     "purpose": "Builds an original visual language from ten type-led directions."
+     "purpose": "Builds an original visual language from ten type-led directions.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "design-audit",
      "state": "Active",
-     "purpose": "Visual audit and phased polish plan."
+     "purpose": "Visual audit and phased polish plan.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "design-qe",
      "state": "Active",
-     "purpose": "Checks a page against its design tokens in a real browser."
+     "purpose": "Checks a page against its design tokens in a real browser.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "eu-ai-act-reviewer",
      "state": "Active",
-     "purpose": "Flags EU AI Act provisions with citations. Not legal advice."
+     "purpose": "Flags EU AI Act provisions with citations. Not legal advice.",
+     "category": "Security and compliance",
+     "curated": true
     },
     {
      "name": "human-architect-mindset",
      "state": "Active",
-     "purpose": "Architectural thinking and problem decomposition."
+     "purpose": "Architectural thinking and problem decomposition.",
+     "category": "Thinking and strategy",
+     "curated": true
     },
     {
      "name": "hungarian-humanizer",
      "state": "Active",
-     "purpose": "Removes AI markers from Hungarian text."
+     "purpose": "Removes AI markers from Hungarian text.",
+     "category": "Writing and content",
+     "curated": true
     },
     {
      "name": "insurgent-campaign",
      "state": "Active",
-     "purpose": "Campaign strategy framework."
+     "purpose": "Campaign strategy framework.",
+     "category": "Thinking and strategy",
+     "curated": true
     },
     {
      "name": "negentropy-lens",
      "state": "Active",
-     "purpose": "A lens for reducing disorder in a system."
+     "purpose": "A lens for reducing disorder in a system.",
+     "category": "Thinking and strategy",
+     "curated": true
     },
     {
      "name": "renaissance-architecture",
      "state": "Active",
-     "purpose": "Principles for building new solutions, not derivative ones."
+     "purpose": "Principles for building new solutions, not derivative ones.",
+     "category": "Thinking and strategy",
+     "curated": true
     },
     {
      "name": "ui-typography",
      "state": "Active",
-     "purpose": "Typography guidance for interfaces."
+     "purpose": "Typography guidance for interfaces.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "vanity-engineering-review",
      "state": "Active",
-     "purpose": "Reviews work for engineering done for show."
+     "purpose": "Reviews work for engineering done for show.",
+     "category": "Planning and process",
+     "curated": true
     }
    ]
   },
@@ -419,47 +488,65 @@
     {
      "name": "deploy-to-vercel",
      "state": "Active",
-     "purpose": "Deploy an app and return the link."
+     "purpose": "Deploy an app and return the link.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "vercel-cli-with-tokens",
      "state": "Active",
-     "purpose": "Vercel CLI using access tokens instead of login."
+     "purpose": "Vercel CLI using access tokens instead of login.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "vercel-composition-patterns",
      "state": "Active",
-     "purpose": "React component composition patterns."
+     "purpose": "React component composition patterns.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "vercel-optimize",
      "state": "Active",
-     "purpose": "Cost and performance tuning for deployed Vercel projects."
+     "purpose": "Cost and performance tuning for deployed Vercel projects.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "vercel-react-best-practices",
      "state": "Active",
-     "purpose": "React and Next.js performance rules from Vercel engineering."
+     "purpose": "React and Next.js performance rules from Vercel engineering.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "vercel-react-native-skills",
      "state": "Active",
-     "purpose": "React Native guidance."
+     "purpose": "React Native guidance.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "vercel-react-view-transitions",
      "state": "Active",
-     "purpose": "React View Transition API for native-feeling animation."
+     "purpose": "React View Transition API for native-feeling animation.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "web-design-guidelines",
      "state": "Active",
-     "purpose": "Reviews UI code against Web Interface Guidelines, including accessibility."
+     "purpose": "Reviews UI code against Web Interface Guidelines, including accessibility.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "writing-guidelines",
      "state": "Active",
-     "purpose": "Reviews docs against a writing handbook."
+     "purpose": "Reviews docs against a writing handbook.",
+     "category": "Writing and content",
+     "curated": true
     }
    ]
   },
@@ -471,42 +558,58 @@
     {
      "name": "browser-testing-with-devtools",
      "state": "Active",
-     "purpose": "Real-browser debugging through Chrome DevTools."
+     "purpose": "Real-browser debugging through Chrome DevTools.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "performance-optimization",
      "state": "Active",
-     "purpose": "Frontend, backend and query performance."
+     "purpose": "Frontend, backend and query performance.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "test-driven-development",
      "state": "Active",
-     "purpose": "Red, green, refactor loop."
+     "purpose": "Red, green, refactor loop.",
+     "category": "Testing and quality",
+     "curated": true
     },
     {
      "name": "documentation-and-adrs",
      "state": "Disabled",
-     "purpose": "Decision records and docs."
+     "purpose": "Decision records and docs.",
+     "category": "Planning and process",
+     "curated": true
     },
     {
      "name": "frontend-ui-engineering",
      "state": "Disabled",
-     "purpose": "Accessible, responsive production UI."
+     "purpose": "Accessible, responsive production UI.",
+     "category": "Frontend and React",
+     "curated": true
     },
     {
      "name": "idea-refine",
      "state": "Disabled",
-     "purpose": "Turns a vague idea into a sharp concept."
+     "purpose": "Turns a vague idea into a sharp concept.",
+     "category": "Planning and process",
+     "curated": true
     },
     {
      "name": "security-and-hardening",
      "state": "Disabled",
-     "purpose": "Hardens input, auth and storage."
+     "purpose": "Hardens input, auth and storage.",
+     "category": "Security and compliance",
+     "curated": true
     },
     {
      "name": "shipping-and-launch",
      "state": "Disabled",
-     "purpose": "Pre-launch checklist."
+     "purpose": "Pre-launch checklist.",
+     "category": "Planning and process",
+     "curated": true
     }
    ]
   },
@@ -518,42 +621,58 @@
     {
      "name": "gsap-core",
      "state": "Active",
-     "purpose": "Tweens, easing, stagger, matchMedia."
+     "purpose": "Tweens, easing, stagger, matchMedia.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "gsap-frameworks",
      "state": "Active",
-     "purpose": "Vue, Svelte and other frameworks."
+     "purpose": "Vue, Svelte and other frameworks.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "gsap-performance",
      "state": "Active",
-     "purpose": "Smooth 60fps animation."
+     "purpose": "Smooth 60fps animation.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "gsap-plugins",
      "state": "Active",
-     "purpose": "Flip, Draggable, SplitText and other plugins."
+     "purpose": "Flip, Draggable, SplitText and other plugins.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "gsap-react",
      "state": "Active",
-     "purpose": "The useGSAP hook and cleanup."
+     "purpose": "The useGSAP hook and cleanup.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "gsap-scrolltrigger",
      "state": "Active",
-     "purpose": "Scroll-linked animation and pinning."
+     "purpose": "Scroll-linked animation and pinning.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "gsap-timeline",
      "state": "Active",
-     "purpose": "Sequencing with timelines."
+     "purpose": "Sequencing with timelines.",
+     "category": "Animation and motion",
+     "curated": true
     },
     {
      "name": "gsap-utils",
      "state": "Active",
-     "purpose": "clamp, mapRange, snap and other helpers."
+     "purpose": "clamp, mapRange, snap and other helpers.",
+     "category": "Animation and motion",
+     "curated": true
     }
    ]
   },
@@ -565,34 +684,44 @@
     {
      "name": "remotion-best-practices",
      "state": "Active",
-     "purpose": "Router for all Remotion skills: picks the right one for a video task."
+     "purpose": "Router for all Remotion skills: picks the right one for a video task.",
+     "category": "Video",
+     "curated": true
     },
     {
      "name": "remotion-create",
      "state": "Active",
-     "purpose": "Start a new Remotion video project."
+     "purpose": "Start a new Remotion video project.",
+     "category": "Video",
+     "curated": true
     },
     {
      "name": "remotion-docs",
      "state": "Active",
-     "purpose": "Search the Remotion documentation."
+     "purpose": "Search the Remotion documentation.",
+     "category": "Video",
+     "curated": true
     },
     {
      "name": "remotion-render",
      "state": "Active",
-     "purpose": "Export a Remotion video, still image or editable timeline."
+     "purpose": "Export a Remotion video, still image or editable timeline.",
+     "category": "Video",
+     "curated": true
     }
    ]
   },
   {
    "source": "Nutlope/hallmark",
    "command": "npx skills add Nutlope/hallmark",
-   "note": "",
+   "note": "Installed from Nutlope/hallmark.",
    "skills": [
     {
      "name": "hallmark",
      "state": "Active",
-     "purpose": "Builds new websites and pages that look designed, not generated. Opt-in only."
+     "purpose": "Builds new websites and pages that look designed, not generated. Opt-in only.",
+     "category": "Design and UI",
+     "curated": true
     }
    ]
   },
@@ -604,7 +733,9 @@
     {
      "name": "glassyui",
      "state": "Active",
-     "purpose": "Build or restyle React, Next.js and Expo screens with the Glassy UI glass components."
+     "purpose": "Build or restyle React, Next.js and Expo screens with the Glassy UI glass components.",
+     "category": "Design and UI",
+     "curated": true
     }
    ]
   },
@@ -616,7 +747,9 @@
     {
      "name": "avoid-ai-design",
      "state": "Active",
-     "purpose": "Audits and rewrites UI to remove generic AI design patterns."
+     "purpose": "Audits and rewrites UI to remove generic AI design patterns.",
+     "category": "Design and UI",
+     "curated": true
     }
    ]
   },
@@ -628,7 +761,9 @@
     {
      "name": "shadcn",
      "state": "Active",
-     "purpose": "Add, fix, style and compose shadcn/ui components and presets (official skill)."
+     "purpose": "Add, fix, style and compose shadcn/ui components and presets (official skill).",
+     "category": "Design and UI",
+     "curated": true
     }
    ]
   },
@@ -640,7 +775,9 @@
     {
      "name": "find-skills",
      "state": "Active",
-     "purpose": "Finds and installs skills when you ask how to do something."
+     "purpose": "Finds and installs skills when you ask how to do something.",
+     "category": "Skills tooling",
+     "curated": true
     }
    ]
   },
@@ -652,52 +789,72 @@
     {
      "name": "banner-design",
      "state": "Active",
-     "purpose": "Social, ad and web banners."
+     "purpose": "Social, ad and web banners.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "brand",
      "state": "Active",
-     "purpose": "Brand voice and visual identity."
+     "purpose": "Brand voice and visual identity.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "design",
      "state": "Active",
-     "purpose": "Brand identity, logos, banners, slides and icons."
+     "purpose": "Brand identity, logos, banners, slides and icons.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "graphify",
      "state": "Active",
-     "purpose": "Builds a knowledge graph of a codebase or documents."
+     "purpose": "Builds a knowledge graph of a codebase or documents.",
+     "category": "Skills tooling",
+     "curated": true
     },
     {
      "name": "impeccable",
      "state": "Active",
-     "purpose": "Design, redesign, critique, audit and polish a frontend, with sub-commands for each."
+     "purpose": "Design, redesign, critique, audit and polish a frontend, with sub-commands for each.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "responsive-design-tester",
      "state": "Active",
-     "purpose": "Screenshots and checks across six viewport sizes."
+     "purpose": "Screenshots and checks across six viewport sizes.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "security-audit",
      "state": "Active",
-     "purpose": "Security review and pen-test guidance."
+     "purpose": "Security review and pen-test guidance.",
+     "category": "Security and compliance",
+     "curated": true
     },
     {
      "name": "slides",
      "state": "Active",
-     "purpose": "HTML presentations with Chart.js."
+     "purpose": "HTML presentations with Chart.js.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "ui-ux-pro-max",
      "state": "Active",
-     "purpose": "UI/UX design data: styles, palettes, font pairings and stack guidance."
+     "purpose": "UI/UX design data: styles, palettes, font pairings and stack guidance.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "ui-styling",
      "state": "Disabled",
-     "purpose": "shadcn/ui and Tailwind styling."
+     "purpose": "shadcn/ui and Tailwind styling.",
+     "category": "Design and UI",
+     "curated": true
     }
    ]
   }
@@ -809,6 +966,14 @@
  "changes": [
   {
    "date": "2026-12-16",
+   "added": [],
+   "removed": [
+    "playwright"
+   ],
+   "changed": []
+  },
+  {
+   "date": "2026-12-16",
    "added": [
     "remotion-best-practices",
     "remotion-create",
@@ -824,10 +989,11 @@
    ]
   }
  ],
+ "uncurated": [],
  "counts": {
   "plugins": 6,
-  "cloud": 9,
+  "cloud": 8,
   "skills": 82
  },
- "generated_at": "2026-12-16T18:22+05:30"
+ "generated_at": "2026-12-16T21:54+05:30"
 }
