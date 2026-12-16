@@ -311,5 +311,246 @@
   "find-skills": "Skills tooling",
   "graphify": "Skills tooling",
   "adaptive-communication": "Writing and content"
- }
+ },
+ "dependencies": [
+  {
+   "name": "Node.js (22 or newer)",
+   "group": "Required",
+   "purpose": "Runs npx, the skills installer and most MCP servers. Also needed to build Next.js projects.",
+   "needed_by": "Skills installer, MCP servers, Remotion, Next.js",
+   "winget": "OpenJS.NodeJS.LTS",
+   "exes": [
+    "node"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "Git",
+   "group": "Required",
+   "purpose": "Version control. Also gives Claude Code its Bash tool on Windows (optional but recommended).",
+   "needed_by": "Every project, plugin marketplaces",
+   "winget": "Git.Git",
+   "exes": [
+    "git"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "GitHub CLI (gh)",
+   "group": "Recommended",
+   "purpose": "Sign in to GitHub once, then push, open pull requests and read issues from the terminal.",
+   "needed_by": "Publishing the Agent Web pages, PRs",
+   "winget": "GitHub.cli",
+   "exes": [
+    "gh"
+   ],
+   "paths": [],
+   "extra": "After installing run: gh auth login"
+  },
+  {
+   "name": "Python 3",
+   "group": "Recommended",
+   "purpose": "Runs the helper scripts that some skills ship with, and the Agent 02 guide updater.",
+   "needed_by": "ui-ux-pro-max, design, graphify, Agent 02",
+   "winget": "Python.Python.3.13",
+   "exes": [
+    "python"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "uv",
+   "group": "Recommended",
+   "purpose": "Fast Python tool runner. Some skills and MCP servers start with uvx.",
+   "needed_by": "graphify, impeccable",
+   "winget": "astral-sh.uv",
+   "exes": [
+    "uv"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "PowerShell 7",
+   "group": "Recommended",
+   "purpose": "Modern PowerShell. The daily Agent 02 task runs on it.",
+   "needed_by": "Agent 02 scheduled task",
+   "winget": "Microsoft.PowerShell",
+   "exes": [
+    "pwsh"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "FFmpeg (with ffprobe)",
+   "group": "Recommended",
+   "purpose": "Compress, convert and cut video and audio. AI skills call it for video and transcription work. Example: ffmpeg -i in.mp4 -vcodec libx264 -crf 28 out.mp4",
+   "needed_by": "Remotion video skills, graphify, any video or audio task",
+   "winget": "Gyan.FFmpeg",
+   "exes": [
+    "ffmpeg",
+    "ffprobe"
+   ],
+   "paths": [],
+   "extra": "Open a new terminal after installing so it is on PATH."
+  },
+  {
+   "name": "Google Chrome",
+   "group": "Recommended",
+   "purpose": "The real browser that Playwright, the Chrome DevTools server and hallmark drive to screenshot and test pages.",
+   "needed_by": "Playwright, chrome-devtools, hallmark",
+   "winget": "Google.Chrome",
+   "exes": [],
+   "paths": [
+    "%ProgramFiles%/Google/Chrome/Application/chrome.exe",
+    "%ProgramFiles(x86)%/Google/Chrome/Application/chrome.exe",
+    "%LOCALAPPDATA%/Google/Chrome/Application/chrome.exe"
+   ],
+   "extra": ""
+  },
+  {
+   "name": "Bun",
+   "group": "Optional",
+   "purpose": "Fast JavaScript runtime. A few skills prefer it over Node.",
+   "needed_by": "shadcn, remotion-best-practices",
+   "winget": "Oven-sh.Bun",
+   "exes": [
+    "bun"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "ImageMagick",
+   "group": "Optional",
+   "purpose": "Resize and convert images from the command line.",
+   "needed_by": "brand, cloud plugins",
+   "winget": "ImageMagick.ImageMagick",
+   "exes": [
+    "magick"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "Tesseract OCR",
+   "group": "Optional",
+   "purpose": "Reads text out of images and scanned PDFs.",
+   "needed_by": "cloud plugins (document skills)",
+   "winget": "UB-Mannheim.TesseractOCR",
+   "exes": [
+    "tesseract"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "Pandoc",
+   "group": "Optional",
+   "purpose": "Converts documents between Markdown, Word, PDF and HTML.",
+   "needed_by": "cloud plugins (document skills)",
+   "winget": "JohnMacFarlane.Pandoc",
+   "exes": [
+    "pandoc"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "yt-dlp",
+   "group": "Optional",
+   "purpose": "Downloads video or audio from a link, for transcription or analysis.",
+   "needed_by": "graphify",
+   "winget": "yt-dlp.yt-dlp",
+   "exes": [
+    "yt-dlp"
+   ],
+   "paths": [],
+   "extra": ""
+  }
+ ],
+ "editors": [
+  {
+   "name": "Visual Studio Code",
+   "group": "Editor",
+   "purpose": "Claude Code has an official VS Code extension.",
+   "needed_by": "",
+   "winget": "Microsoft.VisualStudioCode",
+   "exes": [
+    "code"
+   ],
+   "paths": [],
+   "extra": ""
+  },
+  {
+   "name": "Antigravity",
+   "group": "Editor",
+   "purpose": "Google's agent-first editor.",
+   "needed_by": "",
+   "winget": "Google.Antigravity",
+   "exes": [
+    "antigravity"
+   ],
+   "paths": [
+    "%LOCALAPPDATA%/Programs/Antigravity/Antigravity.exe"
+   ],
+   "extra": ""
+  },
+  {
+   "name": "Cursor",
+   "group": "Editor",
+   "purpose": "AI editor based on VS Code.",
+   "needed_by": "",
+   "winget": "Anysphere.Cursor",
+   "exes": [
+    "cursor"
+   ],
+   "paths": [
+    "%LOCALAPPDATA%/Programs/cursor/Cursor.exe"
+   ],
+   "extra": ""
+  }
+ ],
+ "api_keys": [
+  {
+   "name": "Claude account login",
+   "env": "",
+   "needed_by": "Claude Code itself",
+   "how": "Run claude and sign in through the browser. No key to paste."
+  },
+  {
+   "name": "GEMINI_API_KEY",
+   "env": "GEMINI_API_KEY",
+   "needed_by": "design, graphify",
+   "how": "Create a key in Google AI Studio. Used for AI image and logo generation."
+  },
+  {
+   "name": "TOGETHER_API_KEY",
+   "env": "TOGETHER_API_KEY",
+   "needed_by": "hallmark",
+   "how": "Create a key at together.ai. Only needed if you want hallmark to generate images."
+  },
+  {
+   "name": "VERCEL_TOKEN",
+   "env": "VERCEL_TOKEN",
+   "needed_by": "vercel-cli-with-tokens, vercel-optimize",
+   "how": "Create a token in your Vercel account settings. Needed to deploy or read metrics from scripts."
+  },
+  {
+   "name": "GitHub sign-in",
+   "env": "",
+   "needed_by": "gh, publishing",
+   "how": "Run gh auth login and follow the prompts."
+  },
+  {
+   "name": "Figma sign-in",
+   "env": "",
+   "needed_by": "figma cloud plugin",
+   "how": "Connect Figma from claude.ai or approve the sign-in prompt the first time a Figma tool runs."
+  }
+ ]
 }

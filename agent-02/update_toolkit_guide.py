@@ -6,7 +6,7 @@ merges it with the hand-written text in curated.json, diffs against the last
 run, and writes toolkit-data.json plus Agent 02's entry in agents.json.
 Standard library only. Exit code 0 on success, 1 on failure.
 """
-import json, os, re, sys, traceback
+import json, os, re, shutil, subprocess, sys, traceback
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -196,6 +196,37 @@ def read_mcp(cur):
     return rows
 
 
+# ---------------------------------------------------------------- dependencies
+def probe(d):
+    """Return (installed, version) for one dependency. Never raises."""
+    exe = next((shutil.which(x) for x in d.get("exes", []) if shutil.which(x)), None)
+    if not exe:
+        exe = next((os.path.expandvars(p) for p in d.get("paths", []) if os.path.exists(os.path.expandvars(p))), None)
+        return (bool(exe), "")
+    for flag in ('--version', '-version'):
+        try:
+            r = subprocess.run([exe, flag], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=8)
+        except Exception:
+            continue
+        m = re.search(r'\d+(?:\.\d+)+', r.stdout)
+        if m:
+            return True, m.group(0)
+    return True, ''
+
+
+def read_deps(cur):
+    rows = []
+    for d in cur.get("dependencies", []) + cur.get("editors", []):
+        ok, ver = probe(d)
+        rows.append({"name": d["name"], "group": d["group"], "purpose": d["purpose"], "needed_by": d["needed_by"],
+                     "winget": d["winget"], "extra": d.get("extra", ""), "installed": ok, "version": ver})
+    return rows
+
+
+def read_keys(cur):
+    return [{**k, "set": bool(k["env"] and os.environ.get(k["env"]))} for k in cur.get("api_keys", [])]
+
+
 # ---------------------------------------------------------------- diff
 def keyset(d):
     k = {}
@@ -232,6 +263,8 @@ def main():
         "skills": read_skills(cur),
         "mcp": read_mcp(cur),
         "overlaps": cur["overlaps"],
+        "dependencies": read_deps(cur),
+        "api_keys": read_keys(cur),
     }
     n_skills = sum(len(g["skills"]) for g in new["skills"])
     if n_skills == 0 or not new["plugins"]:

@@ -164,6 +164,8 @@ details > summary::before { content: "+ "; color: var(--pink); }
 details[open] > summary::before { content: "- "; }
 details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-transform: none; letter-spacing: 0; margin-left: 8px; }
 .blurb { margin: 0 0 8px; color: var(--muted); }
+.steps { margin: 8px 0 12px; padding-left: 22px; display: grid; gap: 4px; }
+.src-line { color: var(--muted); font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -184,7 +186,7 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
     <div class="top">
       <div>
         <h1>Toolkit Guide</h1>
-        <div class="lead">What is installed in Claude Code on this machine, what each thing is for, and how to add it on yours.</div>
+        <div class="lead">Set up Claude Code from zero, connect MCP servers and plugins, and see what is installed here and what each thing is for.</div>
       </div>
       <label class="search">
         <span>$</span>
@@ -198,34 +200,128 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
       <div class="sec-head"><div class="st"><em>01</em>Start here</div>
         <div class="cap">New to this? Read this part first. It takes two minutes.</div></div>
       <div class="cols">
-        <div class="card"><h3>Plugin</h3><p>A bundle of skills and tools you add from a marketplace. Example: <code>ponytail</code>.</p></div>
-        <div class="card"><h3>Skill</h3><p>A set of instructions Claude loads when your request matches it. Example: <code>animate</code> for building an animation.</p></div>
-        <div class="card"><h3>Tool server</h3><p>Lets Claude do things outside the chat: browse a page, read files, send mail.</p></div>
+        <div class="card"><h3>Claude Code</h3><p>An AI coding assistant that runs in your terminal or editor. It reads your project, edits files and runs commands when you ask.</p></div>
+        <div class="card"><h3>Plugin and skill</h3><p>A <b>skill</b> is a set of instructions Claude loads when your request matches it, such as <code>animate</code>. A <b>plugin</b> is a bundle of skills and tools, such as <code>ponytail</code>.</p></div>
+        <div class="card"><h3>MCP server</h3><p>A connector that lets Claude act outside the chat: open a browser, read Figma, send mail, deploy a site.</p></div>
       </div>
-      <p>This page is arranged in the order you will need it: <b>find</b> a skill by what you want to do, <b>install</b> it, then <b>turn it on or off</b>. Anything marked <span class="pill off">Off</span> is on the machine but not loaded.</p>
+      <h3>How to use this page</h3>
+      <ol class="steps">
+        <li><a href="#setup">Set up Claude Code</a> on your PC.</li>
+        <li>Install the <a href="#deps">other tools</a> it depends on, such as Git, Node.js and FFmpeg.</li>
+        <li>Pick an <a href="#ide">editor</a>.</li>
+        <li><a href="#connect">Connect</a> MCP servers and plugins.</li>
+        <li><a href="#skills">Find skills</a> by task and install the ones you need.</li>
+      </ol>
+      <p>Anything marked <span class="pill off">Off</span> is on the machine but not loaded. Commands in boxes can be copied with the Copy button.</p>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><div class="st"><em>02</em>Set up Claude Code on Windows</div>
+        <div class="cap">Five steps. About ten minutes on a normal connection.</div></div>
+      <h3>1. Check your PC</h3>
+      <p>Windows 10 version 1809 or newer, or Windows 11. You also need a Claude account to sign in with (a paid Claude plan, or an Anthropic Console account with credit). Git for Windows is optional but recommended: with it Claude Code uses Git Bash, without it Claude Code falls back to PowerShell.</p>
+      <h3>2. Open PowerShell and run the installer</h3>
+      <div class="cmd"><pre id="s1">irm https://claude.ai/install.ps1 | iex</pre><button data-c="s1">Copy</button></div>
+      <p>Nothing prints while it downloads, so leave the window open until you see "Claude Code successfully installed!". In CMD instead of PowerShell use <code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code>.</p>
+      <p>Already have Node.js 22 or newer? This also works:</p>
+      <div class="cmd"><pre id="s2">npm install -g @anthropic-ai/claude-code@latest</pre><button data-c="s2">Copy</button></div>
+      <h3>3. Start it inside a project folder</h3>
+      <div class="cmd"><pre id="s3">cd C:\path\to\your-project
+claude</pre><button data-c="s3">Copy</button></div>
+      <p>The first run opens a browser window. Sign in with your Claude account, then come back to the terminal.</p>
+      <h3>4. Check that it works</h3>
+      <div class="cmd"><pre id="s4">claude --version
+claude doctor</pre><button data-c="s4">Copy</button></div>
+      <p><code>claude doctor</code> reports problems with the install. If PowerShell says <code>'claude' is not recognized</code>, the install folder is not on your PATH yet: close the window, open a new PowerShell and try again.</p>
+      <h3>5. Keep it up to date</h3>
+      <div class="cmd"><pre id="s5">claude update</pre><button data-c="s5">Copy</button></div>
+      <p>Restart Claude Code after any plugin, skill or MCP change so it reloads the list.</p>
+      <p class="src-line">Source: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code setup docs</a> · <a href="https://code.claude.com/docs/en/terminal-guide" target="_blank" rel="noopener">Windows terminal guide</a></p>
+    </section>
+
+    <section id="deps">
+      <div class="sec-head"><div class="st"><em>03</em>Other tools to install</div>
+        <div class="cap">Claude Code leans on these for real work: building sites, running scripts, compressing video. Install them once. The last column shows what is installed on the author's PC today, so you can see a working setup.</div></div>
+      <div id="depgroups"></div>
+      <p>Install any of them in one line with winget, which comes with Windows 11, for example <code>winget install Gyan.FFmpeg</code>. Open a new terminal afterwards so the tool is on PATH.</p>
+      <h3>Accounts and keys</h3>
+      <p>Some skills call outside services. Keys are never stored in this guide. Put each one in a Windows environment variable, never in a project file or chat.</p>
+      <div class="card tw"><table data-filter>
+        <thead><tr><th>Name</th><th>Needed by</th><th>How to get it</th><th>Set on the author's PC</th></tr></thead>
+        <tbody id="keys"></tbody>
+      </table></div>
+      <p class="empty">no rows match</p>
+    </section>
+
+    <section id="ide">
+      <div class="sec-head"><div class="st"><em>04</em>Choose an editor</div>
+        <div class="cap">Claude Code works in any terminal. These editors give it a friendlier home.</div></div>
+      <div class="note"><b>My recommendation for this work</b> (Next.js, Tailwind, React and Remotion with Claude Code): use <b>Visual Studio Code</b> as the main editor with the official Claude Code extension. It is the best supported, it is already on this PC, and every guide you will meet assumes it. Keep <b>Antigravity</b> if you like its Gemini agents and built-in browser, but run <code>claude</code> in its terminal instead of relying on the Claude extension, because users report extension problems there (see below). Run one AI editor agent at a time so you do not pay for two assistants doing the same job.</div>
+      <div class="card tw"><table>
+        <thead><tr><th>Editor</th><th>Good for</th><th>With Claude Code</th><th>On the author's PC</th></tr></thead>
+        <tbody>
+          <tr><td>Visual Studio Code</td><td style="white-space:normal">Everyday coding with the largest set of extensions.</td><td style="white-space:normal">Official extension. Best supported choice.</td><td id="ed-vs">…</td></tr>
+          <tr><td>Antigravity</td><td style="white-space:normal">Google's agent-first editor (a VS Code fork) with Gemini agents and a built-in browser.</td><td style="white-space:normal">The terminal works. Users report the Claude extension hiding sidebar icons and failing to detect the CLI, so treat the extension as untested.</td><td id="ed-ag">…</td></tr>
+          <tr><td>Cursor</td><td style="white-space:normal">VS Code fork with its own AI chat and edits.</td><td style="white-space:normal">Run <code>claude</code> in its terminal. Overlaps with Claude Code, so use one at a time.</td><td id="ed-cu">…</td></tr>
+          <tr><td>JetBrains (WebStorm)</td><td style="white-space:normal">Large TypeScript projects with strong refactoring. Paid.</td><td style="white-space:normal">Official Claude Code plugin from the JetBrains marketplace.</td><td>Not checked</td></tr>
+          <tr><td>Windows Terminal only</td><td style="white-space:normal">Lightest setup. No editor, just the terminal.</td><td style="white-space:normal">Fully supported.</td><td>Built in to Windows 11</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Connect Claude Code to your editor</h3>
+      <p>Install the Claude Code extension from the editor's extension panel, or open the editor's built-in terminal in your project, run <code>claude</code>, then type <code>/ide</code> to link the two. Open the folder in the editor first so both see the same project.</p>
+      <p class="src-line">Antigravity reports: <a href="https://github.com/anthropics/claude-code/issues/18301" target="_blank" rel="noopener">Claude Code issue 18301</a> · <a href="https://thenewstack.io/google-antigravity-ide-extensions/" target="_blank" rel="noopener">The New Stack on Antigravity extensions</a>. These are user bug reports from late 2025 to early 2026, so check the latest releases before relying on them.</p>
+    </section>
+
+    <section id="connect">
+      <div class="sec-head"><div class="st"><em>05</em>Connect MCP servers and plugins</div>
+        <div class="cap">Servers give Claude new actions. Plugins and skills give it new know-how.</div></div>
+      <h3>Connect an MCP server</h3>
+      <p><b>Remote server</b> (most hosted services, signs in with your account):</p>
+      <div class="cmd"><pre id="m1">claude mcp add --transport http notion https://mcp.notion.com/mcp</pre><button data-c="m1">Copy</button></div>
+      <p><b>Local server</b> that runs on your PC through npx. Everything after <code>--</code> is the server's own command:</p>
+      <div class="cmd"><pre id="m2">claude mcp add playwright -- npx -y @playwright/mcp@latest</pre><button data-c="m2">Copy</button></div>
+      <p>If a local server needs a key, add <code>--env NAME=value</code> before the <code>--</code>. On native Windows, if an npx server fails with "Connection closed", wrap the command: <code>-- cmd /c npx -y &lt;package&gt;</code>.</p>
+      <h3>Where it is saved</h3>
+      <div class="card tw"><table>
+        <thead><tr><th>Scope</th><th>Flag</th><th>Who gets it</th></tr></thead>
+        <tbody>
+          <tr><td>local</td><td><code>--scope local</code> (default)</td><td style="white-space:normal">Only you, only this project.</td></tr>
+          <tr><td>project</td><td><code>--scope project</code></td><td style="white-space:normal">Everyone on the project, saved in <code>.mcp.json</code> so it can be committed to git.</td></tr>
+          <tr><td>user</td><td><code>--scope user</code></td><td style="white-space:normal">You, in every project on this PC.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Check and manage</h3>
+      <div class="cmd"><pre id="m3">claude mcp list
+claude mcp get &lt;name&gt;
+claude mcp remove &lt;name&gt;</pre><button data-c="m3">Copy</button></div>
+      <p>Inside a Claude Code session, type <code>/mcp</code> to see which servers are connected and to sign in to ones that need it. Connectors you switch on at claude.ai (Gmail, Calendar, Figma and others) also appear in Claude Code once you are signed in with the same account.</p>
+      <div class="note">An MCP server runs with your permissions. Add only servers from sources you trust, and read what a server can do before approving it.</div>
       <h3>Install a plugin</h3>
       <div class="cmd"><pre id="c1">/plugin marketplace add DietrichGebert/ponytail
 /plugin install ponytail@ponytail</pre><button data-c="c1">Copy</button></div>
-      <p>The pattern is always <code>/plugin marketplace add &lt;owner/repo&gt;</code>, then <code>/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</code>. Run <code>/plugin</code> with no arguments to browse and toggle what is installed.</p>
+      <p>The pattern is always <code>/plugin marketplace add &lt;owner/repo&gt;</code>, then <code>/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</code>. Type <code>/plugin</code> alone to browse, switch on and switch off what is installed.</p>
       <h3>Install skills from a repo</h3>
       <div class="cmd"><pre id="c2">npx skills add emilkowalski/skills</pre><button data-c="c2">Copy</button></div>
       <p>Skills land in <code>~/.agents/skills</code> and are linked into <code>~/.claude/skills</code>. Every install command for this machine is in <a href="#install">Install commands</a>.</p>
-      <h3>Turn something off or remove it</h3>
-      <div class="cmd"><pre id="c3">claude plugin uninstall &lt;plugin&gt;@&lt;marketplace&gt;
+      <h3>Turn off, turn on or remove</h3>
+      <div class="cmd"><pre id="c3">claude plugin disable &lt;plugin&gt;@&lt;marketplace&gt;
+claude plugin enable &lt;plugin&gt;@&lt;marketplace&gt;
+claude plugin uninstall &lt;plugin&gt;@&lt;marketplace&gt;
 claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Copy</button></div>
-      <p>To switch a plugin off without removing it, set it to <code>false</code> under <code>enabledPlugins</code> in <code>~/.claude/settings.json</code>. Restart Claude Code after any change so the skill list refreshes.</p>
+      <p>Restart Claude Code after any change so the skill list refreshes.</p>
       <div class="note">The uninstall commands were run on this machine. The add and install commands follow each repo's documented pattern but were not re-run when this guide was written. If a flag differs, the repo README is the reference.</div>
+      <p class="src-line">Source: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code MCP docs</a> · <a href="https://code.claude.com/docs/en/plugins/install" target="_blank" rel="noopener">Plugin docs</a></p>
     </section>
 
     <section id="skills">
-      <div class="sec-head"><div class="st"><em>02</em>Find a skill by task</div>
+      <div class="sec-head"><div class="st"><em>06</em>Find a skill by task</div>
         <div class="cap">Pick the group that matches what you want to do. Each skill has one line on what it does and the repo it comes from.</div></div>
       <div id="skillcats"></div>
     </section>
 
     <section id="plugins">
-      <div class="sec-head"><div class="st"><em>03</em>Plugins and tool servers</div>
-        <div class="cap">The bigger add-ons. Plugins bundle skills, tool servers let Claude act outside the chat.</div></div>
+      <div class="sec-head"><div class="st"><em>07</em>Plugins and tool servers</div>
+        <div class="cap">The bigger add-ons that are already installed. Plugins bundle skills, tool servers let Claude act outside the chat.</div></div>
       <h3>Plugins</h3>
       <div class="card tw"><table data-filter>
         <thead><tr><th>Plugin</th><th>Status</th><th>What it does</th></tr></thead>
@@ -249,7 +345,7 @@ claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Co
     </section>
 
     <section id="install">
-      <div class="sec-head"><div class="st"><em>04</em>Install commands</div>
+      <div class="sec-head"><div class="st"><em>08</em>Install commands</div>
         <div class="cap">One command per source. Run it on a new machine to get that whole set of skills.</div></div>
       <div class="card tw"><table data-filter>
         <thead><tr><th>Source</th><th>Skills</th><th>About</th><th>Command</th></tr></thead>
@@ -259,13 +355,13 @@ claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Co
     </section>
 
     <section id="action">
-      <div class="sec-head"><div class="st"><em>05</em>Turn things on</div>
+      <div class="sec-head"><div class="st"><em>09</em>Turn things on</div>
         <div class="cap">On this machine but switched off, or added but never installed. Run the command to turn each one on, then restart Claude Code.</div></div>
       <div id="todo"></div>
     </section>
 
     <section id="more">
-      <div class="sec-head"><div class="st"><em>06</em>Housekeeping</div>
+      <div class="sec-head"><div class="st"><em>10</em>Housekeeping</div>
         <div class="cap">Not needed to get started. Useful when you tidy your setup.</div></div>
       <details class="more" open><summary>Recent changes</summary>
         <p>Agent 02 compares the setup with its last run every day at 9:30 AM IST and logs what moved.</p>
@@ -291,10 +387,10 @@ var pill=function(t){var c=t==="Enabled"||t==="Active"?"on":t==="Disabled"?"off"
 var rows=function(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")};
 var cell=function(v){return "<td>"+v+"</td>"};
 
-var NAV=[["Overview","top"],["Start here","start"],["Find a skill","skills"],["Plugins & tools","plugins"],["Install commands","install"],["Turn things on","action"],["Housekeeping","more"]];
+var NAV=[["Overview","top"],["Start here","start"],["Set up Claude Code","setup"],["Other tools","deps"],["Choose an editor","ide"],["Connect MCP & plugins","connect"],["Find a skill","skills"],["Plugins & servers","plugins"],["Install commands","install"],["Turn things on","action"],["Housekeeping","more"]];
 (function(){
   var nav=document.getElementById("nav");
-  nav.innerHTML=NAV.map(function(n,i){return '<a href="#'+n[1]+'"'+(i===0?' class="on"':"")+'><i>'+(i?'0'+i:'··')+'</i>'+n[0]+'</a>'}).join("");
+  nav.innerHTML=NAV.map(function(n,i){return '<a href="#'+n[1]+'"'+(i===0?' class="on"':"")+'><i>'+(i?(i<10?'0'+i:i):'··')+'</i>'+n[0]+'</a>'}).join("");
   var links=nav.querySelectorAll("a");
   var mark=function(id){links.forEach(function(a){a.className=a.getAttribute("href")==="#"+id?"on":""})};
   links.forEach(function(a){a.addEventListener("click",function(){mark(a.getAttribute("href").slice(1))})});
@@ -321,7 +417,7 @@ function render(d){
   document.getElementById("kpis").innerHTML=
     kpi("Skills ready",active.length,"across "+d.skills.length+" sources","252,238,10")+
     kpi("Plugins on",d.plugins.filter(function(p){return p.state==="Enabled"}).length,d.counts.cloud+" more from claude.ai","0,240,255")+
-    kpi("Needs turning on",off.length+dp.length+np.length,"see section 05","255,43,214")+
+    kpi("Needs turning on",off.length+dp.length+np.length,"see section 09","255,43,214")+
     kpi("Updated",esc(ist),"refreshes daily, 9:30 AM IST","57,255,136",true);
   document.getElementById("foot").innerHTML="<b>agent-02</b> toolkit guide<br>"+d.counts.plugins+" plugins · "+d.counts.skills+" skills";
 
@@ -334,6 +430,17 @@ function render(d){
       '<div class="card tw"><table data-filter><thead><tr><th>Skill</th><th>What it does</th><th>From</th></tr></thead><tbody>'+
       list.map(function(x){return "<tr><td>"+esc(x.n)+(x.st==="Disabled"?" "+pill("Disabled"):"")+"</td>"+cell(fmt(x.p))+cell("<code>"+esc(srcName(x.src))+"</code>")+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p></details>'}).join("");
 
+
+  var dg={"Required":"Required","Recommended":"Recommended","Optional":"Optional"};
+  var deps=d.dependencies||[];
+  var st=function(x){return x.installed?'<span class="pill on">Installed'+(x.version?" "+esc(x.version):"")+'</span>':'<span class="pill dup">Missing</span>'};
+  document.getElementById("depgroups").innerHTML=["Required","Recommended","Optional"].map(function(g){
+    var list=deps.filter(function(x){return x.group===g}); if(!list.length) return "";
+    return '<h3>'+g+'</h3><div class="card tw"><table data-filter><thead><tr><th>Tool</th><th>What it is for</th><th>Used by</th><th>Install</th><th>On the author's PC</th></tr></thead><tbody>'+
+      list.map(function(x){return "<tr><td>"+esc(x.name)+'</td><td style="white-space:normal">'+fmt(x.purpose)+(x.extra?" "+fmt(x.extra):"")+'</td><td style="white-space:normal">'+esc(x.needed_by)+"</td>"+cell("<code>winget install "+esc(x.winget)+"</code>")+cell(st(x))+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p>'}).join("");
+  rows("keys",d.api_keys||[],function(k){return "<tr><td>"+esc(k.name)+"</td>"+cell(esc(k.needed_by))+'<td style="white-space:normal">'+fmt(k.how)+"</td>"+cell(k.env?(k.set?'<span class="pill on">Set</span>':'<span class="pill off">Not set</span>'):"—")+"</tr>"});
+  var ed=function(id,name){var x=deps.filter(function(y){return y.name===name})[0];document.getElementById(id).innerHTML=x?st(x):"Not checked"};
+  ed("ed-vs","Visual Studio Code");ed("ed-ag","Antigravity");ed("ed-cu","Cursor");
   rows("plug",d.plugins,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(pill(p.state))+cell(fmt(p.purpose))+"</tr>"});
   rows("cloudt",d.cloud,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(p.skills)+cell(fmt(p.purpose))+"</tr>"});
   document.getElementById("figma").innerHTML=d.figma_groups.map(function(g){return '<div class="card"><h3>'+esc(g[0])+"</h3><ul>"+g[1].map(function(x){return "<li><code>"+esc(x)+"</code></li>"}).join("")+"</ul></div>"}).join("");
