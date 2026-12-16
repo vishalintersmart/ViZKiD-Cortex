@@ -1,33 +1,37 @@
 {
- "_about": "Official sources only. type: atom or rss feed. ai_only: keep only items whose TITLE mentions AI, agents, MCP or Claude (for general web feeds). commits: repo commit feeds, with housekeeping commits (merges, README, images, chores) dropped. toolkit_source: matches a skills source in toolkit-data.json so new commits become an update advice. New entries in anthropics/claude-plugins-official are caught by the catalogs list, not by its commit feed.",
+ "_about": "Official sources only. type: atom or rss feed. ai_only: keep only items whose TITLE mentions AI, agents, MCP or Claude (for general web feeds). commits: repo commit feeds, with housekeeping commits (merges, README, images, chores) dropped. always / uses: the item counts as relevant when it is Claude Code itself, or when something in the toolkit contains the word in `uses`. toolkit_source: matches a skills source in toolkit-data.json so new commits become an update advice. New entries in anthropics/claude-plugins-official are caught by the catalogs list, not by its commit feed.",
  "feeds": [
   {
    "id": "claude-code",
    "label": "Claude Code releases",
    "url": "https://github.com/anthropics/claude-code/releases.atom",
    "group": "Claude Code",
-   "limit": 12
+   "limit": 12,
+   "always": true
   },
   {
    "id": "mcp-spec",
    "label": "Model Context Protocol releases",
    "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom",
    "group": "MCP",
-   "limit": 6
+   "limit": 6,
+   "uses": "mcp"
   },
   {
    "id": "chrome-devtools-mcp",
    "label": "Chrome DevTools MCP releases",
    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases.atom",
    "group": "MCP",
-   "limit": 5
+   "limit": 5,
+   "uses": "chrome-devtools"
   },
   {
    "id": "playwright-mcp",
    "label": "Playwright MCP releases",
    "url": "https://github.com/microsoft/playwright-mcp/releases.atom",
    "group": "MCP",
-   "limit": 5
+   "limit": 5,
+   "uses": "playwright"
   },
   {
    "id": "figma-mcp",
@@ -35,7 +39,8 @@
    "label": "Figma MCP guide",
    "url": "https://github.com/figma/mcp-server-guide/commits/main.atom",
    "group": "MCP",
-   "limit": 5
+   "limit": 5,
+   "uses": "figma"
   },
   {
    "id": "anthropic-skills",
@@ -43,7 +48,8 @@
    "label": "anthropics/skills",
    "url": "https://github.com/anthropics/skills/commits/main.atom",
    "group": "Skills and plugins",
-   "limit": 8
+   "limit": 8,
+   "uses": "anthropic"
   },
   {
    "id": "vercel-skills",
@@ -52,7 +58,8 @@
    "url": "https://github.com/vercel-labs/agent-skills/commits/main.atom",
    "group": "Skills and plugins",
    "limit": 6,
-   "toolkit_source": "vercel-labs/agent-skills"
+   "toolkit_source": "vercel-labs/agent-skills",
+   "uses": "vercel-labs/agent-skills"
   },
   {
    "id": "emil-skills",
@@ -61,7 +68,8 @@
    "url": "https://github.com/emilkowalski/skills/commits/main.atom",
    "group": "Skills and plugins",
    "limit": 6,
-   "toolkit_source": "emilkowalski/skills"
+   "toolkit_source": "emilkowalski/skills",
+   "uses": "emilkowalski/skills"
   },
   {
    "id": "chrome-blog",

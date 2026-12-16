@@ -14,6 +14,7 @@ KEEP_DAYS, MAX_ITEMS = 60, 250
 AI = re.compile(r"\b(ai|llms?|agents?|agentic|mcp|claude|gemini|copilot|skills?|prompt|model context)\b", re.I)
 BREAKING = re.compile(r"\b(deprecat\w*|removed?|breaking|renamed?|sunset\w*|no longer|end of life|migrat\w*)\b", re.I)
 NOISE = re.compile(r"^(merge|revert|chore|docs?|ci|test|style|build|bump)\b|readme|banner|badge|\bimages?\b|\bicons?\b|typo|lint|format|directory review|hidden characters|\bbump\b|\bcidr\b", re.I)
+GENERIC = {"design", "engineering", "prototype", "animate", "gestures", "brand", "github", "context7"}
 NS = {"a": "http://www.w3.org/2005/Atom"}
 
 
@@ -34,6 +35,11 @@ def clean(raw, n=260):
     t = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", " ", raw or ""))
     t = re.sub(r"\s+", " ", html.unescape(t)).strip()
     return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def points(raw, n=3):
+    """First few bullet points of a release note (the <li> items), cleaned."""
+    return [clean(m, 150) for m in re.findall(r"(?s)<li[^>]*>(.*?)</li>", raw or "")][:n]
 
 
 def when(s):
@@ -76,13 +82,38 @@ def collect_feeds(feeds, now):
                     continue
                 got.append({"id": f"{f['id']}:{url or title}", "source": f["id"], "group": f["group"], "label": f["label"],
                             "title": clean(title, 140), "url": url, "date": d.strftime("%Y-%m-%d"),
-                            "summary": clean(body), "breaking": bool(BREAKING.search(text))})
+                            "summary": clean(body), "points": points(body), "breaking": bool(BREAKING.search(text))})
             got.sort(key=lambda x: x["date"], reverse=True)
             items += got[: f.get("limit", 8)]
             status.append({"id": f["id"], "label": f["label"], "status": "ok", "count": len(got)})
         except Exception as e:
             status.append({"id": f["id"], "label": f["label"], "status": "unreachable", "error": str(e)[:80]})
     return items, status
+
+
+def relevance(items, feeds, tk):
+    """Mark each item relevant when it is Claude Code, comes from something you use, or names something in your toolkit."""
+    norm = lambda t: re.sub(r"[-_/]+", " ", t.lower()).strip()
+    names = set()
+    for p in tk.get("plugins", []):
+        names |= {p["name"], p["id"].split("@")[0]}
+    for c in tk.get("cloud", []):
+        names.add(c["name"])
+    for m in tk.get("mcp", []):
+        names.add(m["name"])
+    for g in tk.get("skills", []):
+        names.add(g["source"])
+        names |= {x["name"] for x in g["skills"]}
+    parts = {norm(x) for n in names for x in re.split(r",| \(| and ", n) if len(x.strip()) >= 4 and x.strip().lower() not in GENERIC}
+    parts -= {"no recorded source"}
+    parts |= {"claude", "mcp", "agent skills"}
+    rx = re.compile(r"\b(" + "|".join(re.escape(p) for p in sorted(parts, key=len, reverse=True)) + r")\b") if parts else None
+    fmap = {f["id"]: f for f in feeds}
+    for i in items:
+        f = fmap.get(i["source"], {})
+        uses = f.get("uses")
+        i["relevant"] = bool(f.get("always") or (uses and any(norm(uses) in norm(n) for n in names))
+                             or (rx and rx.search(norm(f"{i['title']} {i['summary']}"))))
 
 
 def collect_catalogs(cats, installed, old):
@@ -197,6 +228,7 @@ def main():
         i["first_seen"] = first.get(i["id"], now.strftime("%Y-%m-%d"))
         merged[i["id"]] = i
     items = sorted((i for i in merged.values() if i["date"] >= cutoff), key=lambda i: (i["date"], i["id"]), reverse=True)[:MAX_ITEMS]
+    relevance(items, src["feeds"], tk)
     new_today = sum(1 for i in items if i["first_seen"] == now.strftime("%Y-%m-%d"))
 
     installed = [s["name"] for g in tk.get("skills", []) for s in g["skills"]]

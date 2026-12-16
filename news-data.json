@@ -101,8 +101,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
    "date": "2026-12-16",
    "summary": "What's changed Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at https://github.com/anthropics/claude-code/issues Added Claude Platform, a built-in plugin that…",
+   "points": [
+    "Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at…",
+    "Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions;…",
+    "Added a sign-in prompt when an MCP server or a claude.ai connector asks for authentication during a tool call"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
@@ -113,8 +119,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
    "date": "2026-12-15",
    "summary": "What's changed Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor…",
+   "points": [
+    "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image",
+    "Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link…",
+    "Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP : with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
@@ -125,8 +137,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
    "date": "2026-12-14",
    "summary": "What's changed Added /eval-builder (beta on paid Claude plans) to test /code-review on your past pull requests and see if a REVIEW.md change helps Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in…",
+   "points": [
+    "Added /eval-builder (beta on paid Claude plans) to test /code-review on your past pull requests and see if a REVIEW.md change helps",
+    "Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press ctrl+x y to…",
+    "Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/afa942f602af8fdd8f3bb4cd7fc984847f3975d3",
@@ -137,8 +155,10 @@
    "url": "https://github.com/emilkowalski/skills/commit/afa942f602af8fdd8f3bb4cd7fc984847f3975d3",
    "date": "2026-12-13",
    "summary": "Link each skill to its page on aiforui.dev Adds one line at the end of every SKILL.md that has a page (all but write-swift). It sits after the instructions so it doesn't change how the skill triggers or reads, and copies of the skill on other sites carry it.…",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/18e8440f8e9eebe072fe1617bf19af957e942a97",
@@ -149,8 +169,10 @@
    "url": "https://github.com/vercel-labs/agent-skills/commit/18e8440f8e9eebe072fe1617bf19af957e942a97",
    "date": "2026-12-11",
    "summary": "fix: Use REFERENCE.md files instead of AGENTS.md to not leak tokens (#388) * fix: Use REFERENCE.md files instead of AGENTS.md to not leak tokens * Implement Review suggestions",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/68e6bc05f47ab860cb320d422a264e9a119f7c81",
@@ -161,8 +183,10 @@
    "url": "https://github.com/figma/mcp-server-guide/commit/68e6bc05f47ab860cb320d422a264e9a119f7c81",
    "date": "2026-12-11",
    "summary": "antigravity: Move MCP config to plugin root (#147) * antigravity: Use url for Figma MCP server * antigravity: Add MCP config at plugin root * antigravity: Use root MCP config discovery * antigravity: Remove unused nested MCP config",
+   "points": [],
    "breaking": true,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
@@ -173,8 +197,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
    "date": "2026-12-11",
    "summary": "What's changed Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have…",
+   "points": [
+    "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project",
+    "Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next",
+    "Added OTEL_LOG_SYSTEM_PROMPTS , which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/chrome-devtools-agentic-era-2026?hl=en",
@@ -185,8 +215,10 @@
    "url": "https://developer.chrome.com/blog/chrome-devtools-agentic-era-2026?hl=en",
    "date": "2026-12-11",
    "summary": "See how Chrome DevTools for agents (MCP and CLI), agent context comments, and rebuilt AI assistance fit together in your workflow.",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
@@ -197,8 +229,14 @@
    "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
    "date": "2026-12-10",
    "summary": "✨ Highlights 🔎 See what changed after an action — whole-page snapshots in text replies now have revision names such as Snapshot r1 . Action responses also report small changes since the previous revision, or None when nothing changed, alongside the full…",
+   "points": [
+    "🔎 See what changed after an action — whole-page snapshots in text replies now have revision names such as Snapshot r1 . Action responses also report…",
+    "🌐 Mock, block and redirect network requests — browser_route adds resourceType filtering, abort error codes, bodyFile responses read afresh for each…",
+    "♻️ Resume a named extension session automatically — with --extension , a token and an explicit --session-name , enable --resume-session (config…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/5eb02f79fddaeb6599f0a7c793048022ea60c636",
@@ -209,8 +247,10 @@
    "url": "https://github.com/emilkowalski/skills/commit/5eb02f79fddaeb6599f0a7c793048022ea60c636",
    "date": "2026-12-10",
    "summary": "Add evals for the skills (#65) Lint, trigger, behavior, taste and compare checks, run through `claude plugin eval`. See evals/README.md. Also moves the last three skills off the old greeting wording. Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/17a34418ac3085aa806f09be5669100ad13117a5",
@@ -221,8 +261,10 @@
    "url": "https://github.com/emilkowalski/skills/commit/17a34418ac3085aa806f09be5669100ad13117a5",
    "date": "2026-12-10",
    "summary": "Unhobble skill prompts per Anthropic's prompt-audit (#63) Remove shouting (ONE, MUST, REQUIRED, Critical), make subagent fan-out in improve-animations optional instead of mandatory, and replace the re-read ritual with the reason findings need checking.…",
+   "points": [],
    "breaking": true,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
@@ -233,8 +275,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
    "date": "2026-12-10",
    "summary": "What's changed Added a way to resume workflows that failed or that you stopped: press p in /workflows . Agents that had finished don't run again Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end.…",
+   "points": [
+    "Added a way to resume workflows that failed or that you stopped: press p in /workflows . Agents that had finished don't run again",
+    "Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass…",
+    "Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in /fast"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/dd4bd87e0e4b9063cfdb172d62f5b5e1c77d911f",
@@ -245,8 +293,10 @@
    "url": "https://github.com/figma/mcp-server-guide/commit/dd4bd87e0e4b9063cfdb172d62f5b5e1c77d911f",
    "date": "2026-12-09",
    "summary": "Use production skills for Cursor (#143)",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/18b985e1eff13c77857a17b5a29f013c1f3586b8",
@@ -257,8 +307,10 @@
    "url": "https://github.com/figma/mcp-server-guide/commit/18b985e1eff13c77857a17b5a29f013c1f3586b8",
    "date": "2026-12-09",
    "summary": "skills: Sync Figma skills to 2.2.261 (#144)",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/c81f8e8a9c7bc36bd453c348050440f111cc527a",
@@ -269,8 +321,10 @@
    "url": "https://github.com/emilkowalski/skills/commit/c81f8e8a9c7bc36bd453c348050440f111cc527a",
    "date": "2026-12-09",
    "summary": "Drop the bundled script from fix-layout-shift The plugin directory accepts scripts only from Verified organizations. The skill now describes the harness (observer, throttling, CLS, outlines, side-by-side videos) and Claude writes it in the project instead of…",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/5feb47473c2b4f0b160c7d82f5361e0669e6864f",
@@ -281,8 +335,10 @@
    "url": "https://github.com/emilkowalski/skills/commit/5feb47473c2b4f0b160c7d82f5361e0669e6864f",
    "date": "2026-12-09",
    "summary": "Stop auto-loaded skills from replying with only a greeting (#64) The Initial Response block told Claude to reply with a canned line \"when first invoked without a specific question\". Claude loads most of these skills on its own mid-task, so it could print the…",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/1251a9da920a3bb161f5210fa812c0d5e3405712",
@@ -293,8 +349,10 @@
    "url": "https://github.com/emilkowalski/skills/commit/1251a9da920a3bb161f5210fa812c0d5e3405712",
    "date": "2026-12-09",
    "summary": "Prepare plugin for the Claude directory Remove the empty .pl file the directory blocks as a script, and a stray note in fix-layout-shift. Add a version to plugin.json. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "points": [],
    "breaking": true,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
@@ -305,8 +363,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
    "date": "2026-12-09",
    "summary": "What's changed Added customHeadersHelper , a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or…",
+   "points": [
+    "Added customHeadersHelper , a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token",
+    "Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode",
+    "Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.16.0",
@@ -317,8 +381,14 @@
    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.16.0",
    "date": "2026-12-09",
    "summary": "1.16.0 (2026-12-09) 🎉 Features enable DevTools comments tools by default ( cf888b9 ) support element-scoped accessibility snapshots ( #3506 ) ( cc6d8eb ) cli: add --rpc-timeout; tool --timeout no longer extends the CLI wait ( #3639 ) ( 5ccf28e ) 🛠️ Fixes…",
+   "points": [
+    "enable DevTools comments tools by default ( cf888b9 )",
+    "support element-scoped accessibility snapshots ( #3506 ) ( cc6d8eb )",
+    "cli: add --rpc-timeout; tool --timeout no longer extends the CLI wait ( #3639 ) ( 5ccf28e )"
+   ],
    "breaking": true,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
@@ -329,8 +399,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
    "date": "2026-12-08",
    "summary": "What's changed Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used…",
+   "points": [
+    "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization",
+    "Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of…",
+    "Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
@@ -341,8 +417,10 @@
    "url": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
    "date": "2026-12-08",
    "summary": "Comment on elements and network requests in Chrome DevTools, send your feedback to your coding agent, and track when the task is resolved without leaving the browser.",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
@@ -353,8 +431,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
    "date": "2026-12-07",
    "summary": "What's changed Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy Added a…",
+   "points": [
+    "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry",
+    "Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit,…",
+    "Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
@@ -365,8 +449,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
    "date": "2026-12-04",
    "summary": "What's changed Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key , a spinner for a running Progress , and clickable file paths in a mod's Markdown Added /plugin install <git address> in the terminal: type or paste a git@ , https:// or…",
+   "points": [
+    "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key , a spinner for a running Progress , and clickable file paths in a mod's Markdown",
+    "Added /plugin install <git address> in the terminal: type or paste a git@ , https:// or owner/repo address to install a plugin and use it right away",
+    "Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -377,8 +467,10 @@
    "url": "https://github.com/anthropics/skills/commit/c82f95bc9d46711013adb11f692bcd915f559ce0",
    "date": "2026-12-04",
    "summary": "Update claude-api skill: harness audit, vision, and SDK examples (#2335) * Update claude-api skill: harness audit, image coordinates, and SDK examples Add guides for auditing agent harnesses and working with image coordinates, and expand the SDK examples.…",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/32148902b8b40873145127839ed5bd8df8d48e4f",
@@ -389,8 +481,10 @@
    "url": "https://github.com/figma/mcp-server-guide/commit/32148902b8b40873145127839ed5bd8df8d48e4f",
    "date": "2026-12-03",
    "summary": "skills: Update Figma and FigQuery skills to 2.2.257 (#142)",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
@@ -401,8 +495,14 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
    "date": "2026-12-03",
    "summary": "What's changed Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console Added support for a base URL on Amazon Bedrock, Mantle,…",
+   "points": [
+    "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console,…",
+    "Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in…",
+    "Added identity provider sign-in for an Amazon Bedrock proxy in Enterprise Admin Console organizations: run /login , once an admin has registered the…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/ab3170b44cc3a5b1c7a721bc3166537c48ca89e1",
@@ -413,8 +513,10 @@
    "url": "https://github.com/figma/mcp-server-guide/commit/ab3170b44cc3a5b1c7a721bc3166537c48ca89e1",
    "date": "2026-12-02",
    "summary": "skills: Update Figma skills to 2.2.254 (#141)",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
@@ -425,8 +527,14 @@
    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
    "date": "2026-12-02",
    "summary": "1.15.0 (2026-12-02) 🎉 Features add agents plugin marketplace ( #3534 ) ( aa8b35d ) add Codex plugin manifest ( #3588 ) ( ad15052 ) cli: document --sessionId and add CHROME_DEVTOOLS_SESSION_ID ( #3562 ) ( bd1bbbb ) cli: stop the CLI daemon after --idleTimeout…",
+   "points": [
+    "add agents plugin marketplace ( #3534 ) ( aa8b35d )",
+    "add Codex plugin manifest ( #3588 ) ( ad15052 )",
+    "cli: document --sessionId and add CHROME_DEVTOOLS_SESSION_ID ( #3562 ) ( bd1bbbb )"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/6e83444ffacecd38b93d1be8381967de84a427f6",
@@ -437,8 +545,10 @@
    "url": "https://github.com/anthropics/skills/commit/6e83444ffacecd38b93d1be8381967de84a427f6",
    "date": "2026-12-01",
    "summary": "Update claude-api skill: Claude Fable 5.2, API version 2026-10-21, and new guides (#2327) * Update claude-api skill: Claude Fable 5.2, API version 2026-10-21, and new guides Bring the skill up to date with the current public docs: Claude Fable 5.2 and Claude…",
+   "points": [],
    "breaking": true,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0",
@@ -449,8 +559,14 @@
    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0",
    "date": "2026-11-24",
    "summary": "1.14.0 (2026-11-24) 🎉 Features add --backgroundNewPages to keep new_page tabs in the background ( #3539 ) ( 7a39d6d ) add abort and allow-origin network mocks ( #3421 ) ( eb4b53d ) add inspect-in-devtools skill and claude plugin command ( #2696 ) ( aa977a6 )…",
+   "points": [
+    "add --backgroundNewPages to keep new_page tabs in the background ( #3539 ) ( 7a39d6d )",
+    "add abort and allow-origin network mocks ( #3421 ) ( eb4b53d )",
+    "add inspect-in-devtools skill and claude plugin command ( #2696 ) ( aa977a6 )"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.86",
@@ -461,8 +577,14 @@
    "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.86",
    "date": "2026-11-18",
    "summary": "✨ Highlights 🗂️ Resume extension tab groups — the connection page now lets you select a whole tab group or several individual tabs, rather than one tab at a time. When a client disconnects, its group stays open and turns gray; select that group on the next…",
+   "points": [
+    "🗂️ Resume extension tab groups — the connection page now lets you select a whole tab group or several individual tabs, rather than one tab at a…",
+    "🎨 Name and color extension sessions — distinguish clients working in the same browser with --session-name <name> (config sessionName , env…",
+    "🐧 Install stable Chrome on Linux ARM64 — Playwright's Chrome installer now supports Linux ARM64 instead of rejecting that architecture. Install…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "nextjs-blog:https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
@@ -473,8 +595,10 @@
    "url": "https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
    "date": "2026-11-17",
    "summary": "Why you're seeing more Next.js security advisories, and what we're doing about it.",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": false
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
@@ -485,8 +609,10 @@
    "url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
    "date": "2026-11-17",
    "summary": "Learn how to build and import agent skills in Gemini in Chrome.",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
@@ -497,8 +623,10 @@
    "url": "https://github.com/anthropics/skills/commit/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
    "date": "2026-11-16",
    "summary": "Update docx, pptx and xlsx skills: zipfile unpack, zip -y, validate.py and soffice.py fixes (#2221)",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": false
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
@@ -509,8 +637,10 @@
    "url": "https://github.com/anthropics/skills/commit/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
    "date": "2026-11-14",
    "summary": "Update docx, pptx, xlsx, and pdf skills (#2217)",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": false
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/mwg-technical-deep-dive?hl=en",
@@ -521,8 +651,10 @@
    "url": "https://developer.chrome.com/blog/mwg-technical-deep-dive?hl=en",
    "date": "2026-11-12",
    "summary": "How we shrunk Modern Web Guidance's local vector search to a 7-line loop while improving search accuracy.",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
@@ -533,8 +665,14 @@
    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
    "date": "2026-11-11",
    "summary": "1.13.0 (2026-11-11) 🎉 Features add logpoints built on the DevTools BreakpointManager ( #3211 ) ( 0877ee0 ) add page-scoped network mocks ( #3384 ) ( 1d692d3 ) support upstream network mock responses ( #3420 ) ( c4bf342 ) 🛠️ Fixes config: accept config files…",
+   "points": [
+    "add logpoints built on the DevTools BreakpointManager ( #3211 ) ( 0877ee0 )",
+    "add page-scoped network mocks ( #3384 ) ( 1d692d3 )",
+    "support upstream network mock responses ( #3420 ) ( c4bf342 )"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/f766b64a952cd9bd5595c8d00f56cdb5c0b61ae2",
@@ -545,8 +683,10 @@
    "url": "https://github.com/vercel-labs/agent-skills/commit/f766b64a952cd9bd5595c8d00f56cdb5c0b61ae2",
    "date": "2026-11-09",
    "summary": "fix(web-design-guidelines): bundle pinned guidelines instead of fetching from main",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.85",
@@ -557,8 +697,14 @@
    "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.85",
    "date": "2026-11-09",
    "summary": "✨ Highlights 🌙 Keep the browser in the background ( microsoft/playwright#42973 ) — connecting through the extension activated the tab and focused the browser window, taking the screen from the app you were working in. Pass --background alongside --extension…",
+   "points": [
+    "🌙 Keep the browser in the background ( microsoft/playwright#42973 ) — connecting through the extension activated the tab and focused the browser…",
+    "🗂️ Leave tabs out of the Playwright tab group ( microsoft/playwright#43038 ) — the extension always moved the tabs a client controls into its own…",
+    "👁️ Match only visible elements ( microsoft/playwright#43855 ) — a locator could resolve to a hidden element, or fail because a hidden duplicate…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/2c5958ecac7cee2b583967a2c4981d0f4a75c579",
@@ -569,8 +715,10 @@
    "url": "https://github.com/anthropics/skills/commit/2c5958ecac7cee2b583967a2c4981d0f4a75c579",
    "date": "2026-11-06",
    "summary": "Move Office skills to the Apache 2.0 license (#2146) docx, pdf, pptx and xlsx now use the same Apache 2.0 license as most other skills here, and the README is updated to match.",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": false
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.84",
@@ -581,8 +729,14 @@
    "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.84",
    "date": "2026-10-31",
    "summary": "✨ Highlights 👥 Separate sessions in one browser — work with multiple accounts without sharing their cookies or storage. browser_tabs with action: \"new\" now accepts isolatedContext: \"<name>\" : tabs with the same name share a context, while different names…",
+   "points": [
+    "👥 Separate sessions in one browser — work with multiple accounts without sharing their cookies or storage. browser_tabs with action: \"new\" now…",
+    "🙈 Redact runtime values in URLs ( #1791 ) — session and grant values minted at runtime cannot be listed in a secrets file ahead of time.…",
+    "🔎 Bound find results ( microsoft/playwright#42077 ) — common search terms no longer have to fill the response with every match. browser_find accepts…"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "nextjs-blog:https://nextjs.org/blog/ship-less-javascript-with-ai",
@@ -593,8 +747,10 @@
    "url": "https://nextjs.org/blog/ship-less-javascript-with-ai",
    "date": "2026-10-28",
    "summary": "Optimize your Next.js app's bundles with the next-bundle-optimizer agent skill, or explore them yourself with new Bundle Analyzer tools.",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": false
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/ca45fc496a3436251f191354091d557da31c15b5",
@@ -605,8 +761,10 @@
    "url": "https://github.com/anthropics/skills/commit/ca45fc496a3436251f191354091d557da31c15b5",
    "date": "2026-10-28",
    "summary": "Update mcp-builder skill: teach v2 of the MCP TypeScript SDK (#2087) * Update mcp-builder skill: add a TypeScript SDK v2 guide Adds reference/node_mcp_server_v2.md for @modelcontextprotocol/server, tells SKILL.md readers how to choose between v1 and v2, and…",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/dfeeb54cbe87d70d157cdbeb422365f7d4ec8796",
@@ -617,8 +775,10 @@
    "url": "https://github.com/vercel-labs/agent-skills/commit/dfeeb54cbe87d70d157cdbeb422365f7d4ec8796",
    "date": "2026-10-27",
    "summary": "fix(deploy-to-vercel): clarify sandbox login check",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/add393b86db0a53d07435e80b308514260fc6f27",
@@ -629,8 +789,10 @@
    "url": "https://github.com/vercel-labs/agent-skills/commit/add393b86db0a53d07435e80b308514260fc6f27",
    "date": "2026-10-27",
    "summary": "fix(deploy-to-vercel): use vercel deploy --temporary for no-auth deploys",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/6ec269328bc400712ee225a173a14b6b29128df7",
@@ -641,8 +803,10 @@
    "url": "https://github.com/vercel-labs/agent-skills/commit/6ec269328bc400712ee225a173a14b6b29128df7",
    "date": "2026-10-27",
    "summary": "fix: recommend stable React 19.3 for view transitions fix: recommend stable React 19.3 for view transitions",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/4f8ed6022d21339a541a9bcd81e0fd921df99cac",
@@ -653,8 +817,10 @@
    "url": "https://github.com/vercel-labs/agent-skills/commit/4f8ed6022d21339a541a9bcd81e0fd921df99cac",
    "date": "2026-10-27",
    "summary": "fix(deploy-to-vercel): run project checks before the no-auth fallback in sandboxes",
+   "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-17",
+   "relevant": true
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.12.0",
@@ -665,8 +831,14 @@
    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.12.0",
    "date": "2026-10-22",
    "summary": "1.12.0 (2026-10-22) 🎉 Features add --maxNavigationSaved flag to configure retained navigation history ( #3018 ) ( a580d13 ) add Kimi Code plugin manifest ( #3029 ) ( cd00b64 ) Analyze heap snapshots without a browser connection ( #3156 ) ( 78c8320 ) config:…",
+   "points": [
+    "add --maxNavigationSaved flag to configure retained navigation history ( #3018 ) ( a580d13 )",
+    "add Kimi Code plugin manifest ( #3029 ) ( cd00b64 )",
+    "Analyze heap snapshots without a browser connection ( #3156 ) ( 78c8320 )"
+   ],
    "breaking": false,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-16",
+   "relevant": true
   }
  ],
  "catalogs": [
@@ -883,5 +1055,5 @@
   "new_today": 12,
   "advice": 3
  },
- "generated_at": "2026-12-17T00:24+05:30"
+ "generated_at": "2026-12-17T00:31+05:30"
 }

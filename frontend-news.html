@@ -175,6 +175,7 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
 .list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .k{color:var(--cyan);border-color:rgba(0,240,255,.6)}.pk{color:var(--pink);border-color:rgba(255,43,214,.6)}.rd{color:var(--red);border-color:rgba(255,43,94,.6)}
 .ev{font:12px var(--mono);margin-top:6px;color:var(--faint)}.ev a{font:inherit;color:var(--cyan);margin-right:12px}
+.day h3{margin:10px 0 0}.day h3 small{color:var(--faint);font:12px var(--mono);text-transform:none;letter-spacing:0}.pts{margin:.4rem 0 0;padding-left:1.1rem;font-size:13px;color:var(--muted)}.pts li{margin:.15rem 0}
 .flt{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.flt button{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer}
 .flt button[aria-pressed=true]{color:var(--yellow);border-color:var(--yellow);background:rgba(252,238,10,.1)}
 </style>
@@ -212,7 +213,7 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
       <div class="cmd"><pre id="pr" style="white-space:pre-wrap">loading…</pre><button type="button" id="prc">Copy</button></div></section>
 
     <section id="news"><div class="sec-head"><div class="st"><em>03</em>Latest updates</div>
-      <div class="cap">Newest first. Official sources only. Repo commits are filtered to real changes (merges, README, image and version-bump commits are hidden), and general web blogs appear only when the title is about AI.</div></div>
+      <div class="cap">Grouped by day, newest first. "My toolkit" shows only items about Claude Code or something you have installed. Official sources only. Repo commits are filtered to real changes (merges, README, image and version-bump commits are hidden), and general web blogs appear only when the title is about AI.</div></div>
       <div class="flt" id="flt"></div><ul class="list" id="items"></ul><p class="empty" id="itemsE">no updates match</p></section>
 
     <section id="catalogs"><div class="sec-head"><div class="st"><em>04</em>Official catalogs</div>
@@ -231,10 +232,16 @@ document.getElementById("nav").innerHTML=NAV.map(function(n,i){return '<a href="
 var KIND={update:["update","k"],review:["check","dup"],outdated:["outdated","rd"],add:["add","on"],replace:["replace","pk"],remove:["remove","rd"]};
 var group="All",query="",D=null;
 var link=function(e){return '<a href="'+esc(e[1])+'" target="_blank" rel="noopener">'+esc(e[0])+'</a>'};
+var mine=true;
+var dayLabel=function(d){var t=new Date(),iso=function(x){return x.toLocaleDateString("en-CA")},y=new Date(t.getTime()-864e5);return d===iso(t)?"Today":d===iso(y)?"Yesterday":d};
 function items(){
-  var l=D.items.filter(function(i){return (group==="All"||i.group===group)&&(!query||(i.title+" "+i.summary+" "+i.label).toLowerCase().indexOf(query)>-1)});
-  document.getElementById("items").innerHTML=l.slice(0,60).map(function(i){
-    return '<li class="card item"><div class="m">'+esc(i.date)+' · '+esc(i.label)+(i.breaking?' · <span class="pill dup">may affect you</span>':"")+'</div><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a>'+(i.summary&&i.summary!==i.title?'<p>'+esc(i.summary)+'</p>':"")+'</li>'}).join("");
+  var l=D.items.filter(function(i){return (!mine||i.relevant)&&(group==="All"||i.group===group)&&(!query||(i.title+" "+i.summary+" "+i.label).toLowerCase().indexOf(query)>-1)}).slice(0,80);
+  var html="",day="";
+  l.forEach(function(i){
+    if(i.date!==day){day=i.date;html+='<li class="day"><h3>'+esc(dayLabel(day))+(dayLabel(day)===day?"":' <small>'+esc(day)+'</small>')+'</h3></li>'}
+    var pts=i.points&&i.points.length?'<ul class="pts">'+i.points.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+"</ul>":(i.summary&&i.summary!==i.title?"<p>"+esc(i.summary)+"</p>":"");
+    html+='<li class="card item"><div class="m">'+esc(i.label)+(i.breaking?' · <span class="pill dup">may affect you</span>':"")+'</div><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a>'+pts+'</li>'});
+  document.getElementById("items").innerHTML=html;
   document.getElementById("itemsE").style.display=l.length?"none":"block";
 }
 function prompt(d){
@@ -256,9 +263,10 @@ function render(d){
     return '<li class="card item"><div class="m"><span class="pill '+k[1]+'">'+esc(k[0])+'</span> '+esc(a.target)+'</div><b>'+esc(a.title)+'</b><p>'+esc(a.why)+'</p><div class="ev">'+a.evidence.map(link).join("")+'</div></li>'}).join("");
   document.getElementById("advE").style.display=d.advice.length?"none":"block";
   var groups=["All"].concat(d.items.map(function(i){return i.group}).filter(function(g,i,a){return a.indexOf(g)===i}));
-  var f=document.getElementById("flt");
-  f.innerHTML=groups.map(function(g){return '<button type="button" aria-pressed="'+(g===group)+'">'+esc(g)+'</button>'}).join("");
-  f.onclick=function(e){if(e.target.tagName!=="BUTTON")return;group=e.target.textContent;Array.prototype.forEach.call(f.children,function(b){b.setAttribute("aria-pressed",b.textContent===group)});items()};
+  var f=document.getElementById("flt"),nm=d.items.filter(function(i){return i.relevant}).length;
+  var draw=function(){f.innerHTML='<button type="button" data-m="1" aria-pressed="'+mine+'">My toolkit ('+nm+')</button><button type="button" data-m="0" aria-pressed="'+!mine+'">Everything ('+d.items.length+')</button><span style="width:14px"></span>'+groups.map(function(g){return '<button type="button" aria-pressed="'+(g===group)+'">'+esc(g)+'</button>'}).join("")};
+  draw();
+  f.onclick=function(e){var b=e.target;if(b.tagName!=="BUTTON")return;if(b.dataset.m)mine=b.dataset.m==="1";else group=b.textContent;draw();items()};
   items();
   document.getElementById("cats").innerHTML=d.catalogs.map(function(c){
     if(!c.names)return '<p>'+esc(c.label)+': unreachable</p>';
