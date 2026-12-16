@@ -56,12 +56,36 @@ def frontmatter(path):
     return out.get("name"), out.get("description", "")
 
 
-def short(desc, limit=150):
+def short(desc, limit=110):
     desc = re.sub(r"\s+", " ", desc).strip()
-    cut = re.split(r"(?<=[.!?])\s", desc, 1)[0]
+    cut = re.split(r"(?<=[.!?])\s", desc, maxsplit=1)[0]
     if len(cut) > limit:
         cut = cut[: limit - 1].rsplit(" ", 1)[0] + "…"
     return cut
+
+
+CATEGORY_RULES = [
+    ("Animation and motion", r"anim|motion|gsap|gesture|choreograph|transition|layout-shift"),
+    ("Video", r"remotion|video|caption"),
+    ("Design and UI", r"design|ui|ux|brand|banner|slides|typograph|hallmark|glass|impeccable|taste|shadcn|styling|tailwind|layout|apple|swift|mobile|prototype|responsive"),
+    ("Frontend and React", r"react|next|vercel|frontend|component|css|html|browser|devtools|performance"),
+    ("Testing and quality", r"test|qa|audit|review|debug|quality|lint"),
+    ("Planning and process", r"plan|spec|workflow|git|ci-cd|incremental|context|idea|interview|scope|doubt|deprecat|migrat|document|adr|shipping|launch|api-and|observab|source-driven|simplif|constraint"),
+    ("Security and compliance", r"secur|compliance|eu-ai|privacy"),
+    ("Writing and content", r"writing|prose|humaniz|communicat|aeo|copy|campaign|voice"),
+]
+
+
+def categorize(name, purpose, cur):
+    if name in cur.get("categories", {}):
+        return cur["categories"][name]
+    for cat, rx in CATEGORY_RULES:
+        if re.search(rx, name.lower()):
+            return cat
+    for cat, rx in CATEGORY_RULES:
+        if re.search(rx, purpose.lower()):
+            return cat
+    return "Other"
 
 
 def slug(s):
@@ -87,6 +111,8 @@ def read_plugins(cur):
         src = (markets.get(market) or {}).get("source", {})
         repo = src.get("repo") or src.get("url")
         install = (f"/plugin marketplace add {repo} then " if repo else "") + f"/plugin install {pid}"
+        if state == "Disabled":
+            install = f"claude plugin enable {pid}"
         rows.append({"name": name, "id": pid, "state": state,
                      "purpose": purpose or "No description recorded. Add one in curated.json.", "install": install})
     for market, info in markets.items():
@@ -138,9 +164,11 @@ def read_skills(cur):
             if d.name.startswith(".") or not sk.is_file():
                 continue
             _, desc = frontmatter(sk)
+            purpose = cur["skills"].get(d.name) or short(desc) or "No description. Add one in curated.json."
             found.append({"name": d.name, "state": state,
                           "source": src_by_slug.get(slug(d.name)) or "No recorded source",
-                          "purpose": cur["skills"].get(d.name) or short(desc) or "No description. Add one in curated.json."})
+                          "purpose": purpose, "curated": d.name in cur["skills"],
+                          "category": categorize(d.name, purpose, cur)})
     groups = {}
     for s in found:
         groups.setdefault(s["source"], []).append(s)
@@ -148,8 +176,8 @@ def read_skills(cur):
     for src, items in groups.items():
         out.append({"source": src,
                     "command": "" if src == "No recorded source" else f"npx skills add {src}",
-                    "note": cur["source_notes"].get(src, ""),
-                    "skills": [{"name": i["name"], "state": i["state"], "purpose": i["purpose"]} for i in items]})
+                    "note": cur["source_notes"].get(src) or ("" if src == "No recorded source" else f"Installed from {src}."),
+                    "skills": [{k: i[k] for k in ("name", "state", "purpose", "category", "curated")} for i in items]})
     out.sort(key=lambda g: (g["source"] == "No recorded source", -len(g["skills"]), g["source"]))
     return out
 
@@ -214,6 +242,7 @@ def main():
     if added or removed or changed:
         changes.insert(0, {"date": now.strftime("%Y-%m-%d"), "added": added, "removed": removed, "changed": changed})
     new["changes"] = changes[:30]
+    new["uncurated"] = sorted(x["name"] for g in new["skills"] for x in g["skills"] if not x["curated"])
     new["counts"] = {"plugins": len(new["plugins"]), "cloud": len(new["cloud"]), "skills": n_skills}
 
     stable = lambda d: json.dumps({k: v for k, v in d.items() if k != "generated_at"}, sort_keys=True)
@@ -223,6 +252,8 @@ def main():
         DATA.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     update_agent(now, "success", len(added), len(removed), len(changed), new["counts"])
+    if new["uncurated"]:
+        print("needs a curated purpose:", ", ".join(new["uncurated"]))
     print(f"ok: {new['counts']} added={len(added)} removed={len(removed)} changed={len(changed)} unchanged={unchanged}")
 
 

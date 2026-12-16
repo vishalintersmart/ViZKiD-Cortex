@@ -290,5 +290,26 @@
    "tools": "`ponytail`, caveman (removed)",
    "keep": "`ponytail`"
   }
- ]
+ ],
+ "categories": {
+  "remotion-best-practices": "Video",
+  "remotion-create": "Video",
+  "remotion-docs": "Video",
+  "remotion-render": "Video",
+  "ask-emil": "Animation and motion",
+  "ask-sonner": "Design and UI",
+  "pick-ui-library": "Design and UI",
+  "eu-ai-act-reviewer": "Security and compliance",
+  "security-audit": "Security and compliance",
+  "security-and-hardening": "Security and compliance",
+  "vanity-engineering-review": "Planning and process",
+  "bencium-code-conventions": "Planning and process",
+  "human-architect-mindset": "Thinking and strategy",
+  "negentropy-lens": "Thinking and strategy",
+  "renaissance-architecture": "Thinking and strategy",
+  "insurgent-campaign": "Thinking and strategy",
+  "find-skills": "Skills tooling",
+  "graphify": "Skills tooling",
+  "adaptive-communication": "Writing and content"
+ }
 }
