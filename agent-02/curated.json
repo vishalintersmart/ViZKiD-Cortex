@@ -169,7 +169,14 @@
   "responsive-design-tester": "Screenshots and checks across six viewport sizes.",
   "security-audit": "Security review and pen-test guidance.",
   "graphify": "Builds a knowledge graph of a codebase or documents.",
-  "writing-guidelines": "Reviews docs against a writing handbook."
+  "writing-guidelines": "Reviews docs against a writing handbook.",
+  "hallmark": "Builds new websites and pages that look designed, not generated. Opt-in only.",
+  "glassyui": "Build or restyle React, Next.js and Expo screens with the Glassy UI glass components.",
+  "shadcn": "Add, fix, style and compose shadcn/ui components and presets (official skill).",
+  "remotion-best-practices": "Router for all Remotion skills: picks the right one for a video task.",
+  "remotion-create": "Start a new Remotion video project.",
+  "remotion-render": "Export a Remotion video, still image or editable timeline.",
+  "remotion-docs": "Search the Remotion documentation."
  },
  "source_notes": {
   "emilkowalski/skills": "Animation and interface-polish family. Start with `ask-emil`, which routes you to the right one.",
@@ -179,7 +186,11 @@
   "addyosmani/agent-skills": "Engineering process skills. Four are live; the rest sit in `~/.claude/skills-disabled`. The same content ships in the Addy plugin, so install one or the other.",
   "bencium/bencium-marketplace": "Design, strategy and writing skills. The three UX designers disagree: `controlled` asks before every decision, `impact` just builds.",
   "funboy322/avoid-ai-design": "Single skill with a detection script.",
-  "No recorded source": "Copied in by hand, so there is no install command. Ask whoever set up this machine, or copy the folder from `~/.claude/skills`."
+  "No recorded source": "Copied in by hand, so there is no install command. Ask whoever set up this machine, or copy the folder from `~/.claude/skills`.",
+  "nutlope/hallmark": "Design generator for new pages.",
+  "alexburlis/glassyui": "Glass-style UI library.",
+  "shadcn-ui/ui": "Official shadcn/ui skill.",
+  "remotion-dev/skills": "Programmatic video in React. Only 4 of 14 installed."
  },
  "mcp": [
   {
