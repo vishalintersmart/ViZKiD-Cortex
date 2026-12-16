@@ -314,9 +314,9 @@
  },
  "dependencies": [
   {
-   "name": "Node.js (22 or newer)",
+   "name": "Node.js (current LTS)",
    "group": "Required",
-   "purpose": "Runs npx, the skills installer and most MCP servers. Also needed to build Next.js projects.",
+   "purpose": "Runs npx, the skills installer and most MCP servers, and builds Next.js projects. The npm route for Claude Code needs Node.js 18 or later; the native installer needs no Node.js.",
    "needed_by": "Skills installer, MCP servers, Remotion, Next.js",
    "winget": "OpenJS.NodeJS.LTS",
    "exes": [
@@ -551,6 +551,100 @@
    "env": "",
    "needed_by": "figma cloud plugin",
    "how": "Connect Figma from claude.ai or approve the sign-in prompt the first time a Figma tool runs."
+  }
+ ],
+ "checks": [
+  {
+   "label": "Windows PowerShell install command",
+   "url": "https://code.claude.com/docs/en/setup.md",
+   "contains": "irm https://claude.ai/install.ps1 | iex"
+  },
+  {
+   "label": "WinGet install command",
+   "url": "https://code.claude.com/docs/en/setup.md",
+   "contains": "winget install Anthropic.ClaudeCode"
+  },
+  {
+   "label": "npm install command",
+   "url": "https://code.claude.com/docs/en/setup.md",
+   "contains": "npm install -g @anthropic-ai/claude-code@latest"
+  },
+  {
+   "label": "Windows version requirement",
+   "url": "https://code.claude.com/docs/en/setup.md",
+   "contains": "Windows 10 1809+"
+  },
+  {
+   "label": "Git for Windows is optional",
+   "url": "https://code.claude.com/docs/en/setup.md",
+   "contains": "Git for Windows"
+  },
+  {
+   "label": "Add a remote MCP server",
+   "url": "https://code.claude.com/docs/en/mcp.md",
+   "contains": "claude mcp add --transport http"
+  },
+  {
+   "label": "List, inspect and remove MCP servers",
+   "url": "https://code.claude.com/docs/en/mcp.md",
+   "contains": "claude mcp remove"
+  },
+  {
+   "label": "Plugin enable, disable, uninstall",
+   "url": "https://code.claude.com/docs/en/plugins/install.md",
+   "contains": "claude plugin disable"
+  },
+  {
+   "label": "VS Code extension id",
+   "url": "https://code.claude.com/docs/en/vs-code.md",
+   "contains": "anthropic.claude-code"
+  },
+  {
+   "label": "JetBrains plugin",
+   "url": "https://code.claude.com/docs/en/jetbrains.md",
+   "contains": "JetBrains Marketplace"
+  }
+ ],
+ "reviewed": [
+  {
+   "item": "Editor recommendation",
+   "date": "2026-12-16",
+   "sources": [
+    [
+     "Claude Code in VS Code (Anthropic)",
+     "https://code.claude.com/docs/en/vs-code"
+    ],
+    [
+     "Claude Code in JetBrains (Anthropic)",
+     "https://code.claude.com/docs/en/jetbrains"
+    ],
+    [
+     "Google Antigravity (Wikipedia)",
+     "https://en.wikipedia.org/wiki/Google_Antigravity"
+    ],
+    [
+     "Antigravity changelog",
+     "https://www.gradually.ai/en/changelogs/antigravity/"
+    ]
+   ]
+  },
+  {
+   "item": "Setup, MCP and plugin steps",
+   "date": "2026-12-16",
+   "sources": [
+    [
+     "Claude Code setup (Anthropic)",
+     "https://code.claude.com/docs/en/setup"
+    ],
+    [
+     "Claude Code MCP (Anthropic)",
+     "https://code.claude.com/docs/en/mcp"
+    ],
+    [
+     "Claude Code plugins (Anthropic)",
+     "https://code.claude.com/docs/en/plugins/install"
+    ]
+   ]
   }
  ]
 }

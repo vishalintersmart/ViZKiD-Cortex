@@ -166,6 +166,8 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
 .blurb { margin: 0 0 8px; color: var(--muted); }
 .steps { margin: 8px 0 12px; padding-left: 22px; display: grid; gap: 4px; }
 .src-line { color: var(--muted); font-size: 12.5px; }
+.fresh { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--line2); color: var(--muted); font-size: 12.5px; }
+.fresh:empty { display: none; }
 </style>
 </head>
 <body>
@@ -219,11 +221,12 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
       <div class="sec-head"><div class="st"><em>02</em>Set up Claude Code on Windows</div>
         <div class="cap">Five steps. About ten minutes on a normal connection.</div></div>
       <h3>1. Check your PC</h3>
-      <p>Windows 10 version 1809 or newer, or Windows 11. You also need a Claude account to sign in with (a paid Claude plan, or an Anthropic Console account with credit). Git for Windows is optional but recommended: with it Claude Code uses Git Bash, without it Claude Code falls back to PowerShell.</p>
+      <p>Windows 10 version 1809 or newer, or Windows 11. You also need a Claude account to sign in with (a paid Claude plan, or an Anthropic Console account with credit). Git for Windows is optional but recommended: with it Claude Code uses Git Bash, without it Claude Code uses PowerShell. Prefer no terminal at all? Anthropic also ships a Claude desktop app for Windows with a Code tab; the steps below are for the command-line version.</p>
       <h3>2. Open PowerShell and run the installer</h3>
       <div class="cmd"><pre id="s1">irm https://claude.ai/install.ps1 | iex</pre><button data-c="s1">Copy</button></div>
-      <p>Nothing prints while it downloads, so leave the window open until you see "Claude Code successfully installed!". In CMD instead of PowerShell use <code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code>.</p>
-      <p>Already have Node.js 22 or newer? This also works:</p>
+      <p>Nothing prints while it downloads, so leave the window open until you see "Claude Code successfully installed!". This is the recommended route: it updates itself in the background and needs no Node.js. In CMD instead of PowerShell use <code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code>.</p>
+      <p>Two other routes work too. WinGet does not auto-update, so run <code>winget upgrade Anthropic.ClaudeCode</code> now and then. npm needs Node.js 18 or newer:</p>
+      <div class="cmd"><pre id="s2w">winget install Anthropic.ClaudeCode</pre><button data-c="s2w">Copy</button></div>
       <div class="cmd"><pre id="s2">npm install -g @anthropic-ai/claude-code@latest</pre><button data-c="s2">Copy</button></div>
       <h3>3. Start it inside a project folder</h3>
       <div class="cmd"><pre id="s3">cd C:\path\to\your-project
@@ -235,8 +238,10 @@ claude doctor</pre><button data-c="s4">Copy</button></div>
       <p><code>claude doctor</code> reports problems with the install. If PowerShell says <code>'claude' is not recognized</code>, the install folder is not on your PATH yet: close the window, open a new PowerShell and try again.</p>
       <h3>5. Keep it up to date</h3>
       <div class="cmd"><pre id="s5">claude update</pre><button data-c="s5">Copy</button></div>
+      <p>The native install also updates itself in the background. WinGet and npm installs do not, so run the command above, <code>winget upgrade Anthropic.ClaudeCode</code> or the npm command again.</p>
       <p>Restart Claude Code after any plugin, skill or MCP change so it reloads the list.</p>
       <p class="src-line">Source: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code setup docs</a> · <a href="https://code.claude.com/docs/en/terminal-guide" target="_blank" rel="noopener">Windows terminal guide</a></p>
+      <div class="fresh" id="fresh-setup"></div>
     </section>
 
     <section id="deps">
@@ -256,20 +261,21 @@ claude doctor</pre><button data-c="s4">Copy</button></div>
     <section id="ide">
       <div class="sec-head"><div class="st"><em>04</em>Choose an editor</div>
         <div class="cap">Claude Code works in any terminal. These editors give it a friendlier home.</div></div>
-      <div class="note"><b>My recommendation for this work</b> (Next.js, Tailwind, React and Remotion with Claude Code): use <b>Visual Studio Code</b> as the main editor with the official Claude Code extension. It is the best supported, it is already on this PC, and every guide you will meet assumes it. Keep <b>Antigravity</b> if you like its Gemini agents and built-in browser, but run <code>claude</code> in its terminal instead of relying on the Claude extension, because users report extension problems there (see below). Run one AI editor agent at a time so you do not pay for two assistants doing the same job.</div>
+      <div class="note"><b>My recommendation for this work</b> (Next.js, Tailwind, React and Remotion with Claude Code): use <b>Visual Studio Code</b> with the official Claude Code extension. Anthropic names it the recommended way to use Claude Code in an editor, it needs VS Code 1.94 or newer, and it is already on this PC. Keep <b>Antigravity</b> if you like its Gemini agents, but run <code>claude</code> in its terminal: that is the way people document, while Anthropic does not list Antigravity as a supported editor for its extension. Run one AI editor agent at a time so you do not pay for two assistants doing the same job.</div>
       <div class="card tw"><table>
         <thead><tr><th>Editor</th><th>Good for</th><th>With Claude Code</th><th>On the author's PC</th></tr></thead>
         <tbody>
           <tr><td>Visual Studio Code</td><td style="white-space:normal">Everyday coding with the largest set of extensions.</td><td style="white-space:normal">Official extension. Best supported choice.</td><td id="ed-vs">…</td></tr>
-          <tr><td>Antigravity</td><td style="white-space:normal">Google's agent-first editor (a VS Code fork) with Gemini agents and a built-in browser.</td><td style="white-space:normal">The terminal works. Users report the Claude extension hiding sidebar icons and failing to detect the CLI, so treat the extension as untested.</td><td id="ed-ag">…</td></tr>
-          <tr><td>Cursor</td><td style="white-space:normal">VS Code fork with its own AI chat and edits.</td><td style="white-space:normal">Run <code>claude</code> in its terminal. Overlaps with Claude Code, so use one at a time.</td><td id="ed-cu">…</td></tr>
-          <tr><td>JetBrains (WebStorm)</td><td style="white-space:normal">Large TypeScript projects with strong refactoring. Paid.</td><td style="white-space:normal">Official Claude Code plugin from the JetBrains marketplace.</td><td>Not checked</td></tr>
+          <tr><td>Antigravity</td><td style="white-space:normal">Google's agent platform, sold as a desktop app, an IDE and a CLI. The IDE is VS Code-based and runs Gemini agents, and it also offers Anthropic and OpenAI models.</td><td style="white-space:normal">Run <code>claude</code> in its terminal. Anthropic does not list it for the extension, and users have reported the extension hiding sidebar icons there, so treat the extension as unverified.</td><td id="ed-ag">…</td></tr>
+          <tr><td>Cursor</td><td style="white-space:normal">VS Code-based editor with its own AI chat and edits.</td><td style="white-space:normal">Anthropic documents the Claude Code extension for Cursor. It overlaps with Cursor's own AI, so use one at a time.</td><td id="ed-cu">…</td></tr>
+          <tr><td>JetBrains (WebStorm)</td><td style="white-space:normal">Large TypeScript projects with strong refactoring. Paid.</td><td style="white-space:normal">Official Claude Code plugin from the JetBrains Marketplace. It runs <code>claude</code> in the IDE terminal, so install the CLI first.</td><td>Not checked</td></tr>
           <tr><td>Windows Terminal only</td><td style="white-space:normal">Lightest setup. No editor, just the terminal.</td><td style="white-space:normal">Fully supported.</td><td>Built in to Windows 11</td></tr>
         </tbody>
       </table></div>
       <h3>Connect Claude Code to your editor</h3>
-      <p>Install the Claude Code extension from the editor's extension panel, or open the editor's built-in terminal in your project, run <code>claude</code>, then type <code>/ide</code> to link the two. Open the folder in the editor first so both see the same project.</p>
-      <p class="src-line">Antigravity reports: <a href="https://github.com/anthropics/claude-code/issues/18301" target="_blank" rel="noopener">Claude Code issue 18301</a> · <a href="https://thenewstack.io/google-antigravity-ide-extensions/" target="_blank" rel="noopener">The New Stack on Antigravity extensions</a>. These are user bug reports from late 2025 to early 2026, so check the latest releases before relying on them.</p>
+      <p><b>VS Code or Cursor:</b> install the extension from the Extensions view (search "Claude Code", publisher Anthropic, id <code>anthropic.claude-code</code>) and sign in. Other VS Code-based editors can get it from Open VSX. <b>JetBrains:</b> install the Claude Code plugin from the JetBrains Marketplace after installing the CLI. <b>Any other editor:</b> open its terminal in your project folder and run <code>claude</code>.</p>
+      <p class="src-line">Anthropic docs: <a href="https://code.claude.com/docs/en/vs-code" target="_blank" rel="noopener">VS Code and Cursor</a> · <a href="https://code.claude.com/docs/en/jetbrains" target="_blank" rel="noopener">JetBrains</a>. Antigravity: <a href="https://en.wikipedia.org/wiki/Google_Antigravity" target="_blank" rel="noopener">overview</a> · <a href="https://www.gradually.ai/en/changelogs/antigravity/" target="_blank" rel="noopener">changelog</a>. Extension problems reported by users: <a href="https://github.com/anthropics/claude-code/issues/18301" target="_blank" rel="noopener">Claude Code issue 18301</a> · <a href="https://thenewstack.io/google-antigravity-ide-extensions/" target="_blank" rel="noopener">The New Stack on Antigravity extensions</a>. These are user bug reports from late 2025 to early 2026, so check the latest releases before relying on them.</p>
+      <div class="fresh" id="fresh-ide"></div>
     </section>
 
     <section id="connect">
@@ -280,7 +286,7 @@ claude doctor</pre><button data-c="s4">Copy</button></div>
       <div class="cmd"><pre id="m1">claude mcp add --transport http notion https://mcp.notion.com/mcp</pre><button data-c="m1">Copy</button></div>
       <p><b>Local server</b> that runs on your PC through npx. Everything after <code>--</code> is the server's own command:</p>
       <div class="cmd"><pre id="m2">claude mcp add playwright -- npx -y @playwright/mcp@latest</pre><button data-c="m2">Copy</button></div>
-      <p>If a local server needs a key, add <code>--env NAME=value</code> before the <code>--</code>. On native Windows, if an npx server fails with "Connection closed", wrap the command: <code>-- cmd /c npx -y &lt;package&gt;</code>.</p>
+      <p>If a local server needs a key, add <code>--env NAME=value</code> before the <code>--</code>. If a server does not connect, run <code>claude mcp get &lt;name&gt;</code>: it prints the reason on an <code>Issue:</code> line.</p>
       <h3>Where it is saved</h3>
       <div class="card tw"><table>
         <thead><tr><th>Scope</th><th>Flag</th><th>Who gets it</th></tr></thead>
@@ -294,7 +300,7 @@ claude doctor</pre><button data-c="s4">Copy</button></div>
       <div class="cmd"><pre id="m3">claude mcp list
 claude mcp get &lt;name&gt;
 claude mcp remove &lt;name&gt;</pre><button data-c="m3">Copy</button></div>
-      <p>Inside a Claude Code session, type <code>/mcp</code> to see which servers are connected and to sign in to ones that need it. Connectors you switch on at claude.ai (Gmail, Calendar, Figma and others) also appear in Claude Code once you are signed in with the same account.</p>
+      <p><code>claude mcp list</code> shows each server's health, such as Connected, Needs authentication or Failed to connect. Inside a Claude Code session, type <code>/mcp</code> to see the same and to sign in to servers that need it. Connectors you switch on at claude.ai (Gmail, Calendar, Figma and others) also appear in Claude Code once you are signed in with the same account.</p>
       <div class="note">An MCP server runs with your permissions. Add only servers from sources you trust, and read what a server can do before approving it.</div>
       <h3>Install a plugin</h3>
       <div class="cmd"><pre id="c1">/plugin marketplace add DietrichGebert/ponytail
@@ -311,6 +317,7 @@ claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Co
       <p>Restart Claude Code after any change so the skill list refreshes.</p>
       <div class="note">The uninstall commands were run on this machine. The add and install commands follow each repo's documented pattern but were not re-run when this guide was written. If a flag differs, the repo README is the reference.</div>
       <p class="src-line">Source: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code MCP docs</a> · <a href="https://code.claude.com/docs/en/plugins/install" target="_blank" rel="noopener">Plugin docs</a></p>
+      <div class="fresh" id="fresh-connect"></div>
     </section>
 
     <section id="skills">
@@ -366,6 +373,9 @@ claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Co
       <details class="more" open><summary>Recent changes</summary>
         <p>Agent 02 compares the setup with its last run every day at 9:30 AM IST and logs what moved.</p>
         <ul class="chg" id="chg"></ul></details>
+      <details class="more"><summary>Sources and verification</summary>
+        <p>Every day Agent 02 re-checks the commands in this guide against Anthropic's own pages, confirms every winget ID still exists, and looks up the newest Claude Code release. The editor advice is a judgment call, so it shows the date it was last reviewed and the sources behind it.</p>
+        <div id="verif"></div></details>
       <details class="more"><summary>Overlaps: tools that do the same job</summary>
         <p>Several installed tools answer the same request, and every description loads into every session. These compete.</p>
         <div class="card tw"><table data-filter>
@@ -431,13 +441,22 @@ function render(d){
       list.map(function(x){return "<tr><td>"+esc(x.n)+(x.st==="Disabled"?" "+pill("Disabled"):"")+"</td>"+cell(fmt(x.p))+cell("<code>"+esc(srcName(x.src))+"</code>")+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p></details>'}).join("");
 
 
+
+  var F=d.freshness||{}, fchk=F.checks||[], fok=fchk.filter(function(c){return c.status==="ok"}).length;
+  var fdate=F.checked_at?new Date(F.checked_at).toLocaleString("en-GB",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" IST":"";
+  var fline=fchk.length?'Checked against the official docs on '+esc(fdate)+': <b>'+fok+' of '+fchk.length+'</b> checks pass'+(fok<fchk.length?'. <b>Some pages have changed, so treat these steps with care until they are reviewed.</b>':'.'):"";
+  ["fresh-setup","fresh-connect","fresh-ide"].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=fline});
+  var rv=(F.reviewed||[]).map(function(r){return "<tr><td>"+esc(r.item)+"</td>"+cell(esc(r.date)+(r.stale?' <span class="pill dup">Review due</span>':""))+'<td style="white-space:normal">'+r.sources.map(function(x){return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+"</a>"}).join("<br>")+"</td></tr>"}).join("");
+  var ck=fchk.map(function(c){var t=c.status==="ok"?'<span class="pill on">Matches</span>':c.status==="changed"?'<span class="pill dup">Page changed</span>':'<span class="pill off">Unreachable</span>';return "<tr><td>"+esc(c.label)+"</td>"+cell(t)+'<td style="white-space:normal"><a href="'+esc(c.url.replace(/\.md$/,""))+'" target="_blank" rel="noopener">'+esc(c.url.replace(/^https:\/\//,"").replace(/\.md$/,""))+"</a></td></tr>"}).join("");
+  var ver=F.claude_latest?'<p>Newest Claude Code release: <code>'+esc(F.claude_latest)+'</code>'+(F.claude_local?'. Installed on the author\'s PC: <code>'+esc(F.claude_local)+"</code>"+(F.claude_local!==F.claude_latest?" (behind)":" (current)"):"")+".</p>":"";
+  document.getElementById("verif").innerHTML=ver+'<h3>Judgment calls</h3><div class="card tw"><table><thead><tr><th>Advice</th><th>Last reviewed</th><th>Sources</th></tr></thead><tbody>'+rv+'</tbody></table></div><h3>Automatic checks</h3><div class="card tw"><table><thead><tr><th>Claim</th><th>Result</th><th>Page</th></tr></thead><tbody>'+ck+"</tbody></table></div>";
   var dg={"Required":"Required","Recommended":"Recommended","Optional":"Optional"};
   var deps=d.dependencies||[];
   var st=function(x){return x.installed?'<span class="pill on">Installed'+(x.version?" "+esc(x.version):"")+'</span>':'<span class="pill dup">Missing</span>'};
   document.getElementById("depgroups").innerHTML=["Required","Recommended","Optional"].map(function(g){
     var list=deps.filter(function(x){return x.group===g}); if(!list.length) return "";
-    return '<h3>'+g+'</h3><div class="card tw"><table data-filter><thead><tr><th>Tool</th><th>What it is for</th><th>Used by</th><th>Install</th><th>On the author's PC</th></tr></thead><tbody>'+
-      list.map(function(x){return "<tr><td>"+esc(x.name)+'</td><td style="white-space:normal">'+fmt(x.purpose)+(x.extra?" "+fmt(x.extra):"")+'</td><td style="white-space:normal">'+esc(x.needed_by)+"</td>"+cell("<code>winget install "+esc(x.winget)+"</code>")+cell(st(x))+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p>'}).join("");
+    return '<h3>'+g+'</h3><div class="card tw"><table data-filter><thead><tr><th>Tool</th><th>What it is for</th><th>Used by</th><th>Install</th><th>On the author PC</th></tr></thead><tbody>'+
+      list.map(function(x){return "<tr><td>"+esc(x.name)+'</td><td style="white-space:normal">'+fmt(x.purpose)+(x.extra?" "+fmt(x.extra):"")+'</td><td style="white-space:normal">'+esc(x.needed_by)+"</td>"+cell("<code>winget install "+esc(x.winget)+"</code>"+((F.winget||{})[x.name]===false?" <span class=\"pill dup\">ID not found</span>":""))+cell(st(x))+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p>'}).join("");
   rows("keys",d.api_keys||[],function(k){return "<tr><td>"+esc(k.name)+"</td>"+cell(esc(k.needed_by))+'<td style="white-space:normal">'+fmt(k.how)+"</td>"+cell(k.env?(k.set?'<span class="pill on">Set</span>':'<span class="pill off">Not set</span>'):"—")+"</tr>"});
   var ed=function(id,name){var x=deps.filter(function(y){return y.name===name})[0];document.getElementById(id).innerHTML=x?st(x):"Not checked"};
   ed("ed-vs","Visual Studio Code");ed("ed-ag","Antigravity");ed("ed-cu","Cursor");

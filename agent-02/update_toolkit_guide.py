@@ -6,7 +6,7 @@ merges it with the hand-written text in curated.json, diffs against the last
 run, and writes toolkit-data.json plus Agent 02's entry in agents.json.
 Standard library only. Exit code 0 on success, 1 on failure.
 """
-import json, os, re, shutil, subprocess, sys, traceback
+import json, os, re, shutil, subprocess, sys, traceback, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -227,6 +227,55 @@ def read_keys(cur):
     return [{**k, "set": bool(k["env"] and os.environ.get(k["env"]))} for k in cur.get("api_keys", [])]
 
 
+# ---------------------------------------------------------------- freshness
+def fetch(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": "agent-02-toolkit-guide"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def winget_has(pid):
+    exe = shutil.which("winget")
+    if not exe:
+        return None
+    try:
+        r = subprocess.run([exe, "show", "--id", pid, "--exact", "--accept-source-agreements"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=40)
+        return r.returncode == 0
+    except Exception:
+        return None
+
+
+def read_freshness(cur, deps, now):
+    """Re-check the guide's factual claims against the official sources. Never raises."""
+    pages, checks = {}, []
+    for c in cur.get("checks", []):
+        try:
+            pages.setdefault(c["url"], fetch(c["url"]))
+            ok = c["contains"] in pages[c["url"]]
+            checks.append({"label": c["label"], "url": c["url"], "status": "ok" if ok else "changed"})
+        except Exception:
+            checks.append({"label": c["label"], "url": c["url"], "status": "unreachable"})
+    latest = None
+    try:
+        latest = json.loads(fetch("https://registry.npmjs.org/@anthropic-ai/claude-code/latest")).get("version")
+    except Exception:
+        pass
+    local = None
+    try:
+        exe = shutil.which("claude")
+        if exe:
+            m = re.search(r"\d+(?:\.\d+)+", subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=15).stdout)
+            local = m.group(0) if m else None
+    except Exception:
+        pass
+    ids = {d["name"]: winget_has(d["winget"]) for d in deps}
+    reviewed = [{**r, "stale": (now.date() - datetime.strptime(r["date"], "%Y-%m-%d").date()).days > 30}
+                for r in cur.get("reviewed", [])]
+    return {"checked_at": now.isoformat(timespec="minutes"), "checks": checks, "claude_latest": latest,
+            "claude_local": local, "winget": ids, "reviewed": reviewed}
+
+
 # ---------------------------------------------------------------- diff
 def keyset(d):
     k = {}
@@ -266,6 +315,7 @@ def main():
         "dependencies": read_deps(cur),
         "api_keys": read_keys(cur),
     }
+    new["freshness"] = read_freshness(cur, new["dependencies"], now)
     n_skills = sum(len(g["skills"]) for g in new["skills"])
     if n_skills == 0 or not new["plugins"]:
         raise RuntimeError("scan found no skills or plugins; refusing to overwrite the guide")
@@ -278,13 +328,15 @@ def main():
     new["uncurated"] = sorted(x["name"] for g in new["skills"] for x in g["skills"] if not x["curated"])
     new["counts"] = {"plugins": len(new["plugins"]), "cloud": len(new["cloud"]), "skills": n_skills}
 
-    stable = lambda d: json.dumps({k: v for k, v in d.items() if k != "generated_at"}, sort_keys=True)
+    stable = lambda d: json.dumps({k: v for k, v in d.items() if k not in ("generated_at", "freshness")}, sort_keys=True)
     unchanged = bool(old) and stable(old) == stable(new)
-    new["generated_at"] = old["generated_at"] if unchanged else now.isoformat(timespec="minutes")
-    if not unchanged:
-        DATA.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    new["generated_at"] = now.isoformat(timespec="minutes")
+    DATA.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     update_agent(now, "success", len(added), len(removed), len(changed), new["counts"])
+    bad = [c["label"] for c in new["freshness"]["checks"] if c["status"] != "ok"]
+    if bad:
+        print("docs check needs review:", "; ".join(bad))
     if new["uncurated"]:
         print("needs a curated purpose:", ", ".join(new["uncurated"]))
     print(f"ok: {new['counts']} added={len(added)} removed={len(removed)} changed={len(changed)} unchanged={unchanged}")
