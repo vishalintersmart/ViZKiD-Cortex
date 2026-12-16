@@ -558,6 +558,57 @@
    ]
   },
   {
+   "source": "remotion-dev/skills",
+   "command": "npx skills add remotion-dev/skills",
+   "note": "",
+   "skills": [
+    {
+     "name": "remotion-best-practices",
+     "state": "Active",
+     "purpose": "Router for all Remotion skills"
+    },
+    {
+     "name": "remotion-create",
+     "state": "Active",
+     "purpose": "Create a new Remotion video"
+    },
+    {
+     "name": "remotion-docs",
+     "state": "Active",
+     "purpose": "Search Remotion documentation"
+    },
+    {
+     "name": "remotion-render",
+     "state": "Active",
+     "purpose": "Export a Remotion video, still image, or editable OpenTimelineIO timeline"
+    }
+   ]
+  },
+  {
+   "source": "Nutlope/hallmark",
+   "command": "npx skills add Nutlope/hallmark",
+   "note": "",
+   "skills": [
+    {
+     "name": "hallmark",
+     "state": "Active",
+     "purpose": "Design skill for websites and new pages that look designed, not generated."
+    }
+   ]
+  },
+  {
+   "source": "alexburlis/glassyui",
+   "command": "npx skills add alexburlis/glassyui",
+   "note": "",
+   "skills": [
+    {
+     "name": "glassyui",
+     "state": "Active",
+     "purpose": "Build or restyle React, Next.js, and Expo interfaces with Glassy UI."
+    }
+   ]
+  },
+  {
    "source": "funboy322/avoid-ai-design",
    "command": "npx skills add funboy322/avoid-ai-design",
    "note": "Single skill with a detection script.",
@@ -566,6 +617,18 @@
      "name": "avoid-ai-design",
      "state": "Active",
      "purpose": "Audits and rewrites UI to remove generic AI design patterns."
+    }
+   ]
+  },
+  {
+   "source": "shadcn-ui/ui",
+   "command": "npx skills add shadcn-ui/ui",
+   "note": "",
+   "skills": [
+    {
+     "name": "shadcn",
+     "state": "Active",
+     "purpose": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces."
     }
    ]
   },
@@ -627,14 +690,14 @@
      "purpose": "HTML presentations with Chart.js."
     },
     {
-     "name": "ui-styling",
-     "state": "Active",
-     "purpose": "shadcn/ui and Tailwind styling."
-    },
-    {
      "name": "ui-ux-pro-max",
      "state": "Active",
      "purpose": "UI/UX design data: styles, palettes, font pairings and stack guidance."
+    },
+    {
+     "name": "ui-styling",
+     "state": "Disabled",
+     "purpose": "shadcn/ui and Tailwind styling."
     }
    ]
   }
@@ -743,11 +806,28 @@
    "keep": "`ponytail`"
   }
  ],
- "changes": [],
+ "changes": [
+  {
+   "date": "2026-12-16",
+   "added": [
+    "remotion-best-practices",
+    "remotion-create",
+    "remotion-docs",
+    "remotion-render",
+    "hallmark",
+    "glassyui",
+    "shadcn"
+   ],
+   "removed": [],
+   "changed": [
+    "ui-styling: Active → Disabled"
+   ]
+  }
+ ],
  "counts": {
   "plugins": 6,
   "cloud": 9,
-  "skills": 75
+  "skills": 82
  },
- "generated_at": "2026-12-16T15:09+05:30"
+ "generated_at": "2026-12-16T18:21+05:30"
 }
