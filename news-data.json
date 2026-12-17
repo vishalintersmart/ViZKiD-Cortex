@@ -2031,20 +2031,7 @@
    "new": []
   }
  ],
- "advice": [
-  {
-   "kind": "update",
-   "target": "PowerShell",
-   "title": "PowerShell 7.6.11 → 7.7.1",
-   "why": "Your installed PowerShell is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
-   "evidence": [
-    [
-     "PowerShell release",
-     "https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1"
-    ]
-   ]
-  }
- ],
+ "advice": [],
  "stack": [
   {
    "name": "Node.js",
@@ -2089,9 +2076,9 @@
   {
    "name": "PowerShell",
    "key": "pwsh",
-   "local": "7.6.11",
+   "local": "7.7.1",
    "latest": "7.7.1",
-   "behind": true,
+   "behind": false,
    "url": "https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1"
   },
   {
@@ -2107,7 +2094,7 @@
  "counts": {
   "items": 97,
   "new_today": 55,
-  "advice": 1
+  "advice": 0
  },
- "generated_at": "2026-12-18T02:35+05:30"
+ "generated_at": "2026-12-18T02:40+05:30"
 }

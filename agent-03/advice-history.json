@@ -52,7 +52,8 @@
   "kind": "update",
   "target": "PowerShell",
   "first_seen": "2026-12-18",
-  "status": "open"
+  "status": "resolved",
+  "closed": "2026-12-18"
  },
  {
   "title": "VS Code 1.149.1 → 1.151.0",
