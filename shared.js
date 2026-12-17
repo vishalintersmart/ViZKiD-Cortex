@@ -27,6 +27,7 @@
     ".vkx .ft{padding:8px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#9486c8}" +
     "#vkhint{position:fixed;right:14px;bottom:12px;z-index:40;background:#0a0518;border:1px solid rgba(0,240,255,.5);color:#7cf6ff;font:11px var(--mono,monospace);padding:5px 9px;cursor:pointer;letter-spacing:.06em}" +
     "#vkhint:hover{background:rgba(0,240,255,.15)}" +
+    "@media (hover:none){#vkhint{display:none}}" +
     "#vkban{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 18px;padding:10px 14px;border:1px solid rgba(252,238,10,.6);background:rgba(252,238,10,.06);font:13px var(--mono,monospace);color:#fcee0a}" +
     "#vkban a,#vkban button{color:#7cf6ff;background:none;border:1px solid rgba(0,240,255,.5);padding:3px 10px;font:12px var(--mono,monospace);cursor:pointer;text-decoration:none}" +
     "#vkban a:hover,#vkban button:hover{background:rgba(0,240,255,.15)}" +
@@ -117,7 +118,7 @@
     if (!ov) {
       ov = el("div"); ov.id = "vkp"; ov.className = "vkx"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Command palette");
       var box = el("div"); box.className = "box";
-      inp = el("input"); inp.type = "text"; inp.placeholder = "jump to a page, section, agent, skill, plugin, advice or news…"; inp.setAttribute("aria-label", "Command palette search"); inp.autocomplete = "off";
+      inp = el("input"); inp.type = "text"; inp.id = "vkpq"; inp.name = "vkpq"; inp.placeholder = "jump to a page, section, agent, skill, plugin, advice or news…"; inp.setAttribute("aria-label", "Command palette search"); inp.autocomplete = "off";
       list = el("ul"); var ft = el("div", "", "↑↓ move   Enter open   Esc close"); ft.className = "ft";
       box.appendChild(inp); box.appendChild(list); box.appendChild(ft); ov.appendChild(box); document.body.appendChild(ov);
       ov.addEventListener("mousedown", function (e) { if (e.target === ov) close(); });
@@ -167,6 +168,22 @@
   });
   var hint = el("button", "", "Ctrl+K"); hint.id = "vkhint"; hint.type = "button"; hint.setAttribute("aria-label", "Open command palette; press ? for keyboard shortcuts"); hint.title = "Press ? for keyboard shortcuts"; hint.onclick = open;
   document.body.appendChild(hint);
+
+  /* ---------- sidebar scroll-spy: highlight the nav entry of the section in view (the guide page has its own, so skip it) ---------- */
+  if (here !== "toolkit-guide.html") {
+    var spyTick = false;
+    var spy = function () {
+      spyTick = false;
+      var links = [].slice.call(document.querySelectorAll("nav a[href^='#']")), best = null;
+      if (!links.length) return;
+      links.forEach(function (a) { var t = $(a.getAttribute("href").slice(1)); if (t && t.offsetParent && t.getBoundingClientRect().top <= 140) best = a; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) best = links[links.length - 1];  // bottom of the page: last section
+      best = best || links[0];
+      links.forEach(function (a) { a.classList.toggle("on", a === best); });
+    };
+    addEventListener("scroll", function () { if (!spyTick) { spyTick = true; requestAnimationFrame(spy); } }, { passive: true });
+    addEventListener("resize", spy); setTimeout(spy, 600);
+  }
 
   /* ---------- since your last visit ---------- */
   var KEY = "vk-seen";

@@ -2,6 +2,7 @@
 <html lang="en" data-theme="y2k">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23120a2c%27/%3E%3Cpath d=%27M3 3h10v2H3zm0 4h6v2H3zm0 4h10v2H3z%27 fill=%27%2300f0ff%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Toolkit Guide · Agent Web</title>
@@ -168,7 +169,7 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
 .src-line { color: var(--muted); font-size: 12.5px; }
 .fresh { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--line2); color: var(--muted); font-size: 12.5px; }
 .fresh:empty { display: none; }
-  .search.pin { position: fixed; top: 12px; right: 24px; z-index: 60; width: min(360px, calc(100vw - 28px)); box-shadow: 0 6px 24px rgba(0,0,0,.6); }
+  .search.pin { background: #0a0518; position: fixed; top: 12px; right: 24px; z-index: 60; width: min(360px, calc(100vw - 28px)); box-shadow: 0 6px 24px rgba(0,0,0,.6); }
   .search.pin input { flex: 1; min-width: 0; }
   .qb { background: none; border: 1px solid rgba(0,240,255,.5); color: #7cf6ff; width: 24px; height: 24px; padding: 0; cursor: pointer; font-size: 10px; line-height: 1; }
   .qb:hover { background: rgba(0,240,255,.15); }
@@ -425,7 +426,8 @@ var NAV=[["Overview","top"],["Start here","start"],["Set up Claude Code","setup"
   var track=function(){
     tick=false;
     var cur="top", line=window.innerHeight*0.3;
-    if(window.scrollY>60) NAV.slice(1).forEach(function(n){var el=document.getElementById(n[1]);if(el&&el.getBoundingClientRect().top<=line)cur=n[1]});
+    links.forEach(function(a){var t=document.getElementById(a.getAttribute("href").slice(1));a.style.display=t&&!t.offsetParent&&t.hidden?"none":""});  // no link to a section that is hidden (Advice, when there is none)
+    if(window.scrollY>60) NAV.slice(1).forEach(function(n){var el=document.getElementById(n[1]);if(el&&el.offsetParent&&el.getBoundingClientRect().top<=line)cur=n[1]});
     mark(cur);
   };
   window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(track)}},{passive:true});
@@ -542,7 +544,7 @@ document.getElementById("q").addEventListener("input",function(e){
 
 fetch("news-data.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(n){
   if(!n||!n.advice||!n.advice.length)return;
-  document.getElementById("a3").hidden=false;
+  document.getElementById("a3").hidden=false;window.dispatchEvent(new Event("scroll"));
   document.getElementById("a3list").innerHTML=n.advice.slice(0,8).map(function(a,i){return '<li class="card"><b>'+esc(a.kind)+" · "+esc(a.target)+'</b><p>'+esc(a.title)+". "+esc(a.why)+'</p><button type="button" class="cp" data-ap="'+i+'">Copy prompt</button></li>'}).join("");
 }).catch(function(){});
 /* Time travel: every daily scan is a git commit of toolkit-data.json, so any past day can be re-rendered from GitHub (public repo; one API call for the list). */
