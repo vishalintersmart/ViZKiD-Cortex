@@ -156,6 +156,19 @@
   .runs i { width: 7px; height: 14px; background: var(--st-active); opacity: .85; transform: skewX(-20deg); }
   .runs i.bad { background: var(--red); opacity: 1; }
   .runs span { margin-left: 8px; font: 11px var(--mono); color: var(--faint); }
+  .hl { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 26px; padding: 20px; }
+  .hl-n { font: 900 italic 64px/1 var(--serif); }
+  .hl-n small { font: 14px var(--mono); color: var(--muted); margin-left: 4px; }
+  .hl-g { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 6px 0 12px; }
+  .hl ul { list-style: none; margin: 0; padding: 0; }
+  .hl li { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; align-items: baseline; }
+  .hl li b { flex: none; min-width: 34px; font: 700 13px var(--mono); color: var(--red); }
+  .hl li a { color: inherit; text-decoration: none; }
+  .hl li a:hover { text-decoration: underline; }
+  .hl li .why { color: var(--muted); }
+  .hl details { margin-top: 12px; font: 12px var(--mono); color: var(--muted); }
+  .hl details summary { cursor: pointer; color: var(--mint); }
+  @media (max-width: 700px) { .hl { grid-template-columns: 1fr; } }
   .segs { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; }
   .segs i { height: 7px; background: rgba(255,255,255,.07); border-radius: 1px; }
   .segs i.f { background: rgb(var(--c)); }
@@ -386,9 +399,17 @@
       </div>
     </div>
 
+    <div class="sec-head" id="health-head">
+      <div>
+        <div class="st"><em>§02</em>Toolkit health</div>
+        <div class="cap" id="hlSub">Fig. 2 — one score for how up to date and complete the toolkit is.</div>
+      </div>
+    </div>
+    <section class="card hl" id="health" aria-live="polite"><div class="hl-score">…</div></section>
+
     <div class="sec-head" id="workers-head">
       <div>
-        <div class="st"><em>§02</em>Workers</div>
+        <div class="st"><em>§03</em>Workers</div>
         <div class="cap">Autonomous AI agents working across your operation.</div>
       </div>
     </div>
@@ -396,7 +417,7 @@
 
     <div class="sec-head" id="brief-head">
       <div>
-        <div class="st"><em>§03</em>Daily email brief</div>
+        <div class="st"><em>§04</em>Daily email brief</div>
         <div class="cap" id="stSchedule">Table 1 — Every day at 9:30 AM IST</div>
       </div>
       <span class="st-badge" id="stState" style="--c3:227,179,65"><span id="stStateText">Loading…</span></span>
@@ -501,7 +522,7 @@
   }
 
   /* ---------- sidebar ---------- */
-  var NAV = [["Overview", "top"], ["Topology", "network"], ["Workers", "workers-head"], ["Daily brief", "brief-head"], ["Toolkit guide", "toolkit-guide.html"], ["Frontend news", "frontend-news.html"]];
+  var NAV = [["Overview", "top"], ["Topology", "network"], ["Toolkit health", "health-head"], ["Workers", "workers-head"], ["Daily brief", "brief-head"], ["Toolkit guide", "toolkit-guide.html"], ["Frontend news", "frontend-news.html"]];
   function buildNav() {
     var nav = el("nav"); clear(nav);
     NAV.forEach(function (n, i) {
@@ -858,13 +879,65 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
     return fetch(url + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
+  /* ---------- toolkit health: 100 minus weighted deductions, all computed in the browser from the generated JSON ---------- */
+  var TK = null, NW = null;
+  var HL_RULES = ["Claude Code behind the newest release: 5", "Guide claim no longer on the official page: 8 each (page unreachable: 2)",
+    "Judgment call over 30 days old: 5 each", "Skill with no curated purpose: 2 each (max 16)", "winget ID not found: 4 each",
+    "Required tool not installed: 8 each (optional tools are not counted)", "Open advice: 3 each (max 15); 'check' items: 1 each (max 5)",
+    "Toolkit data older than 36 h: 10", "Last Agent 02 or Agent 03 run failed: 5 each"];
+  function scoreHealth(tk, nw) {
+    var it = [], add = function (pen, label, why, href) { if (pen > 0) it.push({ pen: pen, label: label, why: why || "", href: href || "" }); };
+    var fr = tk.freshness || {};
+    if (fr.claude_latest && fr.claude_local && fr.claude_latest !== fr.claude_local) add(5, "Claude Code is behind", fr.claude_local + " → " + fr.claude_latest + ". Run claude update.", "frontend-news.html#advice");
+    (fr.checks || []).forEach(function (c) {
+      if (c.status === "changed") add(8, "Guide claim changed upstream", c.label, "toolkit-guide.html#more");
+      else if (c.status !== "ok") add(2, "Could not verify a guide claim", c.label, "toolkit-guide.html#more");
+    });
+    (fr.reviewed || []).forEach(function (r) { if (r.stale) add(5, "Judgment call needs a re-check", r.item, "toolkit-guide.html#more"); });
+    var un = (tk.uncurated || []).length; add(Math.min(16, un * 2), un + " skill" + (un > 1 ? "s" : "") + " with no curated purpose", "Add a one-line purpose in agent-02/curated.json.", "toolkit-guide.html#skills");
+    Object.keys(fr.winget || {}).forEach(function (k) { if (fr.winget[k] === false) add(4, "winget ID not found", k, "toolkit-guide.html#deps"); });
+    (tk.dependencies || []).forEach(function (d) { if (d.installed === false && d.group === "Required") add(8, "Required tool not installed", d.name, "toolkit-guide.html#deps"); });  // optional tools are your choice, so they cost nothing
+    var adv = (nw && nw.advice) || [], act = adv.filter(function (a) { return a.kind !== "review"; }), rv = adv.length - act.length;
+    add(Math.min(15, act.length * 3), act.length + " open piece" + (act.length > 1 ? "s" : "") + " of advice", act.slice(0, 2).map(function (a) { return a.title; }).join("; "), "frontend-news.html#advice");
+    add(Math.min(5, rv), rv + " item" + (rv > 1 ? "s" : "") + " to check", "", "frontend-news.html#advice");
+    if (tk.generated_at && Date.now() - Date.parse(tk.generated_at) > 36 * 3600e3) add(10, "Toolkit data is stale", "Agent 02 has not refreshed it for over 36 hours.", "");
+    ["a2", "a3"].forEach(function (id) { var r = RUNS[id]; if (r && r.length && r[r.length - 1] !== "success") add(5, "Last " + (id === "a2" ? "Agent 02" : "Agent 03") + " run failed", "", ""); });
+    var total = it.reduce(function (t, x) { return t + x.pen; }, 0);
+    it.sort(function (a, b) { return b.pen - a.pen; });
+    return { score: Math.max(0, 100 - total), items: it };
+  }
+  function drawHealth() {
+    var box = el("health"); if (!TK) return; clear(box);
+    var r = scoreHealth(TK, NW), g = r.score >= 85 ? ["Healthy", "57,255,136"] : r.score >= 65 ? ["Needs attention", "252,238,10"] : ["At risk", "255,43,94"];
+    var left = h("div"), n = h("div", null, "hl-n"); n.style.color = "rgb(" + g[1] + ")"; n.style.textShadow = "0 0 18px rgba(" + g[1] + ",.6)";
+    n.appendChild(document.createTextNode(String(r.score))); n.appendChild(h("small", "/100")); left.appendChild(n);
+    var gl = h("div", g[0], "hl-g"); gl.style.color = "rgb(" + g[1] + ")"; left.appendChild(gl);
+    var segs = h("div", null, "segs"); segs.style.setProperty("--c", g[1]);
+    for (var j = 0; j < 20; j++) segs.appendChild(h("i", null, j < Math.round(r.score / 5) ? "f" : ""));
+    left.appendChild(segs); box.appendChild(left);
+    var right = h("div"), ul = h("ul");
+    if (!r.items.length) ul.appendChild(h("li", "Nothing to deduct. Every check passes."));
+    r.items.forEach(function (x) {
+      var li = h("li"); li.appendChild(h("b", "−" + x.pen));
+      var tx = h("span"); var a = h(x.href ? "a" : "span", x.label); if (x.href) a.href = x.href; tx.appendChild(a);
+      if (x.why) tx.appendChild(h("span", " · " + x.why, "why")); li.appendChild(tx); ul.appendChild(li);
+    });
+    right.appendChild(ul);
+    var dt = h("details"); dt.appendChild(h("summary", "How the score works"));
+    HL_RULES.forEach(function (t) { dt.appendChild(h("div", "• " + t)); }); right.appendChild(dt);
+    box.appendChild(right);
+  }
+  function loadHealth() {
+    Promise.all([getJson("toolkit-data.json").catch(function () { return null; }), getJson("news-data.json").catch(function () { return null; })])
+      .then(function (a) { if (a[0]) { TK = a[0]; NW = a[1]; drawHealth(); } });
+  }
   var RUNS = {};
   function loadRuns() {  // newest-first logs -> oldest-first strips of the last 20 runs
     var put = function (id, list) { RUNS[id] = list.slice(0, 20).reverse().map(function (r) { return r.status; }); };
     getJson("agent-02/runs.json").then(function (l) { put("a2", l); }).catch(function () {})
       .then(function () { return getJson("agent-03/runs.json").then(function (l) { put("a3", l); }).catch(function () {}); })
       .then(function () { return getJson("status.json").then(function (b) { if (b && b.history) put("a1", b.history); }).catch(function () {}); })
-      .then(function () { if (data) drawWorkers(); });
+      .then(function () { if (data) drawWorkers(); drawHealth(); });
   }
   function loadAgents() {
     getJson("agents.json").then(function (d) {
@@ -887,7 +960,8 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   loadAgents();
   loadBrief();
   loadRuns();
-  setInterval(function () { nextRefresh = Date.now() + 30000; loadAgents(); loadBrief(); loadRuns(); }, 30000);
+  loadHealth();
+  setInterval(function () { nextRefresh = Date.now() + 30000; loadAgents(); loadBrief(); loadRuns(); loadHealth(); }, 30000);
 })();
 </script>
 <script src="shared.js"></script>
