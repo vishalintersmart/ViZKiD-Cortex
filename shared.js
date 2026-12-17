@@ -14,16 +14,17 @@
   var css = document.createElement("style");
   css.textContent =
     "#vkp{position:fixed;inset:0;z-index:100;background:rgba(3,1,10,.72);display:none;align-items:flex-start;justify-content:center;padding-top:12vh}" +
-    "#vkp.on{display:flex}" +
-    "#vkp .box{width:min(640px,calc(100vw - 24px));background:#0a0518;border:1px solid rgba(0,240,255,.6);box-shadow:0 0 30px rgba(0,240,255,.25),0 0 60px rgba(255,43,214,.15);font-family:var(--mono,monospace)}" +
-    "#vkp input{width:100%;box-sizing:border-box;background:none;border:0;border-bottom:1px solid rgba(255,43,214,.5);outline:0;color:#fff;font:15px var(--mono,monospace);padding:14px 16px}" +
-    "#vkp ul{list-style:none;margin:0;padding:6px 0;max-height:52vh;overflow:auto}" +
-    "#vkp li{display:flex;gap:10px;align-items:baseline;padding:8px 16px;cursor:pointer;color:#d9ccff;font-size:13px}" +
-    "#vkp li.cur{background:linear-gradient(90deg,rgba(0,240,255,.2),transparent);color:#fff}" +
-    "#vkp li b{flex:none;min-width:58px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ff9bf0;font-weight:600}" +
-    "#vkp li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    "#vkp li i{margin-left:auto;font-style:normal;color:#9486c8;font-size:11px;white-space:nowrap;padding-left:10px}" +
-    "#vkp .ft{padding:8px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#9486c8}" +
+    "#vkp.on,#vkh.on{display:flex}" +
+    "#vkh{position:fixed;inset:0;z-index:100;background:rgba(3,1,10,.72);display:none;align-items:flex-start;justify-content:center;padding-top:12vh}" +
+    ".vkx .box{width:min(640px,calc(100vw - 24px));background:#0a0518;border:1px solid rgba(0,240,255,.6);box-shadow:0 0 30px rgba(0,240,255,.25),0 0 60px rgba(255,43,214,.15);font-family:var(--mono,monospace)}" +
+    ".vkx input{width:100%;box-sizing:border-box;background:none;border:0;border-bottom:1px solid rgba(255,43,214,.5);outline:0;color:#fff;font:15px var(--mono,monospace);padding:14px 16px}" +
+    ".vkx ul{list-style:none;margin:0;padding:6px 0;max-height:52vh;overflow:auto}" +
+    ".vkx li{display:flex;gap:10px;align-items:baseline;padding:8px 16px;cursor:pointer;color:#d9ccff;font-size:13px}" +
+    ".vkx li.cur{background:linear-gradient(90deg,rgba(0,240,255,.2),transparent);color:#fff}" +
+    ".vkx li b{flex:none;min-width:58px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ff9bf0;font-weight:600}" +
+    ".vkx li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".vkx li i{margin-left:auto;font-style:normal;color:#9486c8;font-size:11px;white-space:nowrap;padding-left:10px}" +
+    ".vkx .ft{padding:8px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#9486c8}" +
     "#vkhint{position:fixed;right:14px;bottom:12px;z-index:40;background:#0a0518;border:1px solid rgba(0,240,255,.5);color:#7cf6ff;font:11px var(--mono,monospace);padding:5px 9px;cursor:pointer;letter-spacing:.06em}" +
     "#vkhint:hover{background:rgba(0,240,255,.15)}" +
     "#vkban{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 18px;padding:10px 14px;border:1px solid rgba(252,238,10,.6);background:rgba(252,238,10,.06);font:13px var(--mono,monospace);color:#fcee0a}" +
@@ -39,6 +40,24 @@
     var q = $("q"); if (!q) return false;
     q.value = term; q.dispatchEvent(new Event("input", { bubbles: true })); return true;
   }
+  // #skill-animate, #plugin-figma, #mcp-name, #agent-Agent%2003: search for the name, then mark the exact row or card
+  var RX = /^#(skill|plugin|mcp|agent)-(.+)$/;
+  function jump(name) {
+    if (!search(name)) return;
+    setTimeout(function () {
+      var want = name.trim().toLowerCase(), hit = null;
+      document.querySelectorAll("tbody tr, .wk").forEach(function (r) {
+        var c = r.matches(".wk") ? r.querySelector(".nm") : r.querySelector("td");
+        if (!hit && !r.hidden && r.offsetParent && c && c.textContent.trim().toLowerCase() === want) hit = r;
+      });
+      if (!hit) return;
+      document.querySelectorAll(".qcur").forEach(function (x) { x.classList.remove("qcur"); });
+      hit.classList.add("qcur"); hit.scrollIntoView({ block: "center", behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }, 60);
+  }
+  var hm = RX.exec(location.hash);
+  if (hm) { var hn = decodeURIComponent(hm[2]); [300, 1000, 2500].forEach(function (ms) { setTimeout(function () { jump(hn); }, ms); }); }
+  window.addEventListener("hashchange", function () { var m = RX.exec(location.hash); if (m) jump(decodeURIComponent(m[2])); });
   var dq = new URLSearchParams(location.search).get("q");
   // ponytail: the pages render from fetched JSON with no ready hook, so re-apply a few times; upgrade to a render event if pages grow a hook.
   if (dq) [300, 1000, 2500].forEach(function (ms) { setTimeout(function () { search(dq); }, ms); });
@@ -60,8 +79,8 @@
   var ov, inp, list, rows = [], cur = 0, all = [];
   function go(r) {
     close();
-    if (r.page && r.page !== here) { location.href = r.page + (r.hash || "") + (r.q ? "?q=" + encodeURIComponent(r.q) : ""); return; }
-    if (r.q) { search(r.q); var qi = $("q"); if (qi) qi.focus(); return; }
+    if (r.page && r.page !== here) { location.href = r.page + (r.hash || "") + (!r.hash && r.q ? "?q=" + encodeURIComponent(r.q) : ""); return; }
+    if (r.q) { jump(r.q); var qi = $("q"); if (qi) qi.focus(); return; }
     if (r.hash) { location.hash = r.hash; return; }
     if (r.url) window.open(r.url, "_blank", "noopener");
   }
@@ -70,10 +89,10 @@
     PAGES.forEach(function (p) { out.push({ type: "page", label: p[0], sub: p[1], page: p[1] }); });
     document.querySelectorAll("#nav a[href^='#']").forEach(function (a) { out.push({ type: "section", label: a.textContent.trim(), sub: "this page", page: here, hash: a.getAttribute("href") }); });
     return load().then(function (d) {
-      (d.ag.agents || []).forEach(function (a) { out.push({ type: "agent", label: a.name, sub: a.role || "", page: "index.html", q: a.name }); });
-      (d.tk.skills || []).forEach(function (g) { (g.skills || []).forEach(function (s) { out.push({ type: "skill", label: s.name, sub: s.purpose || "", page: "toolkit-guide.html", q: s.name }); }); });
-      (d.tk.plugins || []).forEach(function (p) { out.push({ type: "plugin", label: p.name, sub: p.purpose || "", page: "toolkit-guide.html", q: p.name }); });
-      (d.tk.mcp || []).forEach(function (m) { out.push({ type: "mcp", label: m.name, sub: m.use || "", page: "toolkit-guide.html", q: m.name }); });
+      (d.ag.agents || []).forEach(function (a) { out.push({ type: "agent", label: a.name, sub: a.role || "", page: "index.html", q: a.name, hash: "#agent-" + encodeURIComponent(a.name) }); });
+      (d.tk.skills || []).forEach(function (g) { (g.skills || []).forEach(function (s) { out.push({ type: "skill", label: s.name, sub: s.purpose || "", page: "toolkit-guide.html", q: s.name, hash: "#skill-" + encodeURIComponent(s.name) }); }); });
+      (d.tk.plugins || []).forEach(function (p) { out.push({ type: "plugin", label: p.name, sub: p.purpose || "", page: "toolkit-guide.html", q: p.name, hash: "#plugin-" + encodeURIComponent(p.name) }); });
+      (d.tk.mcp || []).forEach(function (m) { out.push({ type: "mcp", label: m.name, sub: m.use || "", page: "toolkit-guide.html", q: m.name, hash: "#mcp-" + encodeURIComponent(m.name) }); });
       (d.news.advice || []).forEach(function (a) { out.push({ type: "advice", label: a.title, sub: a.kind, page: "toolkit-guide.html", hash: "#a3" }); });
       (d.news.items || []).slice(0, 120).forEach(function (i) { if (/^https:\/\//.test(i.url)) out.push({ type: "news", label: i.title, sub: i.label + " " + i.date, url: i.url }); });
       all = out;
@@ -96,7 +115,7 @@
   }
   function open() {
     if (!ov) {
-      ov = el("div"); ov.id = "vkp"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Command palette");
+      ov = el("div"); ov.id = "vkp"; ov.className = "vkx"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Command palette");
       var box = el("div"); box.className = "box";
       inp = el("input"); inp.type = "text"; inp.placeholder = "jump to a page, section, agent, skill, plugin, advice or news…"; inp.setAttribute("aria-label", "Command palette search"); inp.autocomplete = "off";
       list = el("ul"); var ft = el("div", "", "↑↓ move   Enter open   Esc close"); ft.className = "ft";
@@ -117,7 +136,36 @@
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")) { e.preventDefault(); ov && ov.classList.contains("on") ? close() : open(); }
   });
-  var hint = el("button", "", "Ctrl+K"); hint.id = "vkhint"; hint.type = "button"; hint.setAttribute("aria-label", "Open command palette"); hint.onclick = open;
+  /* ---------- keyboard: / search, j k next/previous match, g then d t n to switch page, ? help ---------- */
+  var chord = 0, help = null;
+  var KEYS = [["Ctrl+K", "command palette"], ["/  or  Ctrl+F", "pinned search"], ["Enter / Shift+Enter", "next / previous match"], ["j  /  k", "next / previous match (outside the box)"],
+    ["Esc", "clear search or close"], ["g d", "go to dashboard"], ["g t", "go to toolkit guide"], ["g n", "go to frontend news"], ["?", "this help"]];
+  function toggleHelp(on) {
+    if (!help) {
+      help = el("div"); help.setAttribute("role", "dialog"); help.setAttribute("aria-label", "Keyboard shortcuts");
+      var box = el("div"); box.className = "box"; box.appendChild(el("div", "padding:12px 16px;color:#fff;font-size:14px", "Keyboard shortcuts"));
+      var ul = el("ul"); KEYS.forEach(function (k) { var li = el("li", "cursor:default"); li.appendChild(el("b", "min-width:150px", k[0])); li.appendChild(el("span", "", k[1])); ul.appendChild(li); });
+      box.appendChild(ul); help.appendChild(box); help.id = "vkh"; help.className = "vkx"; document.body.appendChild(help);
+      help.addEventListener("mousedown", function (e) { if (e.target === help) toggleHelp(false); });
+    }
+    help.classList.toggle("on", on);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && help && help.classList.contains("on")) { toggleHelp(false); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    if (ov && ov.classList.contains("on")) return;
+    var k = e.key;
+    if (chord && Date.now() - chord < 1200) {
+      chord = 0; var dest = { d: "index.html", t: "toolkit-guide.html", n: "frontend-news.html" }[k];
+      if (dest) { e.preventDefault(); if (dest !== here) location.href = dest; } return;
+    }
+    if (k === "/") { e.preventDefault(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "f", ctrlKey: true, bubbles: true, cancelable: true })); }
+    else if (k === "g") chord = Date.now();
+    else if (k === "j" || k === "k") { var n = $("qn"); if (n && n.style.display === "flex") n.querySelectorAll("button")[k === "j" ? 1 : 0].click(); }
+    else if (k === "?") { e.preventDefault(); toggleHelp(true); }
+  });
+  var hint = el("button", "", "Ctrl+K"); hint.id = "vkhint"; hint.type = "button"; hint.setAttribute("aria-label", "Open command palette; press ? for keyboard shortcuts"); hint.title = "Press ? for keyboard shortcuts"; hint.onclick = open;
   document.body.appendChild(hint);
 
   /* ---------- since your last visit ---------- */
