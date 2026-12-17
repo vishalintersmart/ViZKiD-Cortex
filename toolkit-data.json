@@ -1184,7 +1184,7 @@
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-18T01:02+05:30",
+  "checked_at": "2026-12-18T01:03+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1343,5 +1343,5 @@
   "cloud": 8,
   "skills": 84
  },
- "generated_at": "2026-12-18T01:02+05:30"
+ "generated_at": "2026-12-18T01:03+05:30"
 }
