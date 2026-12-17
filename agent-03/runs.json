@@ -1,6 +1,14 @@
 [
  {
   "date": "2026-12-17",
+  "at": "2026-12-17T10:09+05:30",
+  "status": "failed",
+  "new_items": 0,
+  "advice": 0,
+  "error": "no source reachable; keeping the previous news file"
+ },
+ {
+  "date": "2026-12-17",
   "at": "2026-12-17T00:31+05:30",
   "status": "success",
   "new_items": 12,
