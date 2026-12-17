@@ -174,6 +174,7 @@
   .segs i.f { background: rgb(var(--c)); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
   .tg { border: 1px solid var(--line2); border-radius: 3px; padding: 1px 8px; font: 12px var(--mono); color: var(--muted); }
+  .wk-sum { font: 12px/1.45 var(--mono); color: var(--muted); margin: 10px 0 6px; }
   .wk-foot { color: var(--faint); font: 12px var(--mono); }
   .none { color: var(--muted); padding: 24px; text-align: center; grid-column: 1 / -1; font-family: var(--mono); }
 
@@ -740,6 +741,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
       var tags = (a.tags && a.tags.length) ? a.tags : ["role_pending"];
       tags.slice(0, 4).forEach(function (t) { tg.appendChild(h("span", "#" + t, "tg")); });
       c.appendChild(tg);
+      if (a.summary) c.appendChild(h("div", a.summary, "wk-sum"));
       c.appendChild(h("div", "last_active: " + fmt(a.last_active), "wk-foot"));
       c.addEventListener("click", function () { select(i); });
       box.appendChild(c);
@@ -865,6 +867,8 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
                  ["queue", (data.hub && data.hub.queue) || 0],
                  ["last brief", lr ? fmt(lr.finished_at || lr.started_at) : "–"],
                  ["next brief", brief && brief.next_run ? fmt(brief.next_run) : "–"]];
+    var sm = ag.filter(function (a) { return a.summary; })[0];
+    if (sm) items.push(["latest change", sm.summary.replace(/^\d+ \w+: /, "")]);
     var tr = el("tkTrack"); clear(tr);
     for (var r = 0; r < 6; r++) items.forEach(function (it) {
       var sp = h("span");

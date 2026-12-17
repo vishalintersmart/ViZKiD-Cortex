@@ -31,6 +31,10 @@ The generator also re-checks the guide's claims every run: the `checks` in `cura
 
 Task "ViZKiD Agent 03 - Frontend News" runs `agent-03/run-daily.ps1` at 09:45 IST, after Agent 02. It reads only official sources (`agent-03/sources.json`), keeps 60 days of items, and compares them with `toolkit-data.json` and `curated.json` to write `advice` (update, check, add, replace). It only advises; it never edits the guide. It checks this PC live (`claude --version`, `~/.claude/skills`, `~/.agents/.skill-lock.json`) and drops advice that is already done; `agent-03/handled.json` lists advice titles to never show again. To run it and get a reviewed answer, type `/agent-03` in Claude Code from this folder. Phone push: `agent-03/ntfy.ps1` posts new actionable advice to ntfy.sh. The topic is a secret kept in git-ignored `agent-03/ntfy-topic.txt` (or env `VIZKID_NTFY_TOPIC`); never commit it. `pwsh -File agent-03/ntfy.ps1 -Test` sends a test. When you act on advice, follow the Agent 02 rules below.
 
+## Agent 04 (daily change summary)
+
+Task "ViZKiD Agent 04 - Change Summary" runs `agent-04/run-daily.ps1` at 10:00 IST, after Agents 02 and 03. `agent-04/summarize.py` compares the generated files with `agent-04/snapshot.json` (what it saw last time) and writes one plain-English line to `agent-04/summaries.json` and to its `agents.json` entry (`summary`), shown on the dashboard. Standard library only. Never edit the snapshot by hand.
+
 ## Rules
 
 1. **New or removed skill, plugin or tool:** in the same turn, add to `agent-02/curated.json` a short one-line purpose (`skills` or `plugins`), a category (`categories`, so nothing lands in "Other"), and a source note for any new source (`source_notes`). Then run `run-daily.ps1`. The generator prints `needs a curated purpose:` and lists `uncurated` in the data when something is missing.

@@ -1,7 +1,7 @@
 {
   "system": {
     "name": "Agent Web",
-    "updated_at": "2026-12-17T19:33:57Z"
+    "updated_at": "2026-12-17T19:38:04Z"
   },
   "hub": {
     "name": "Orchestrator",
@@ -65,17 +65,23 @@
     {
       "id": "a4",
       "name": "Agent 04",
-      "role": "Role to be defined",
+      "role": "Daily change summary",
       "status": "idle",
       "task": null,
-      "tags": [],
-      "last_active": null,
-      "tasks_done": 0,
-      "tasks_total": 0,
+      "tags": [
+        "summary",
+        "diff",
+        "10:00 IST"
+      ],
+      "last_active": "2026-12-17T19:38:04Z",
+      "tasks_done": 2,
+      "tasks_total": 2,
       "pos": [
         745,
         214
-      ]
+      ],
+      "source": "summary",
+      "summary": "18 Dec: +2 skills (interrupt-ui, ui-research) · Claude Code 2.1.348 → 2.1.352 · 6 new updates (6 for your toolkit) · advice: 2 new, 2 closed"
     },
     {
       "id": "a5",
@@ -121,6 +127,11 @@
       "a2",
       "a3",
       "toolkit-data.json"
+    ],
+    [
+      "a2",
+      "a4",
+      "*-data.json"
     ]
   ]
 }
