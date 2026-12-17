@@ -3,6 +3,14 @@
   "date": "2026-12-18",
   "at": "2026-12-18T01:02+05:30",
   "status": "success",
+  "added": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ {
+  "date": "2026-12-18",
+  "at": "2026-12-18T01:02+05:30",
+  "status": "success",
   "added": 2,
   "removed": 0,
   "changed": 0

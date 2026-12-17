@@ -306,9 +306,9 @@
     {
      "name": "interrupt-ui",
      "state": "Active",
-     "purpose": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore…",
+     "purpose": "Makes animations interruptible: finds ones that jump, restart or block clicks and fixes them.",
      "category": "Animation and motion",
-     "curated": false
+     "curated": true
     },
     {
      "name": "learn-taste",
@@ -355,9 +355,9 @@
     {
      "name": "ui-research",
      "state": "Active",
-     "purpose": "Research a UI question before building — open the products, open-source components, and docs that solve it…",
-     "category": "Frontend and React",
-     "curated": false
+     "purpose": "Researches how the best products solve a UI problem and gives one recommendation, optionally as a handoff prompt.",
+     "category": "Design and UI",
+     "curated": true
     },
     {
      "name": "write-swift",
@@ -1337,10 +1337,7 @@
    ]
   }
  ],
- "uncurated": [
-  "interrupt-ui",
-  "ui-research"
- ],
+ "uncurated": [],
  "counts": {
   "plugins": 6,
   "cloud": 8,
