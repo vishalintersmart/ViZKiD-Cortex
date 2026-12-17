@@ -28,7 +28,7 @@ The generator also re-checks the guide's claims every run: the `checks` in `cura
 
 ## Agent 03 (frontend AI news and advisor)
 
-Task "ViZKiD Agent 03 - Frontend News" runs `agent-03/run-daily.ps1` at 09:45 IST, after Agent 02. It reads only official sources (`agent-03/sources.json`), keeps 60 days of items, and compares them with `toolkit-data.json` and `curated.json` to write `advice` (update, check, add, replace). It only advises; it never edits the guide. To run it and get a reviewed answer, type `/agent-03` in Claude Code from this folder. When you act on advice, follow the Agent 02 rules below.
+Task "ViZKiD Agent 03 - Frontend News" runs `agent-03/run-daily.ps1` at 09:45 IST, after Agent 02. It reads only official sources (`agent-03/sources.json`), keeps 60 days of items, and compares them with `toolkit-data.json` and `curated.json` to write `advice` (update, check, add, replace). It only advises; it never edits the guide. It checks this PC live (`claude --version`, `~/.claude/skills`, `~/.agents/.skill-lock.json`) and drops advice that is already done; `agent-03/handled.json` lists advice titles to never show again. To run it and get a reviewed answer, type `/agent-03` in Claude Code from this folder. When you act on advice, follow the Agent 02 rules below.
 
 ## Rules
 

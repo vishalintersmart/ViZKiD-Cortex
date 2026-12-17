@@ -1,6 +1,6 @@
 """Agent 03: collect genuine AI updates that matter to frontend work, then advise Agent 02's toolkit guide.
 Standard library only. Writes news-data.json; never raises past main()."""
-import html, json, re, sys, traceback, urllib.request
+import html, json, os, re, subprocess, sys, traceback, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,6 +15,27 @@ AI = re.compile(r"\b(ai|llms?|agents?|agentic|mcp|claude|gemini|copilot|skills?|
 BREAKING = re.compile(r"\b(deprecat\w*|removed?|breaking|renamed?|sunset\w*|no longer|end of life|migrat\w*)\b", re.I)
 NOISE = re.compile(r"^(merge|revert|chore|docs?|ci|test|style|build|bump)\b|readme|banner|badge|\bimages?\b|\bicons?\b|typo|lint|format|directory review|hidden characters|\bbump\b|\bcidr\b", re.I)
 GENERIC = {"design", "engineering", "prototype", "animate", "gestures", "brand", "github", "context7"}
+HOME = Path(os.environ.get("USERPROFILE") or Path.home())
+HANDLED = HERE / "handled.json"  # {"advice title": "date done"}: advice already acted on, never shown again
+
+
+def local_state():
+    """What this PC has right now (not the guide's snapshot): Claude Code version, skill folders, last update time per skill source."""
+    v = None
+    try:
+        m = re.search(r"\d+\.\d+\.\d+", subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=20, shell=os.name == "nt").stdout)
+        v = m.group(0) if m else None
+    except Exception:
+        pass
+    names = {d.name for d in (HOME / ".claude" / "skills").glob("*") if d.is_dir()} if (HOME / ".claude" / "skills").is_dir() else set()
+    lock = load(HOME / ".agents" / ".skill-lock.json", {}) or {}
+    upd = {}
+    for k, e in (lock.get("skills", lock) or {}).items():
+        if isinstance(e, dict) and e.get("source"):
+            upd[e["source"]] = max(upd.get(e["source"], ""), (e.get("updatedAt") or "")[:10])
+    return {"claude": v, "skills": names, "updated": upd}
+
+
 NS = {"a": "http://www.w3.org/2005/Atom"}
 
 
@@ -134,11 +155,13 @@ def collect_catalogs(cats, installed, old):
     return out
 
 
-def advise(items, cats, tk, cur, now):
+def advise(items, cats, tk, cur, now, here=None):
     adv, add = [], lambda **k: adv.append(k)
+    here = here or {"claude": None, "skills": set(), "updated": {}}
     fr = tk.get("freshness", {})
-    if fr.get("claude_latest") and fr.get("claude_local") and fr["claude_latest"] != fr["claude_local"]:
-        add(kind="update", target="Claude Code", title=f"Claude Code {fr['claude_local']} → {fr['claude_latest']}",
+    local = here["claude"] or fr.get("claude_local")  # the live version, so `claude update` clears the advice at once
+    if fr.get("claude_latest") and local and fr["claude_latest"] != local:
+        add(kind="update", target="Claude Code", title=f"Claude Code {local} → {fr['claude_latest']}",
             why="Your installed version is behind the newest release. Run `claude update`, then read the release notes below for anything the guide should mention.",
             evidence=[["Claude Code releases", "https://github.com/anthropics/claude-code/releases"]])
     for c in fr.get("checks", []):
@@ -166,7 +189,8 @@ def advise(items, cats, tk, cur, now):
     installed_src = {g["source"]: g for g in tk.get("skills", [])}
     for sid, g in {f["toolkit_source"]: f for f in cur.get("_feeds", []) if f.get("toolkit_source")}.items():
         recent = [i for i in items if i["source"] == g["id"] and (now.date() - datetime.strptime(i["date"], "%Y-%m-%d").date()).days <= 7]
-        if recent and sid in installed_src:
+        done = recent and here["updated"].get(sid, "") > max(i["date"] for i in recent)  # refreshed after the newest change
+        if recent and sid in installed_src and not done:
             add(kind="update", target=sid, title=f"{len(recent)} new change(s) in {sid}",
                 why=f"You use {len(installed_src[sid]['skills'])} skills from here. Refresh with `{installed_src[sid]['command']}` and check the guide's purpose lines.",
                 evidence=[[recent[0]["title"], recent[0]["url"]]])
@@ -176,6 +200,8 @@ def advise(items, cats, tk, cur, now):
         if c.get("status") != "ok":
             continue
         for n in c["new"]:
+            if n in here["skills"] or any(i.endswith("-" + n) for i in here["skills"]):
+                continue  # already on this PC
             add(kind="add", target=n, title=f"New in {c['repo']}: {n}",
                 why="Appeared in the official catalog since the last run. Read its description; if it helps frontend work, add it with a curated purpose and category.",
                 evidence=[[c["repo"], f"https://github.com/{c['repo']}/tree/HEAD/{c['path']}/{n}"]])
@@ -186,8 +212,8 @@ def advise(items, cats, tk, cur, now):
                         add(kind="replace", target=have, title=f"Official version of {have} exists",
                             why=f"{c['repo']} ships `{n}`, and your copy comes from {src}. Compare them; keep the official one if it covers the same job.",
                             evidence=[[c["repo"], f"https://github.com/{c['repo']}/tree/HEAD/{c['path']}/{n}"]])
-    seen = set()
-    return [a for a in adv if not (a["title"] in seen or seen.add(a["title"]))]
+    seen, handled = set(), load(HANDLED, {}) or {}
+    return [a for a in adv if a["title"] not in handled and not (a["title"] in seen or seen.add(a["title"]))]
 
 
 def update_agent(now, status, new=0, adv=0, error=None):
@@ -238,7 +264,7 @@ def main():
             prev = next((o for o in old.get("catalogs", []) if o["repo"] == c["repo"]), None)
             if prev:
                 c.update({k: prev[k] for k in ("names", "total", "not_installed", "new") if k in prev}, status="stale")
-    adv = advise(items, cats, tk, {"_feeds": src["feeds"]}, now) if tk else []
+    adv = advise(items, cats, tk, {"_feeds": src["feeds"]}, now, local_state()) if tk else []
 
     out = {"sources": status, "items": items, "catalogs": cats, "advice": adv, "toolkit_generated_at": tk.get("generated_at"),
            "counts": {"items": len(items), "new_today": new_today, "advice": len(adv)}}

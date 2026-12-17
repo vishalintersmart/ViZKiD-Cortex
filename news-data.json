@@ -1019,37 +1019,13 @@
      "https://github.com/anthropics/claude-code/releases"
     ]
    ]
-  },
-  {
-   "kind": "update",
-   "target": "vercel-labs/agent-skills",
-   "title": "1 new change(s) in vercel-labs/agent-skills",
-   "why": "You use 9 skills from here. Refresh with `npx skills add vercel-labs/agent-skills` and check the guide's purpose lines.",
-   "evidence": [
-    [
-     "fix: Use REFERENCE.md files instead of AGENTS.md to not leak tokens (…",
-     "https://github.com/vercel-labs/agent-skills/commit/18e8440f8e9eebe072fe1617bf19af957e942a97"
-    ]
-   ]
-  },
-  {
-   "kind": "update",
-   "target": "emilkowalski/skills",
-   "title": "3 new change(s) in emilkowalski/skills",
-   "why": "You use 21 skills from here. Refresh with `npx skills add emilkowalski/skills` and check the guide's purpose lines.",
-   "evidence": [
-    [
-     "Link each skill to its page on aiforui.dev",
-     "https://github.com/emilkowalski/skills/commit/afa942f602af8fdd8f3bb4cd7fc984847f3975d3"
-    ]
-   ]
   }
  ],
  "toolkit_generated_at": "2026-12-17T10:09+05:30",
  "counts": {
   "items": 48,
   "new_today": 14,
-  "advice": 3
+  "advice": 1
  },
- "generated_at": "2026-12-17T11:44+05:30"
+ "generated_at": "2026-12-17T17:46+05:30"
 }

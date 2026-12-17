@@ -12,4 +12,6 @@ Run Agent 03 and report what matters for the Toolkit Guide.
 4. Reply in plain words, three short lists: **Outdated or needs a check**, **Remove or replace**, **Worth adding** (with a one-line purpose and category, as `agent-02/curated.json` expects). Add today's top 3 updates for frontend work. If nothing needs action, say so.
 5. Change nothing in `agent-02/curated.json` or the guide until the user agrees. When they do, follow the rules in CLAUDE.md (curated purpose, `checks` entry, syntax check, browser test) and rerun `agent-02/run-daily.ps1`.
 
+6. After the guide is updated for an entry (or the user says to drop it), add its exact `title` to `agent-03/handled.json` as `{"title": "YYYY-MM-DD"}` so it is never shown again. Agent 03 already hides advice the PC has satisfied: Claude Code already on the newest version, skill sources refreshed since the newest change, catalog skills already installed.
+
 End with what you could not verify.
