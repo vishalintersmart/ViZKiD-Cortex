@@ -38,6 +38,11 @@ def local_state():
     return {"claude": v, "skills": names, "updated": upd}
 
 
+# name, key, local command, latest source: "node" (nodejs.org LTS) or a GitHub repo. Add a line to watch another tool.
+STACK = [("Node.js", "node", ["node", "--version"], "node"), ("Bun", "bun", ["bun", "--version"], "oven-sh/bun"),
+         ("Git", "git", ["git", "--version"], "git-for-windows/git"), ("GitHub CLI", "gh", ["gh", "--version"], "cli/cli"),
+         ("uv", "uv", ["uv", "--version"], "astral-sh/uv"), ("PowerShell", "pwsh", ["pwsh", "--version"], "PowerShell/PowerShell"),
+         ("VS Code", "visual studio code", ["code", "--version"], "microsoft/vscode")]
 NS = {"a": "http://www.w3.org/2005/Atom"}
 
 
@@ -86,6 +91,31 @@ def parse(xml):
     for e in root.iter("item"):
         yield (e.findtext("title", ""), e.findtext("link", ""), e.findtext("pubDate", "") or e.findtext("{http://purl.org/dc/elements/1.1/}date", ""),
                e.findtext("description", ""))
+
+
+def vtuple(s):
+    m = re.search(r"\d+(?:\.\d+)+", s or "")
+    return tuple(int(x) for x in m.group(0).split(".")[:3]) if m else None
+
+
+def stack_versions():
+    """Installed version of each dev tool on this PC against its newest stable release. Skips a tool that is missing or unreachable."""
+    out = []
+    for name, key, cmd, src in STACK:
+        try:
+            local = vtuple(subprocess.run(cmd, capture_output=True, text=True, timeout=20, shell=(os.name == "nt")).stdout)
+            if src == "node":  # newest LTS release, the line the guide recommends
+                rel = next(r for r in json.loads(get("https://nodejs.org/dist/index.json")) if r["lts"])
+                latest, url = vtuple(rel["version"]), "https://nodejs.org/en/blog/release/" + rel["version"]
+            else:
+                rel = json.loads(get(f"https://api.github.com/repos/{src}/releases/latest"))
+                latest, url = vtuple(rel["tag_name"]), rel["html_url"]
+            if local and latest:
+                out.append({"name": name, "key": key, "local": ".".join(map(str, local)), "latest": ".".join(map(str, latest)),
+                            "behind": latest > local, "url": url})
+        except Exception:
+            continue
+    return out
 
 
 def collect_feeds(feeds, now):
@@ -175,7 +205,7 @@ def collect_catalogs(cats, installed, old):
     return out
 
 
-def advise(items, cats, tk, cur, now, here=None):
+def advise(items, cats, tk, cur, now, here=None, stack=()):
     adv, add = [], lambda **k: adv.append(k)
     here = here or {"claude": None, "skills": set(), "updated": {}}
     fr = tk.get("freshness", {})
@@ -206,7 +236,16 @@ def advise(items, cats, tk, cur, now, here=None):
                 why="A recent notice mentions a removal, rename or deprecation near something the guide covers. It may not affect the guide; read it and check the wording.",
                 evidence=[[it["label"], it["url"]]])
 
+    live = {s["key"]: s for s in stack}
+    for s in stack:
+        if s["behind"]:
+            add(kind="update", target=s["name"], title=f"{s['name']} {s['local']} → {s['latest']}",
+                why=f"Your installed {s['name']} is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
+                evidence=[[f"{s['name']} release", s["url"]]])
     for it in items:  # a security fix in something you use is worth a push notification
+        tool = it.get("why", "").replace("you use ", "")
+        if tool in live:  # the version check above already covers it, and clears itself once you update
+            continue
         if it.get("security") and it.get("relevant") and (now.date() - datetime.strptime(it["date"], "%Y-%m-%d").date()).days <= 7:
             add(kind="update", target=it["why"].replace("you use ", "") or it["label"], title=f"Security: {it['title']}",
                 why="A security fix was announced for something you use. Update it, then read the notice for anything the guide should mention.",
@@ -307,11 +346,12 @@ def main():
             prev = next((o for o in old.get("catalogs", []) if o["repo"] == c["repo"]), None)
             if prev:
                 c.update({k: prev[k] for k in ("names", "total", "not_installed", "new") if k in prev}, status="stale")
-    adv = advise(items, cats, tk, {"_feeds": src["feeds"]}, now, local_state()) if tk else []
+    stack = stack_versions()
+    adv = advise(items, cats, tk, {"_feeds": src["feeds"]}, now, local_state(), stack) if tk else []
 
     if tk:
         update_history(adv, now)
-    out = {"sources": status, "items": items, "catalogs": cats, "advice": adv, "toolkit_generated_at": tk.get("generated_at"),
+    out = {"sources": status, "items": items, "catalogs": cats, "advice": adv, "stack": stack, "toolkit_generated_at": tk.get("generated_at"),
            "counts": {"items": len(items), "new_today": new_today, "advice": len(adv)}}
     stable = lambda d: json.dumps({k: v for k, v in d.items() if k != "generated_at"}, sort_keys=True)
     out["generated_at"] = now.isoformat(timespec="minutes")

@@ -176,6 +176,7 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
   .qcur { outline: 2px solid #fcee0a; outline-offset: -2px; }
 .item.read{opacity:.62}.item.pin{border-color:var(--yellow);box-shadow:0 0 14px rgba(252,238,10,.18)}.item .why{color:var(--cyan)}
 .tbar{display:flex;gap:6px;margin-top:10px}.tb{font:11px var(--mono);letter-spacing:.06em;padding:2px 9px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer}.tb:hover{color:var(--text);border-color:var(--cyan)}
+.stk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font:11px var(--mono);padding:3px 9px;border:1px solid var(--line2);color:var(--muted);text-decoration:none}.chip.old{color:var(--yellow);border-color:var(--yellow)}.chip:hover{border-color:var(--cyan)}
 </style>
 <style>
 .item{padding:12px 16px}.item a{font:600 14px var(--sans);color:var(--text);text-decoration:none}.item a:hover{color:var(--cyan);text-decoration:underline}
@@ -226,7 +227,8 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
       <p class="empty" id="histE">no history yet</p></section>
 
     <section id="news"><div class="sec-head"><div class="st"><em>04</em>Latest updates</div>
-      <div class="cap">Grouped by day, newest first. "My toolkit" shows only items about Claude Code or something you have installed; the small label under each title says why. Triage with the keyboard: j and k move, x dismisses, p pins, u marks unread, o opens (kept in this browser). Official sources only. Repo commits are filtered to real changes (merges, README, image and version-bump commits are hidden), and general web blogs appear only when the title is about AI.</div></div>
+      <div class="cap">Grouped by day, newest first. "My toolkit" shows only items about Claude Code or something you have installed; the small label under each title says why. The chips show your installed dev tools against their newest stable release (checked live on this PC; a tool that is behind becomes advice and clears itself once you update). Triage with the keyboard: j and k move, x dismisses, p pins, u marks unread, o opens (kept in this browser). Official sources only. Repo commits are filtered to real changes (merges, README, image and version-bump commits are hidden), and general web blogs appear only when the title is about AI.</div></div>
+      <div class="stk" id="stk"></div>
       <div class="flt" id="flt"></div><ul class="list" id="items"></ul><p class="empty" id="itemsE">no updates match</p></section>
 
     <section id="catalogs"><div class="sec-head"><div class="st"><em>05</em>Official catalogs</div>
@@ -312,6 +314,7 @@ function render(d){
     return '<li class="card item"><div class="m"><span class="pill '+k[1]+'">'+esc(k[0])+'</span> '+esc(a.target)+'</div><b>'+esc(a.title)+'</b><p>'+esc(a.why)+'</p><div class="ev">'+a.evidence.map(link).join("")+'</div><button type="button" class="cp" data-ap="'+ix+'">Copy prompt</button></li>'}).join("");
   document.getElementById("advE").style.display=d.advice.length?"none":"block";
   var groups=["All"].concat(d.items.map(function(i){return i.group}).filter(function(g,i,a){return a.indexOf(g)===i}));
+  document.getElementById("stk").innerHTML=(d.stack||[]).map(function(t){return '<a class="chip'+(t.behind?" old":"")+'" href="'+esc(t.url)+'" target="_blank" rel="noopener" title="Installed on this PC vs newest stable">'+esc(t.name)+' '+esc(t.local)+(t.behind?' → '+esc(t.latest):' ✓')+'</a>'}).join("");
   var f=document.getElementById("flt");
   var cnt=function(fn){return D.items.filter(fn).length};
   var draw=function(){

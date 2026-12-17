@@ -2034,22 +2034,128 @@
  "advice": [
   {
    "kind": "update",
-   "target": "node",
-   "title": "Security: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
-   "why": "A security fix was announced for something you use. Update it, then read the notice for anything the guide should mention.",
+   "target": "Node.js",
+   "title": "Node.js 26.12.1 → 26.15.1",
+   "why": "Your installed Node.js is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
    "evidence": [
     [
-     "Node.js blog",
-     "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+     "Node.js release",
+     "https://nodejs.org/en/blog/release/v26.15.1"
     ]
    ]
+  },
+  {
+   "kind": "update",
+   "target": "GitHub CLI",
+   "title": "GitHub CLI 2.106.1 → 2.108.0",
+   "why": "Your installed GitHub CLI is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
+   "evidence": [
+    [
+     "GitHub CLI release",
+     "https://github.com/cli/cli/releases/tag/v2.108.0"
+    ]
+   ]
+  },
+  {
+   "kind": "update",
+   "target": "uv",
+   "title": "uv 0.13.7 → 0.13.17",
+   "why": "Your installed uv is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
+   "evidence": [
+    [
+     "uv release",
+     "https://github.com/astral-sh/uv/releases/tag/0.13.17"
+    ]
+   ]
+  },
+  {
+   "kind": "update",
+   "target": "PowerShell",
+   "title": "PowerShell 7.6.11 → 7.7.1",
+   "why": "Your installed PowerShell is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
+   "evidence": [
+    [
+     "PowerShell release",
+     "https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1"
+    ]
+   ]
+  },
+  {
+   "kind": "update",
+   "target": "VS Code",
+   "title": "VS Code 1.149.1 → 1.151.0",
+   "why": "Your installed VS Code is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
+   "evidence": [
+    [
+     "VS Code release",
+     "https://github.com/microsoft/vscode/releases/tag/1.151.0"
+    ]
+   ]
+  }
+ ],
+ "stack": [
+  {
+   "name": "Node.js",
+   "key": "node",
+   "local": "26.12.1",
+   "latest": "26.15.1",
+   "behind": true,
+   "url": "https://nodejs.org/en/blog/release/v26.15.1"
+  },
+  {
+   "name": "Bun",
+   "key": "bun",
+   "local": "1.4.5",
+   "latest": "1.4.5",
+   "behind": false,
+   "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5"
+  },
+  {
+   "name": "Git",
+   "key": "git",
+   "local": "2.56.1",
+   "latest": "2.56.1",
+   "behind": false,
+   "url": "https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2"
+  },
+  {
+   "name": "GitHub CLI",
+   "key": "gh",
+   "local": "2.106.1",
+   "latest": "2.108.0",
+   "behind": true,
+   "url": "https://github.com/cli/cli/releases/tag/v2.108.0"
+  },
+  {
+   "name": "uv",
+   "key": "uv",
+   "local": "0.13.7",
+   "latest": "0.13.17",
+   "behind": true,
+   "url": "https://github.com/astral-sh/uv/releases/tag/0.13.17"
+  },
+  {
+   "name": "PowerShell",
+   "key": "pwsh",
+   "local": "7.6.11",
+   "latest": "7.7.1",
+   "behind": true,
+   "url": "https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1"
+  },
+  {
+   "name": "VS Code",
+   "key": "visual studio code",
+   "local": "1.149.1",
+   "latest": "1.151.0",
+   "behind": true,
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.151.0"
   }
  ],
  "toolkit_generated_at": "2026-12-18T01:03+05:30",
  "counts": {
   "items": 97,
   "new_today": 55,
-  "advice": 1
+  "advice": 5
  },
- "generated_at": "2026-12-18T02:24+05:30"
+ "generated_at": "2026-12-18T02:27+05:30"
 }
