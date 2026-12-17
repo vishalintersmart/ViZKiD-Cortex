@@ -421,13 +421,17 @@ var NAV=[["Overview","top"],["Start here","start"],["Set up Claude Code","setup"
   nav.innerHTML=NAV.map(function(n,i){return '<a href="#'+n[1]+'"'+(i===0?' class="on"':"")+'><i>'+(i?(i<10?'0'+i:i):'··')+'</i>'+n[0]+'</a>'}).join("");
   var links=nav.querySelectorAll("a");
   var mark=function(id){links.forEach(function(a){a.className=a.getAttribute("href")==="#"+id?"on":""})};
-  links.forEach(function(a){a.addEventListener("click",function(){mark(a.getAttribute("href").slice(1))})});
+  var lock=null;  // a clicked entry stays highlighted until the reader scrolls themselves (the last sections are short, so the page bottom cannot tell them apart)
+  links.forEach(function(a){a.addEventListener("click",function(){lock=a.getAttribute("href").slice(1);mark(lock)})});
+  ["wheel","touchmove","keydown"].forEach(function(ev){window.addEventListener(ev,function(){lock=null},{passive:true})});
   var tick=false;
   var track=function(){
     tick=false;
+    if(lock){mark(lock);return}
     var cur="top", line=window.innerHeight*0.3;
     links.forEach(function(a){var t=document.getElementById(a.getAttribute("href").slice(1));a.style.display=t&&!t.offsetParent&&t.hidden?"none":""});  // no link to a section that is hidden (Advice, when there is none)
     if(window.scrollY>60) NAV.slice(1).forEach(function(n){var el=document.getElementById(n[1]);if(el&&el.offsetParent&&el.getBoundingClientRect().top<=line)cur=n[1]});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){var vis=NAV.filter(function(n){var e=document.getElementById(n[1]);return e&&e.offsetParent});cur=vis[vis.length-1][1]}  // bottom of the page: the last section, even if it is too short to reach the trigger line
     mark(cur);
   };
   window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(track)}},{passive:true});

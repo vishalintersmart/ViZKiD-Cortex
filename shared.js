@@ -171,9 +171,12 @@
 
   /* ---------- sidebar scroll-spy: highlight the nav entry of the section in view (the guide page has its own, so skip it) ---------- */
   if (here !== "toolkit-guide.html") {
-    var spyTick = false;
+    var spyTick = false, lock = null;  // a clicked entry stays lit until the reader scrolls themselves (short last sections cannot be told apart at the page bottom)
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("nav a[href^='#']"); if (a) { lock = a; document.querySelectorAll("nav a").forEach(function (x) { x.classList.toggle("on", x === a); }); } });
+    ["wheel", "touchmove", "keydown"].forEach(function (ev) { addEventListener(ev, function () { lock = null; }, { passive: true }); });
     var spy = function () {
       spyTick = false;
+      if (lock) return;
       var links = [].slice.call(document.querySelectorAll("nav a[href^='#']")), best = null;
       if (!links.length) return;
       links.forEach(function (a) { var t = $(a.getAttribute("href").slice(1)); if (t && t.offsetParent && t.getBoundingClientRect().top <= 140) best = a; });
