@@ -1,0 +1,140 @@
+/* Shared by index.html, toolkit-guide.html and frontend-news.html: Ctrl+K palette, "since your last visit" banner, ?q= deep links. No dependencies. */
+(function () {
+  "use strict";
+  var PAGES = [["Agent Web", "index.html"], ["Toolkit Guide", "toolkit-guide.html"], ["Frontend AI News", "frontend-news.html"]];
+  var here = (location.pathname.split("/").pop() || "index.html");
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, css, text) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; };
+  var getJSON = function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  var data = null;
+  var load = function () {
+    return data || (data = Promise.all([getJSON("toolkit-data.json"), getJSON("news-data.json"), getJSON("agents.json")]).then(function (a) { return { tk: a[0] || {}, news: a[1] || {}, ag: a[2] || {} }; }));
+  };
+
+  var css = document.createElement("style");
+  css.textContent =
+    "#vkp{position:fixed;inset:0;z-index:100;background:rgba(3,1,10,.72);display:none;align-items:flex-start;justify-content:center;padding-top:12vh}" +
+    "#vkp.on{display:flex}" +
+    "#vkp .box{width:min(640px,calc(100vw - 24px));background:#0a0518;border:1px solid rgba(0,240,255,.6);box-shadow:0 0 30px rgba(0,240,255,.25),0 0 60px rgba(255,43,214,.15);font-family:var(--mono,monospace)}" +
+    "#vkp input{width:100%;box-sizing:border-box;background:none;border:0;border-bottom:1px solid rgba(255,43,214,.5);outline:0;color:#fff;font:15px var(--mono,monospace);padding:14px 16px}" +
+    "#vkp ul{list-style:none;margin:0;padding:6px 0;max-height:52vh;overflow:auto}" +
+    "#vkp li{display:flex;gap:10px;align-items:baseline;padding:8px 16px;cursor:pointer;color:#d9ccff;font-size:13px}" +
+    "#vkp li.cur{background:linear-gradient(90deg,rgba(0,240,255,.2),transparent);color:#fff}" +
+    "#vkp li b{flex:none;min-width:58px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ff9bf0;font-weight:600}" +
+    "#vkp li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    "#vkp li i{margin-left:auto;font-style:normal;color:#7a6aa8;font-size:11px;white-space:nowrap;padding-left:10px}" +
+    "#vkp .ft{padding:8px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#7a6aa8}" +
+    "#vkhint{position:fixed;right:14px;bottom:12px;z-index:40;background:#0a0518;border:1px solid rgba(0,240,255,.5);color:#7cf6ff;font:11px var(--mono,monospace);padding:5px 9px;cursor:pointer;letter-spacing:.06em}" +
+    "#vkhint:hover{background:rgba(0,240,255,.15)}" +
+    "#vkban{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 18px;padding:10px 14px;border:1px solid rgba(252,238,10,.6);background:rgba(252,238,10,.06);font:13px var(--mono,monospace);color:#fcee0a}" +
+    "#vkban a,#vkban button{color:#7cf6ff;background:none;border:1px solid rgba(0,240,255,.5);padding:3px 10px;font:12px var(--mono,monospace);cursor:pointer;text-decoration:none}" +
+    "#vkban a:hover,#vkban button:hover{background:rgba(0,240,255,.15)}" +
+    "#vkban .sp{flex:1}";
+  document.head.appendChild(css);
+
+  /* ---------- ?q= deep link: fill the page search, retrying while the page renders its data ---------- */
+  function search(term) {
+    var q = $("q"); if (!q) return false;
+    q.value = term; q.dispatchEvent(new Event("input", { bubbles: true })); return true;
+  }
+  var dq = new URLSearchParams(location.search).get("q");
+  // ponytail: the pages render from fetched JSON with no ready hook, so re-apply a few times; upgrade to a render event if pages grow a hook.
+  if (dq) [300, 1000, 2500].forEach(function (ms) { setTimeout(function () { search(dq); }, ms); });
+
+  /* ---------- palette ---------- */
+  var ov, inp, list, rows = [], cur = 0, all = [];
+  function go(r) {
+    close();
+    if (r.page && r.page !== here) { location.href = r.page + (r.hash || "") + (r.q ? "?q=" + encodeURIComponent(r.q) : ""); return; }
+    if (r.q) { search(r.q); var qi = $("q"); if (qi) qi.focus(); return; }
+    if (r.hash) { location.hash = r.hash; return; }
+    if (r.url) window.open(r.url, "_blank", "noopener");
+  }
+  function build() {
+    var out = [];
+    PAGES.forEach(function (p) { out.push({ type: "page", label: p[0], sub: p[1], page: p[1] }); });
+    document.querySelectorAll("#nav a[href^='#']").forEach(function (a) { out.push({ type: "section", label: a.textContent.trim(), sub: "this page", page: here, hash: a.getAttribute("href") }); });
+    return load().then(function (d) {
+      (d.ag.agents || []).forEach(function (a) { out.push({ type: "agent", label: a.name, sub: a.role || "", page: "index.html", q: a.name }); });
+      (d.tk.skills || []).forEach(function (g) { (g.skills || []).forEach(function (s) { out.push({ type: "skill", label: s.name, sub: s.purpose || "", page: "toolkit-guide.html", q: s.name }); }); });
+      (d.tk.plugins || []).forEach(function (p) { out.push({ type: "plugin", label: p.name, sub: p.purpose || "", page: "toolkit-guide.html", q: p.name }); });
+      (d.tk.mcp || []).forEach(function (m) { out.push({ type: "mcp", label: m.name, sub: m.use || "", page: "toolkit-guide.html", q: m.name }); });
+      (d.news.advice || []).forEach(function (a) { out.push({ type: "advice", label: a.title, sub: a.kind, page: "toolkit-guide.html", hash: "#a3" }); });
+      (d.news.items || []).slice(0, 120).forEach(function (i) { if (/^https:\/\//.test(i.url)) out.push({ type: "news", label: i.title, sub: i.label + " " + i.date, url: i.url }); });
+      all = out;
+    });
+  }
+  function paint() {
+    var t = inp.value.trim().toLowerCase(), words = t.split(/\s+/).filter(Boolean);
+    rows = all.filter(function (r) { var h = (r.label + " " + r.sub + " " + r.type).toLowerCase(); return words.every(function (w) { return h.indexOf(w) > -1; }); }).slice(0, 60);
+    cur = Math.min(cur, Math.max(0, rows.length - 1));
+    list.textContent = "";
+    if (!rows.length) { list.appendChild(el("li", "cursor:default", "no matches")); return; }
+    rows.forEach(function (r, i) {
+      var li = el("li"); if (i === cur) li.className = "cur";
+      li.appendChild(el("b", "", r.type)); li.appendChild(el("span", "", r.label)); if (r.sub) li.appendChild(el("i", "", r.sub.slice(0, 48)));
+      li.onmousemove = function () { if (cur !== i) { cur = i; paint(); } };
+      li.onclick = function () { go(r); };
+      list.appendChild(li);
+    });
+    var c = list.querySelector(".cur"); if (c) c.scrollIntoView({ block: "nearest" });
+  }
+  function open() {
+    if (!ov) {
+      ov = el("div"); ov.id = "vkp"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Command palette");
+      var box = el("div"); box.className = "box";
+      inp = el("input"); inp.type = "text"; inp.placeholder = "jump to a page, section, agent, skill, plugin, advice or news…"; inp.setAttribute("aria-label", "Command palette search"); inp.autocomplete = "off";
+      list = el("ul"); var ft = el("div", "", "↑↓ move   Enter open   Esc close"); ft.className = "ft";
+      box.appendChild(inp); box.appendChild(list); box.appendChild(ft); ov.appendChild(box); document.body.appendChild(ov);
+      ov.addEventListener("mousedown", function (e) { if (e.target === ov) close(); });
+      inp.addEventListener("input", function () { cur = 0; paint(); });
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { e.preventDefault(); close(); }
+        else if (e.key === "ArrowDown") { e.preventDefault(); cur = Math.min(rows.length - 1, cur + 1); paint(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); cur = Math.max(0, cur - 1); paint(); }
+        else if (e.key === "Enter") { e.preventDefault(); if (rows[cur]) go(rows[cur]); }
+      });
+    }
+    ov.classList.add("on"); inp.value = ""; cur = 0; inp.focus();
+    build().then(paint);
+  }
+  function close() { if (ov) ov.classList.remove("on"); }
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")) { e.preventDefault(); ov && ov.classList.contains("on") ? close() : open(); }
+  });
+  var hint = el("button", "", "Ctrl+K"); hint.id = "vkhint"; hint.type = "button"; hint.setAttribute("aria-label", "Open command palette"); hint.onclick = open;
+  document.body.appendChild(hint);
+
+  /* ---------- since your last visit ---------- */
+  var KEY = "vk-seen";
+  function snap(d) {
+    return { t: new Date().toISOString(), news: (d.news.items || []).map(function (i) { return i.id; }).slice(0, 400),
+      advice: (d.news.advice || []).map(function (a) { return a.title; }), skills: (d.tk.counts && d.tk.counts.skills) || 0,
+      claude: (d.tk.freshness || {}).claude_latest || "" };
+  }
+  function banner() {
+    var main = document.querySelector("main"); if (!main) return;
+    load().then(function (d) {
+      if (!d.news.items && !d.tk.skills) return;
+      var seen; try { seen = JSON.parse(localStorage.getItem(KEY)); } catch (e) { seen = null; }
+      if (!seen) { try { localStorage.setItem(KEY, JSON.stringify(snap(d))); } catch (e) {} return; }  // first visit: just remember
+      var nNews = (d.news.items || []).filter(function (i) { return i.relevant && seen.news.indexOf(i.id) < 0; }).length;
+      var nAdv = (d.news.advice || []).filter(function (a) { return seen.advice.indexOf(a.title) < 0; }).length;
+      var cur2 = snap(d), dSk = cur2.skills - seen.skills, parts = [];
+      if (nNews) parts.push(nNews + " new update" + (nNews > 1 ? "s" : "") + " for your toolkit");
+      if (nAdv) parts.push(nAdv + " new piece" + (nAdv > 1 ? "s" : "") + " of advice");
+      if (dSk) parts.push((dSk > 0 ? "+" : "") + dSk + " skills");
+      if (cur2.claude && seen.claude && cur2.claude !== seen.claude) parts.push("Claude Code " + cur2.claude + " is out");
+      if (!parts.length) return;
+      var b = el("div"); b.id = "vkban"; b.setAttribute("role", "status");
+      b.appendChild(el("span", "", "Since " + new Date(seen.t).toLocaleDateString(undefined, { day: "numeric", month: "short" }) + ": " + parts.join(" · ")));
+      b.appendChild(el("span", "flex:1"));
+      if (nNews && here !== "frontend-news.html") { var a1 = el("a", "", "See news"); a1.href = "frontend-news.html"; b.appendChild(a1); }
+      if (nAdv && here !== "toolkit-guide.html") { var a2 = el("a", "", "See advice"); a2.href = "toolkit-guide.html#a3"; b.appendChild(a2); }
+      var x = el("button", "", "Mark as seen"); x.type = "button";
+      x.onclick = function () { try { localStorage.setItem(KEY, JSON.stringify(cur2)); } catch (e) {} b.remove(); };
+      b.appendChild(x); main.insertBefore(b, main.firstChild);
+    });
+  }
+  banner();
+})();

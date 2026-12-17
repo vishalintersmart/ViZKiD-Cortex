@@ -306,5 +306,6 @@ document.getElementById("q").addEventListener("input",function(e){query=e.target
 fetch("news-data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
  .catch(function(err){document.getElementById("kpis").innerHTML='<div class="card kpi" style="--c:255,43,94"><div class="l">Error</div><div class="s">Could not load news-data.json ('+esc(err.message)+'). Open this page from the site, not from a file.</div></div>'});
 </script>
+<script src="shared.js"></script>
 </body>
 </html>
