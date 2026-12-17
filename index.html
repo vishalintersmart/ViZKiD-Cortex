@@ -880,7 +880,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   /* ---------- toolkit health: 100 minus weighted deductions, all computed in the browser from the generated JSON ---------- */
-  var TK = null, NW = null;
+  var HTK = null, HNW = null;
   var HL_RULES = ["Claude Code behind the newest release: 5", "Guide claim no longer on the official page: 8 each (page unreachable: 2)",
     "Judgment call over 30 days old: 5 each", "Skill with no curated purpose: 2 each (max 16)", "winget ID not found: 4 each",
     "Required tool not installed: 8 each (optional tools are not counted)", "Open advice: 3 each (max 15); 'check' items: 1 each (max 5)",
@@ -907,8 +907,9 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
     return { score: Math.max(0, 100 - total), items: it };
   }
   function drawHealth() {
-    var box = el("health"); if (!TK) return; clear(box);
-    var r = scoreHealth(TK, NW), g = r.score >= 85 ? ["Healthy", "57,255,136"] : r.score >= 65 ? ["Needs attention", "252,238,10"] : ["At risk", "255,43,94"];
+    var box = el("health"); if (!HTK) return; clear(box);
+    el("hlSub").textContent = "Fig. 2 — one score for how up to date and complete the toolkit is. Based on the toolkit scan from " + (HTK.generated_at ? ago(HTK.generated_at) : "an unknown time") + "; after you apply a fix, run agent-02/run-daily.ps1 to refresh it.";
+    var r = scoreHealth(HTK, HNW), g = r.score >= 85 ? ["Healthy", "57,255,136"] : r.score >= 65 ? ["Needs attention", "252,238,10"] : ["At risk", "255,43,94"];
     var left = h("div"), n = h("div", null, "hl-n"); n.style.color = "rgb(" + g[1] + ")"; n.style.textShadow = "0 0 18px rgba(" + g[1] + ",.6)";
     n.appendChild(document.createTextNode(String(r.score))); n.appendChild(h("small", "/100")); left.appendChild(n);
     var gl = h("div", g[0], "hl-g"); gl.style.color = "rgb(" + g[1] + ")"; left.appendChild(gl);
@@ -929,7 +930,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   }
   function loadHealth() {
     Promise.all([getJson("toolkit-data.json").catch(function () { return null; }), getJson("news-data.json").catch(function () { return null; })])
-      .then(function (a) { if (a[0]) { TK = a[0]; NW = a[1]; drawHealth(); } });
+      .then(function (a) { if (a[0]) { HTK = a[0]; HNW = a[1]; drawHealth(); } });
   }
   var RUNS = {};
   function loadRuns() {  // newest-first logs -> oldest-first strips of the last 20 runs
