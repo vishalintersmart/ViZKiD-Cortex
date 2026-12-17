@@ -4,14 +4,16 @@
   "kind": "update",
   "target": "Claude Code",
   "first_seen": "2026-12-18",
-  "status": "open"
+  "status": "applied",
+  "closed": "2026-12-18"
  },
  {
   "title": "3 new change(s) in emilkowalski/skills",
   "kind": "update",
   "target": "emilkowalski/skills",
   "first_seen": "2026-12-18",
-  "status": "open"
+  "status": "applied",
+  "closed": "2026-12-18"
  },
  {
   "title": "Claude Code 2.1.348 → 2.1.349",

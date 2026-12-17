@@ -1007,37 +1007,12 @@
    "new": []
   }
  ],
- "advice": [
-  {
-   "kind": "update",
-   "target": "Claude Code",
-   "title": "Claude Code 2.1.351 → 2.1.352",
-   "why": "Your installed version is behind the newest release. Run `claude update`, then read the release notes below for anything the guide should mention.",
-   "evidence": [
-    [
-     "Claude Code releases",
-     "https://github.com/anthropics/claude-code/releases"
-    ]
-   ]
-  },
-  {
-   "kind": "update",
-   "target": "emilkowalski/skills",
-   "title": "3 new change(s) in emilkowalski/skills",
-   "why": "You use 21 skills from here. Refresh with `npx skills add emilkowalski/skills` and check the guide's purpose lines.",
-   "evidence": [
-    [
-     "Address Snyk findings in ui-research",
-     "https://github.com/emilkowalski/skills/commit/82d613b20ae1ef6e8c1951232d8f8edabf784f95"
-    ]
-   ]
-  }
- ],
- "toolkit_generated_at": "2026-12-18T00:11+05:30",
+ "advice": [],
+ "toolkit_generated_at": "2026-12-18T01:02+05:30",
  "counts": {
   "items": 48,
   "new_today": 6,
-  "advice": 2
+  "advice": 0
  },
- "generated_at": "2026-12-18T00:26+05:30"
+ "generated_at": "2026-12-18T01:02+05:30"
 }
