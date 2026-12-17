@@ -14,6 +14,7 @@ try {
         $stamp = (Get-Date).ToString('yyyy-MM-dd')
         git commit -m "Agent 02: update toolkit guide ($stamp)"
         git push origin main
+        if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash origin main; git push origin main; if ($LASTEXITCODE -ne 0) { $generatorFailed = $true } }
     }
     if ($generatorFailed) { exit 1 }
 }

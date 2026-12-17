@@ -14,6 +14,7 @@ try {
         $stamp = (Get-Date).ToString('yyyy-MM-dd')
         git commit -m "Agent 03: frontend AI news ($stamp)"
         git push origin main
+        if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash origin main; git push origin main; if ($LASTEXITCODE -ne 0) { $generatorFailed = $true } }
     }
     try { powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'notify.ps1') } catch { }
     if ($generatorFailed) { exit 1 }
