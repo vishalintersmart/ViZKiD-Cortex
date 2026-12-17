@@ -22,14 +22,16 @@
     "#vkp li.cur{background:linear-gradient(90deg,rgba(0,240,255,.2),transparent);color:#fff}" +
     "#vkp li b{flex:none;min-width:58px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ff9bf0;font-weight:600}" +
     "#vkp li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    "#vkp li i{margin-left:auto;font-style:normal;color:#7a6aa8;font-size:11px;white-space:nowrap;padding-left:10px}" +
-    "#vkp .ft{padding:8px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#7a6aa8}" +
+    "#vkp li i{margin-left:auto;font-style:normal;color:#9486c8;font-size:11px;white-space:nowrap;padding-left:10px}" +
+    "#vkp .ft{padding:8px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#9486c8}" +
     "#vkhint{position:fixed;right:14px;bottom:12px;z-index:40;background:#0a0518;border:1px solid rgba(0,240,255,.5);color:#7cf6ff;font:11px var(--mono,monospace);padding:5px 9px;cursor:pointer;letter-spacing:.06em}" +
     "#vkhint:hover{background:rgba(0,240,255,.15)}" +
     "#vkban{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 18px;padding:10px 14px;border:1px solid rgba(252,238,10,.6);background:rgba(252,238,10,.06);font:13px var(--mono,monospace);color:#fcee0a}" +
     "#vkban a,#vkban button{color:#7cf6ff;background:none;border:1px solid rgba(0,240,255,.5);padding:3px 10px;font:12px var(--mono,monospace);cursor:pointer;text-decoration:none}" +
     "#vkban a:hover,#vkban button:hover{background:rgba(0,240,255,.15)}" +
-    "#vkban .sp{flex:1}";
+    "#vkban .sp{flex:1}" +
+    ".cp{margin-top:8px;color:#7cf6ff;background:none;border:1px solid rgba(0,240,255,.5);padding:3px 10px;font:12px var(--mono,monospace);cursor:pointer}" +
+    ".cp:hover{background:rgba(0,240,255,.15)}";
   document.head.appendChild(css);
 
   /* ---------- ?q= deep link: fill the page search, retrying while the page renders its data ---------- */
@@ -40,6 +42,19 @@
   var dq = new URLSearchParams(location.search).get("q");
   // ponytail: the pages render from fetched JSON with no ready hook, so re-apply a few times; upgrade to a render event if pages grow a hook.
   if (dq) [300, 1000, 2500].forEach(function (ms) { setTimeout(function () { search(dq); }, ms); });
+
+  /* ---------- copy one advice card as a ready-to-run Claude Code prompt (buttons carry data-ap = index in news-data.json advice) ---------- */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[data-ap]"); if (!b) return;
+    load().then(function (d) {
+      var a = (d.news.advice || [])[+b.dataset.ap]; if (!a) return;
+      var txt = "In D:\\wamp\\www\\AI_Build\\ViZKiD-Cortex, act on this one piece of Agent 03 advice. Follow CLAUDE.md.\n\n" +
+        "[" + a.kind + "] " + a.title + " (" + a.target + ")\nWhy: " + a.why + "\nSource: " + (a.evidence || []).map(function (x) { return x[1]; }).join(" ") +
+        "\n\nOpen the source and confirm it against the official page first (never from memory). If it holds up, make the change and run agent-02/run-daily.ps1; if not, say why and skip it. When done, add this exact title to agent-03/handled.json: " + a.title;
+      var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy prompt"; }, 1400); };
+      try { navigator.clipboard.writeText(txt).then(function () { done("Copied"); }, function () { done("Copy failed"); }); } catch (x) { done("Copy failed"); }
+    });
+  });
 
   /* ---------- palette ---------- */
   var ov, inp, list, rows = [], cur = 0, all = [];

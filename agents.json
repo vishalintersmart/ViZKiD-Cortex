@@ -56,7 +56,11 @@
       "last_active": "2026-12-17T18:43:21Z",
       "tasks_done": 15,
       "tasks_total": 18,
-      "source": "news"
+      "source": "news",
+      "pos": [
+        745,
+        40
+      ]
     },
     {
       "id": "a4",
@@ -67,7 +71,11 @@
       "tags": [],
       "last_active": null,
       "tasks_done": 0,
-      "tasks_total": 0
+      "tasks_total": 0,
+      "pos": [
+        745,
+        214
+      ]
     },
     {
       "id": "a5",
@@ -78,7 +86,11 @@
       "tags": [],
       "last_active": null,
       "tasks_done": 0,
-      "tasks_total": 0
+      "tasks_total": 0,
+      "pos": [
+        385,
+        388
+      ]
     },
     {
       "id": "a6",
@@ -89,7 +101,26 @@
       "tags": [],
       "last_active": null,
       "tasks_done": 0,
-      "tasks_total": 0
+      "tasks_total": 0,
+      "pos": [
+        745,
+        388
+      ]
     }
+  ],
+  "edges": [
+    [
+      "hub",
+      "a1"
+    ],
+    [
+      "hub",
+      "a2"
+    ],
+    [
+      "a2",
+      "a3",
+      "toolkit-data.json"
+    ]
   ]
 }

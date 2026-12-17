@@ -150,6 +150,12 @@
   .wk .ds { color: var(--muted); margin-top: 4px; min-height: 42px; }
   .prog { display: flex; justify-content: space-between; font: 12px var(--mono); margin: 12px 0 6px; color: var(--muted); }
   .prog span:first-child { color: var(--text); }
+  .elb { fill: #9fe8ff; font: 11px var(--mono); paint-order: stroke; stroke: #07040f; stroke-width: 4px; }
+  .elb.sub { fill: var(--muted); font-size: 10px; }
+  .runs { display: flex; gap: 2px; margin-top: 10px; align-items: center; }
+  .runs i { width: 7px; height: 14px; background: var(--st-active); opacity: .85; transform: skewX(-20deg); }
+  .runs i.bad { background: var(--red); opacity: 1; }
+  .runs span { margin-left: 8px; font: 11px var(--mono); color: var(--faint); }
   .segs { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; }
   .segs i { height: 7px; background: rgba(255,255,255,.07); border-radius: 1px; }
   .segs i.f { background: rgb(var(--c)); }
@@ -186,7 +192,7 @@
   [data-theme="y2k"] {
     --bg: #07040f; --side: #0b0618; --card: #0e0820; --card2: #150c30;
     --line: #2b1a55; --line2: #4d2d92;
-    --text: #f3ecff; --muted: #ab9bd6; --faint: #7060a8;
+    --text: #f3ecff; --muted: #ab9bd6; --faint: #9486c8;
     --mint: #00f0ff; --blue: #ff2bd6; --amber: #fcee0a; --red: #ff2b5e; --violet: #8a5cff; --off: #5a4b88;
     --acc-rgb: 0,240,255; --sec-rgb: 255,43,214; --port: #fcee0a; --st-active: #39ff88; --st-working: #00f0ff;
     --serif: "Arial Black", "Trebuchet MS", Impact, "Helvetica Neue", sans-serif;
@@ -355,7 +361,7 @@
     <div class="sec-head first" id="network">
       <div>
         <div class="st"><em>§01</em>Agent topology</div>
-        <div class="cap" id="netSub">Fig. 1 — Orchestrator and six agents. Connections are placeholders until roles are defined.</div>
+        <div class="cap" id="netSub">Fig. 1 — Orchestrator and six agents.</div>
       </div>
       <div class="legend">
         <span><i style="background:var(--st-active)"></i>running</span>
@@ -581,6 +587,10 @@
     nodeBox[id] = { x: pos[0], y: pos[1] };
     return n;
   }
+  function ago(iso) {
+    var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+    return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago";
+  }
   function drawFlow() {
     var nodes = el("nodes"), edges = el("edges");
     clear(nodes); clear(edges); nodeBox = {};
@@ -610,16 +620,23 @@
       var sx = a.x + NW, sy = a.y + NH / 2, tx = b.x, ty = b.y + NH / 2;
       var dx = Math.max(60, Math.abs(tx - sx) / 2);
       var ks = [byId[e[0]], byId[e[1]]].filter(Boolean).map(stat);
+      var src = byId[e[0]], fresh = src && src.last_active && Date.now() - Date.parse(src.last_active) < 30 * 60000;  // source ran in the last 30 min
+      if (fresh) ks.push("working");
       var cls = "edge" + (ks.indexOf("active") > -1 ? " on" : ks.indexOf("working") > -1 ? " work" : "");
       var pd = "M" + sx + " " + sy + " C" + (sx + dx) + " " + sy + " " + (tx - dx) + " " + ty + " " + tx + " " + ty;
       s("path", { "class": cls, d: pd }, edges);
       addPackets(edges, pd, ks);
+      if (e[2]) {  // a real hand-off: name the file and say when its writer last ran
+        var mx = (sx + tx) / 2, my = (sy + ty) / 2;
+        var t1 = s("text", { "class": "elb", x: mx, y: my - 9, "text-anchor": "middle" }, edges); t1.textContent = e[2];
+        var t2 = s("text", { "class": "elb sub", x: mx, y: my + 15, "text-anchor": "middle" }, edges); t2.textContent = src && src.last_active ? "written " + ago(src.last_active) : "no run yet";
+      }
     });
 
     var act = ag.filter(function (a) { var k = stat(a); return k === "active" || k === "working"; }).length;
     var run = ag.filter(function (a) { return a.task; }).length;
     el("netSub").textContent = "Fig. 1 — " + ag.length + " agents · " + act + " active · " + run +
-      " tasks running. Connections are placeholders until roles are defined.";
+      " tasks running. Lines are real hand-offs; a label names the file and when it was last written. Agents with no line are not connected yet.";
   }
   function fit() {
     var frame = el("frame");
@@ -640,7 +657,7 @@
     return hay.indexOf(query) > -1;
   }
 var qi=-1,ql=[];
-function qGo(d){if(!ql.length)return;if(ql[qi])ql[qi].classList.remove("qcur");qi=(qi+d+ql.length)%ql.length;var e=ql[qi];e.classList.add("qcur");e.scrollIntoView({block:"center",behavior:"smooth"});qShow()}
+function qGo(d){if(!ql.length)return;if(ql[qi])ql[qi].classList.remove("qcur");qi=(qi+d+ql.length)%ql.length;var e=ql[qi];e.classList.add("qcur");e.scrollIntoView({block:"center",behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});qShow()}
 function qShow(){document.getElementById("qn").firstChild.textContent=ql.length?(qi+1)+"/"+ql.length:"no matches"}
 function qPin(on){var q=document.getElementById("q"),l=q.closest("label"),ph=document.getElementById("qph");
   if(on&&!l.classList.contains("pin")){ph.style.cssText="display:block;flex:none;width:"+l.offsetWidth+"px;height:"+l.offsetHeight+"px";l.classList.add("pin")}
@@ -658,7 +675,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   ql=on?Array.prototype.slice.call(list):[];qi=-1;
   qPin(on||document.activeElement===q);
   s.style.display=on?"flex":"none";
-  if(on&&ql.length){qi=0;ql[0].classList.add("qcur");var r=ql[0].getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)ql[0].scrollIntoView({block:"center",behavior:"smooth"})}
+  if(on&&ql.length){qi=0;ql[0].classList.add("qcur");var r=ql[0].getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)ql[0].scrollIntoView({block:"center",behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")})}
   if(on)qShow()}
   function drawWorkers() {
     var box = el("workers"); clear(box);
@@ -689,6 +706,14 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
       var segs = h("div", null, "segs"), filled = Math.round(pct / 5);
       for (var j = 0; j < 20; j++) segs.appendChild(h("i", null, j < filled ? "f" : ""));
       c.appendChild(segs);
+      var rr = RUNS[a.id];
+      if (rr && rr.length) {
+        var st = h("div", null, "runs"), bad = rr.filter(function (x) { return x !== "success"; }).length;
+        st.title = "Last " + rr.length + " runs: " + (rr.length - bad) + " ok, " + bad + " failed";
+        rr.forEach(function (x) { st.appendChild(h("i", null, x === "success" ? "" : "bad")); });
+        st.appendChild(h("span", bad ? bad + " failed of " + rr.length : "all " + rr.length + " ok"));
+        c.appendChild(st);
+      }
 
       var tg = h("div", null, "tags");
       var tags = (a.tags && a.tags.length) ? a.tags : ["role_pending"];
@@ -833,6 +858,14 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
     return fetch(url + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
+  var RUNS = {};
+  function loadRuns() {  // newest-first logs -> oldest-first strips of the last 20 runs
+    var put = function (id, list) { RUNS[id] = list.slice(0, 20).reverse().map(function (r) { return r.status; }); };
+    getJson("agent-02/runs.json").then(function (l) { put("a2", l); }).catch(function () {})
+      .then(function () { return getJson("agent-03/runs.json").then(function (l) { put("a3", l); }).catch(function () {}); })
+      .then(function () { return getJson("status.json").then(function (b) { if (b && b.history) put("a1", b.history); }).catch(function () {}); })
+      .then(function () { if (data) drawWorkers(); });
+  }
   function loadAgents() {
     getJson("agents.json").then(function (d) {
       if (d && Array.isArray(d.agents) && d.agents.length) { data = d; renderAgents(); }
@@ -853,7 +886,8 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   renderAgents();
   loadAgents();
   loadBrief();
-  setInterval(function () { nextRefresh = Date.now() + 30000; loadAgents(); loadBrief(); }, 30000);
+  loadRuns();
+  setInterval(function () { nextRefresh = Date.now() + 30000; loadAgents(); loadBrief(); loadRuns(); }, 30000);
 })();
 </script>
 <script src="shared.js"></script>
