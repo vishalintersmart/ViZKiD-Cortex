@@ -173,6 +173,12 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
   .qb { background: none; border: 1px solid rgba(0,240,255,.5); color: #7cf6ff; width: 24px; height: 24px; padding: 0; cursor: pointer; font-size: 10px; line-height: 1; }
   .qb:hover { background: rgba(0,240,255,.15); }
   .qcur { outline: 2px solid #fcee0a; outline-offset: -2px; }
+  #tt { display: flex; align-items: center; gap: 14px; padding: 10px 14px; margin: 0 0 16px; font: 12px var(--mono); flex-wrap: wrap; }
+  #tt label { color: var(--mint); text-transform: uppercase; letter-spacing: .1em; }
+  #tt input { flex: 1; min-width: 160px; accent-color: #ff2bd6; }
+  #tt button { color: #7cf6ff; background: none; border: 1px solid rgba(0,240,255,.5); padding: 3px 10px; font: 12px var(--mono); cursor: pointer; }
+  #tt.past { border-color: #fcee0a; box-shadow: 0 0 16px rgba(252,238,10,.25); }
+  #tt.past #ttd { color: #fcee0a; }
 </style>
 </head>
 <body>
@@ -539,7 +545,29 @@ fetch("news-data.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json()
   document.getElementById("a3").hidden=false;
   document.getElementById("a3list").innerHTML=n.advice.slice(0,8).map(function(a,i){return '<li class="card"><b>'+esc(a.kind)+" · "+esc(a.target)+'</b><p>'+esc(a.title)+". "+esc(a.why)+'</p><button type="button" class="cp" data-ap="'+i+'">Copy prompt</button></li>'}).join("");
 }).catch(function(){});
-fetch("toolkit-data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
+/* Time travel: every daily scan is a git commit of toolkit-data.json, so any past day can be re-rendered from GitHub (public repo; one API call for the list). */
+function timeTravel(){
+  var REPO="vishalintersmart/ViZKiD-Cortex",cache={},days=[];
+  fetch("https://api.github.com/repos/"+REPO+"/commits?path=toolkit-data.json&per_page=100").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(list){
+    var seen={};list.forEach(function(c){var d=c.commit.committer.date.slice(0,10);if(!seen[d]){seen[d]=1;days.push({date:d,sha:c.sha})}});  // newest commit of each day
+    days.reverse();if(days.length<2)return;
+    var box=document.createElement("div");box.id="tt";box.className="card";
+    box.innerHTML='<label for="ttr">Time travel</label><input id="ttr" type="range" min="0" max="'+(days.length-1)+'" value="'+(days.length-1)+'" aria-label="Pick a past day of the toolkit guide"><span id="ttd" aria-live="polite">now</span><button type="button" id="ttn" hidden>Back to now</button>';
+    document.querySelector(".top").after(box);
+    var r=document.getElementById("ttr"),lab=document.getElementById("ttd"),back=document.getElementById("ttn");
+    var show=function(data,text){try{render(data)}catch(e){render(NOW);r.value=days.length-1;lab.textContent="that day is too old to display";back.hidden=true;return}
+      lab.textContent=text;back.hidden=data===NOW;box.classList.toggle("past",data!==NOW);
+      var q=document.getElementById("q");if(q.value)q.dispatchEvent(new Event("input",{bubbles:true}))};
+    r.addEventListener("input",function(){var i=+r.value;lab.textContent=i===days.length-1?"now":days[i].date});
+    r.addEventListener("change",function(){var i=+r.value;if(i===days.length-1){show(NOW,"now");return}
+      var d=days[i];lab.textContent=d.date+" loading…";
+      (cache[d.sha]?Promise.resolve(cache[d.sha]):fetch("https://raw.githubusercontent.com/"+REPO+"/"+d.sha+"/toolkit-data.json").then(function(x){if(!x.ok)throw new Error(x.status);return x.json()}).then(function(j){return cache[d.sha]=j}))
+        .then(function(j){show(j,d.date+" · the guide as it stood that day, not today")}).catch(function(){lab.textContent="could not load "+d.date});});
+    back.addEventListener("click",function(){r.value=days.length-1;show(NOW,"now")});
+  }).catch(function(){});  // offline or rate-limited: the slider just does not appear
+}
+var NOW=null;
+fetch("toolkit-data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){NOW=d;render(d);timeTravel()})
  .catch(function(err){document.getElementById("kpis").innerHTML='<div class="card kpi" style="--c:255,43,94"><div class="l">Error</div><div class="s">Could not load toolkit-data.json ('+esc(err.message)+'). Open this page from the site, not from a file.</div></div>';});
 </script>
 <script src="shared.js"></script>

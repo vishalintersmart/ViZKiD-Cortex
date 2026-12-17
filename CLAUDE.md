@@ -8,7 +8,7 @@ Static site on GitHub Pages: https://vishalintersmart.github.io/ViZKiD-Cortex/ (
 |---|---|
 | `index.html` | "Agent Web" dashboard. Reads `agents.json` and `status.json`. |
 | `shared.js` | Loaded by all three pages: Ctrl+K palette, keyboard shortcuts (press `?`), "since your last visit" banner, `?q=` and `#skill-name` (also `#plugin-`, `#mcp-`, `#agent-`) deep links. |
-| `toolkit-guide.html` | Toolkit Guide page. All content is rendered in the browser from `toolkit-data.json`. |
+| `toolkit-guide.html` | Toolkit Guide page. All content is rendered in the browser from `toolkit-data.json`. A time-travel slider re-renders it from past git commits (GitHub API + raw files; the repo must stay public). |
 | `toolkit-data.json` | Generated. Never edit by hand. |
 | `agents.json` | Agent roster. Agent 02 (`a2`) is updated by the generator. |
 | `agent-02/update_toolkit_guide.py` | Generator. Standard library only. |
