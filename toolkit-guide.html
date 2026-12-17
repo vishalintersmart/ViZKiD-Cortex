@@ -262,7 +262,7 @@ claude doctor</pre><button data-c="s4">Copy</button></div>
       <div class="sec-head"><div class="st"><em>04</em>Choose an editor</div>
         <div class="cap">Claude Code works in any terminal. These editors give it a friendlier home.</div></div>
       <div class="note"><b>My recommendation for this work</b> (Next.js, Tailwind, React and Remotion with Claude Code): use <b>Visual Studio Code</b> with the official Claude Code extension. Anthropic names it the recommended way to use Claude Code in an editor, it needs VS Code 1.94 or newer, and it is already on this PC. Keep <b>Antigravity</b> if you like its Gemini agents, but run <code>claude</code> in its terminal: that is the way people document, while Anthropic does not list Antigravity as a supported editor for its extension. Run one AI editor agent at a time so you do not pay for two assistants doing the same job.</div>
-      <div class="card tw"><table>
+      <div class="card tw"><table data-filter>
         <thead><tr><th>Editor</th><th>Good for</th><th>With Claude Code</th><th>On the author's PC</th></tr></thead>
         <tbody>
           <tr><td>Visual Studio Code</td><td style="white-space:normal">Everyday coding with the largest set of extensions.</td><td style="white-space:normal">Official extension. Best supported choice.</td><td id="ed-vs">…</td></tr>
@@ -288,7 +288,7 @@ claude doctor</pre><button data-c="s4">Copy</button></div>
       <div class="cmd"><pre id="m2">claude mcp add playwright -- npx -y @playwright/mcp@latest</pre><button data-c="m2">Copy</button></div>
       <p>If a local server needs a key, add <code>--env NAME=value</code> before the <code>--</code>. If a server does not connect, run <code>claude mcp get &lt;name&gt;</code>: it prints the reason on an <code>Issue:</code> line.</p>
       <h3>Where it is saved</h3>
-      <div class="card tw"><table>
+      <div class="card tw"><table data-filter>
         <thead><tr><th>Scope</th><th>Flag</th><th>Who gets it</th></tr></thead>
         <tbody>
           <tr><td>local</td><td><code>--scope local</code> (default)</td><td style="white-space:normal">Only you, only this project.</td></tr>
@@ -496,14 +496,19 @@ document.addEventListener("click",function(e){
   var sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done("Selected")};
   try{navigator.clipboard.writeText(el.textContent).then(function(){done("Copied")},sel)}catch(x){sel()}
 });
+function qFeedback(n,first,on){var q=document.getElementById("q"),s=document.getElementById("qn");if(!s){s=document.createElement("span");s.id="qn";s.setAttribute("aria-live","polite");s.style.cssText="font:12px var(--mono);color:#7cf6ff;align-self:center;white-space:nowrap";q.closest("label").after(s)}
+  s.textContent=on?(n?n+" match"+(n>1?"es":""):"no matches"):"";
+  if(on&&first){var r=first.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)first.scrollIntoView({block:"center",behavior:"smooth"})}}
 document.getElementById("q").addEventListener("input",function(e){
   var v=e.target.value.trim().toLowerCase();
   if(v)document.querySelectorAll("details").forEach(function(x){x.open=true});
+  var tot=0,first=null;
   document.querySelectorAll("table[data-filter]").forEach(function(t){
-    var n=0; t.querySelectorAll("tbody tr").forEach(function(tr){var m=!v||tr.textContent.toLowerCase().indexOf(v)>-1;tr.hidden=!m;if(m)n++});
+    var n=0; t.querySelectorAll("tbody tr").forEach(function(tr){var m=!v||tr.textContent.toLowerCase().indexOf(v)>-1;tr.hidden=!m;if(m){n++;if(!first)first=tr}});tot+=n;
     var em=t.parentElement.nextElementSibling;
     if(em&&em.classList.contains("empty")) em.style.display=n?"none":"block";
   });
+  qFeedback(tot,first,!!v);
 });
 
 fetch("news-data.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(n){

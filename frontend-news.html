@@ -234,6 +234,9 @@ var group="All",query="",D=null;
 var link=function(e){return '<a href="'+esc(e[1])+'" target="_blank" rel="noopener">'+esc(e[0])+'</a>'};
 var mine=true;
 var dayLabel=function(d){var t=new Date(),iso=function(x){return x.toLocaleDateString("en-CA")},y=new Date(t.getTime()-864e5);return d===iso(t)?"Today":d===iso(y)?"Yesterday":d};
+function qFeedback(n,first,on){var q=document.getElementById("q"),s=document.getElementById("qn");if(!s){s=document.createElement("span");s.id="qn";s.setAttribute("aria-live","polite");s.style.cssText="font:12px var(--mono);color:#7cf6ff;align-self:center;white-space:nowrap";q.closest("label").after(s)}
+  s.textContent=on?(n?n+" match"+(n>1?"es":""):"no matches"):"";
+  if(on&&first){var r=first.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)first.scrollIntoView({block:"center",behavior:"smooth"})}}
 function items(){
   var l=D.items.filter(function(i){return (!mine||i.relevant)&&(group==="All"||i.group===group)&&(!query||(i.title+" "+i.summary+" "+i.label).toLowerCase().indexOf(query)>-1)}).slice(0,80);
   var html="",day="";
@@ -243,6 +246,7 @@ function items(){
     html+='<li class="card item"><div class="m">'+esc(i.label)+(i.breaking?' · <span class="pill dup">may affect you</span>':"")+'</div><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a>'+pts+'</li>'});
   document.getElementById("items").innerHTML=html;
   document.getElementById("itemsE").style.display=l.length?"none":"block";
+  qFeedback(l.length,document.querySelector("#items .item"),!!query);
 }
 function prompt(d){
   if(!d.advice.length)return "Agent 03 has no advice today. Nothing to apply.";

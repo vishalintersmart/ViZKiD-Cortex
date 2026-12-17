@@ -634,6 +634,9 @@
     var hay = [a.name, a.role, a.task].concat(a.tags || []).join(" ").toLowerCase();
     return hay.indexOf(query) > -1;
   }
+function qFeedback(n,first,on){var q=document.getElementById("q"),s=document.getElementById("qn");if(!s){s=document.createElement("span");s.id="qn";s.setAttribute("aria-live","polite");s.style.cssText="font:12px var(--mono);color:#7cf6ff;align-self:center;white-space:nowrap";q.closest("label").after(s)}
+  s.textContent=on?(n?n+" match"+(n>1?"es":""):"no matches"):"";
+  if(on&&first){var r=first.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)first.scrollIntoView({block:"center",behavior:"smooth"})}}
   function drawWorkers() {
     var box = el("workers"); clear(box);
     var shown = 0;
@@ -673,6 +676,7 @@
       box.appendChild(c);
     });
     if (!shown) box.appendChild(h("div", "// no agents match your search", "none"));
+    qFeedback(shown, box.firstChild, !!query);
   }
 
   function select(i) { selected = (selected === i) ? -1 : i; drawFlow(); drawWorkers(); }
