@@ -1,7 +1,7 @@
 {
   "system": {
     "name": "Agent Web",
-    "updated_at": "2026-12-17T04:39:35Z"
+    "updated_at": "2026-12-17T06:08:54Z"
   },
   "hub": {
     "name": "Orchestrator",
@@ -46,16 +46,16 @@
       "id": "a3",
       "name": "Agent 03",
       "role": "Frontend AI news and advisor",
-      "status": "error",
-      "task": "Last run failed: no source reachable; keeping the previous news file",
+      "status": "idle",
+      "task": null,
       "tags": [
         "frontend-news",
         "advice",
         "9:45 IST"
       ],
-      "last_active": "2026-12-17T04:39:36Z",
-      "tasks_done": 10,
-      "tasks_total": 13,
+      "last_active": "2026-12-17T06:08:54Z",
+      "tasks_done": 11,
+      "tasks_total": 14,
       "source": "news"
     },
     {

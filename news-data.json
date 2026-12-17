@@ -93,6 +93,38 @@
  ],
  "items": [
   {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "v2.1.351",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
+   "date": "2026-12-16",
+   "summary": "What's changed Bug fixes and reliability improvements",
+   "points": [
+    "Bug fixes and reliability improvements"
+   ],
+   "breaking": false,
+   "first_seen": "2026-12-17",
+   "relevant": true
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "v2.1.350",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
+   "date": "2026-12-16",
+   "summary": "What's changed Bug fixes and reliability improvements",
+   "points": [
+    "Bug fixes and reliability improvements"
+   ],
+   "breaking": false,
+   "first_seen": "2026-12-17",
+   "relevant": true
+  },
+  {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
    "source": "claude-code",
    "group": "Claude Code",
@@ -441,24 +473,6 @@
    "relevant": true
   },
   {
-   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
-   "source": "claude-code",
-   "group": "Claude Code",
-   "label": "Claude Code releases",
-   "title": "v2.1.337",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
-   "date": "2026-12-04",
-   "summary": "What's changed Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key , a spinner for a running Progress , and clickable file paths in a mod's Markdown Added /plugin install <git address> in the terminal: type or paste a git@ , https:// or…",
-   "points": [
-    "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key , a spinner for a running Progress , and clickable file paths in a mod's Markdown",
-    "Added /plugin install <git address> in the terminal: type or paste a git@ , https:// or owner/repo address to install a plugin and use it right away",
-    "Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control"
-   ],
-   "breaking": false,
-   "first_seen": "2026-12-16",
-   "relevant": true
-  },
-  {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/c82f95bc9d46711013adb11f692bcd915f559ce0",
    "source": "anthropic-skills",
    "group": "Skills and plugins",
@@ -484,24 +498,6 @@
    "points": [],
    "breaking": false,
    "first_seen": "2026-12-17",
-   "relevant": true
-  },
-  {
-   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
-   "source": "claude-code",
-   "group": "Claude Code",
-   "label": "Claude Code releases",
-   "title": "v2.1.336",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
-   "date": "2026-12-03",
-   "summary": "What's changed Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console Added support for a base URL on Amazon Bedrock, Mantle,…",
-   "points": [
-    "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console,…",
-    "Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in…",
-    "Added identity provider sign-in for an Amazon Bedrock proxy in Enterprise Admin Console organizations: run /login , once an admin has registered the…"
-   ],
-   "breaking": false,
-   "first_seen": "2026-12-16",
    "relevant": true
   },
   {
@@ -1015,7 +1011,7 @@
   {
    "kind": "update",
    "target": "Claude Code",
-   "title": "Claude Code 2.1.348 → 2.1.349",
+   "title": "Claude Code 2.1.348 → 2.1.351",
    "why": "Your installed version is behind the newest release. Run `claude update`, then read the release notes below for anything the guide should mention.",
    "evidence": [
     [
@@ -1049,11 +1045,11 @@
    ]
   }
  ],
- "toolkit_generated_at": "2026-12-16T23:59+05:30",
+ "toolkit_generated_at": "2026-12-17T10:09+05:30",
  "counts": {
   "items": 48,
-  "new_today": 12,
+  "new_today": 14,
   "advice": 3
  },
- "generated_at": "2026-12-17T00:31+05:30"
+ "generated_at": "2026-12-17T11:38+05:30"
 }
