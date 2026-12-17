@@ -17,6 +17,7 @@ try {
         if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash origin main; git push origin main; if ($LASTEXITCODE -ne 0) { $generatorFailed = $true } }
     }
     try { powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'notify.ps1') } catch { }
+    try { pwsh -NoProfile -File (Join-Path $PSScriptRoot 'ntfy.ps1') } catch { }
     if ($generatorFailed) { exit 1 }
 }
 finally {
