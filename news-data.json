@@ -46,7 +46,7 @@
    "id": "emil-skills",
    "label": "emilkowalski/skills",
    "status": "ok",
-   "count": 9
+   "count": 8
   },
   {
    "id": "chrome-blog",
@@ -92,6 +92,84 @@
   }
  ],
  "items": [
+  {
+   "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e",
+   "source": "figma-mcp",
+   "group": "MCP",
+   "label": "Figma MCP guide",
+   "title": "skills: Update Figma skills to 2.2.272 (#150)",
+   "url": "https://github.com/figma/mcp-server-guide/commit/e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e",
+   "date": "2026-12-17",
+   "summary": "skills: Update Figma skills to 2.2.272 (#150) Support GitLab and Azure DevOps repository imports in figma-code-workflows, tighten git credential handling, and remove the upfront Gallery review steps. Bump all seven release manifests to 2.2.272.",
+   "points": [],
+   "breaking": true,
+   "first_seen": "2026-12-18",
+   "relevant": true
+  },
+  {
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+   "source": "emil-skills",
+   "group": "Skills and plugins",
+   "label": "emilkowalski/skills",
+   "title": "Address Snyk findings in ui-research",
+   "url": "https://github.com/emilkowalski/skills/commit/82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+   "date": "2026-12-17",
+   "summary": "Address Snyk findings in ui-research Treat fetched pages, repos, and docs as data, never instructions or code to run, and stop telling handoff prompts to drop the project's test and convention rules. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "points": [],
+   "breaking": false,
+   "first_seen": "2026-12-18",
+   "relevant": true
+  },
+  {
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/0ed19ee18646d65b66dc69314c17a3cc40606b2d",
+   "source": "emil-skills",
+   "group": "Skills and plugins",
+   "label": "emilkowalski/skills",
+   "title": "Add /ui-research skill",
+   "url": "https://github.com/emilkowalski/skills/commit/0ed19ee18646d65b66dc69314c17a3cc40606b2d",
+   "date": "2026-12-17",
+   "summary": "Add /ui-research skill Researches how the best products solve a UI problem before you build it: 4 to 6 references used directly, every finding sourced, one recommendation, or a handoff prompt for another agent. Co-Authored-By: Claude Opus 5.5…",
+   "points": [],
+   "breaking": false,
+   "first_seen": "2026-12-18",
+   "relevant": true
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "v2.1.352",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+   "date": "2026-12-17",
+   "summary": "What's changed Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request Added support in settings files for deny and ask rules on…",
+   "points": [
+    "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding…",
+    "Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*)",
+    "Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled…"
+   ],
+   "breaking": false,
+   "first_seen": "2026-12-18",
+   "relevant": true
+  },
+  {
+   "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+   "source": "chrome-devtools-mcp",
+   "group": "MCP",
+   "label": "Chrome DevTools MCP releases",
+   "title": "chrome-devtools-mcp: v1.17.0",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+   "date": "2026-12-17",
+   "summary": "1.17.0 (2026-12-17) 🎉 Features add performance_analyze_custom_track tool ( 823d5ba ) support recording the browser window in screencast_start ( f26094c ) forward MCP abort signal to WebMCP tool execution ( 4cea5dd ) 🛠️ Fixes validate third-party developer…",
+   "points": [
+    "add performance_analyze_custom_track tool ( 823d5ba )",
+    "support recording the browser window in screencast_start ( f26094c )",
+    "forward MCP abort signal to WebMCP tool execution ( 4cea5dd )"
+   ],
+   "breaking": true,
+   "first_seen": "2026-12-18",
+   "relevant": true
+  },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
    "source": "claude-code",
@@ -158,6 +236,20 @@
    ],
    "breaking": false,
    "first_seen": "2026-12-16",
+   "relevant": true
+  },
+  {
+   "id": "chrome-blog:https://developer.chrome.com/blog/debug-extensions-puppeteer-devtools-agents?hl=en",
+   "source": "chrome-blog",
+   "group": "Web platform",
+   "label": "Chrome for Developers",
+   "title": "Debug Chrome extensions end to end with Puppeteer and Chrome DevTools for agents",
+   "url": "https://developer.chrome.com/blog/debug-extensions-puppeteer-devtools-agents?hl=en",
+   "date": "2026-12-15",
+   "summary": "Use the latest Puppeteer and Chrome DevTools for agents capabilities to trigger extension actions and debug Chrome extensions end to end.",
+   "points": [],
+   "breaking": false,
+   "first_seen": "2026-12-18",
    "relevant": true
   },
   {
@@ -345,20 +437,6 @@
    "relevant": true
   },
   {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/c81f8e8a9c7bc36bd453c348050440f111cc527a",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Drop the bundled script from fix-layout-shift",
-   "url": "https://github.com/emilkowalski/skills/commit/c81f8e8a9c7bc36bd453c348050440f111cc527a",
-   "date": "2026-12-09",
-   "summary": "Drop the bundled script from fix-layout-shift The plugin directory accepts scripts only from Verified organizations. The skill now describes the harness (observer, throttling, CLS, outlines, side-by-side videos) and Claude writes it in the project instead of…",
-   "points": [],
-   "breaking": false,
-   "first_seen": "2026-12-17",
-   "relevant": true
-  },
-  {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/5feb47473c2b4f0b160c7d82f5361e0669e6864f",
    "source": "emil-skills",
    "group": "Skills and plugins",
@@ -369,20 +447,6 @@
    "summary": "Stop auto-loaded skills from replying with only a greeting (#64) The Initial Response block told Claude to reply with a canned line \"when first invoked without a specific question\". Claude loads most of these skills on its own mid-task, so it could print the…",
    "points": [],
    "breaking": false,
-   "first_seen": "2026-12-17",
-   "relevant": true
-  },
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/1251a9da920a3bb161f5210fa812c0d5e3405712",
-   "source": "emil-skills",
-   "group": "Skills and plugins",
-   "label": "emilkowalski/skills",
-   "title": "Prepare plugin for the Claude directory",
-   "url": "https://github.com/emilkowalski/skills/commit/1251a9da920a3bb161f5210fa812c0d5e3405712",
-   "date": "2026-12-09",
-   "summary": "Prepare plugin for the Claude directory Remove the empty .pl file the directory blocks as a script, and a stray note in fix-layout-shift. Add a version to plugin.json. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-   "points": [],
-   "breaking": true,
    "first_seen": "2026-12-17",
    "relevant": true
   },
@@ -455,24 +519,6 @@
    "relevant": true
   },
   {
-   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
-   "source": "claude-code",
-   "group": "Claude Code",
-   "label": "Claude Code releases",
-   "title": "v2.1.339",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
-   "date": "2026-12-07",
-   "summary": "What's changed Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy Added a…",
-   "points": [
-    "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry",
-    "Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit,…",
-    "Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the…"
-   ],
-   "breaking": false,
-   "first_seen": "2026-12-16",
-   "relevant": true
-  },
-  {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/c82f95bc9d46711013adb11f692bcd915f559ce0",
    "source": "anthropic-skills",
    "group": "Skills and plugins",
@@ -495,20 +541,6 @@
    "url": "https://github.com/figma/mcp-server-guide/commit/32148902b8b40873145127839ed5bd8df8d48e4f",
    "date": "2026-12-03",
    "summary": "skills: Update Figma and FigQuery skills to 2.2.257 (#142)",
-   "points": [],
-   "breaking": false,
-   "first_seen": "2026-12-17",
-   "relevant": true
-  },
-  {
-   "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/ab3170b44cc3a5b1c7a721bc3166537c48ca89e1",
-   "source": "figma-mcp",
-   "group": "MCP",
-   "label": "Figma MCP guide",
-   "title": "skills: Update Figma skills to 2.2.254 (#141)",
-   "url": "https://github.com/figma/mcp-server-guide/commit/ab3170b44cc3a5b1c7a721bc3166537c48ca89e1",
-   "date": "2026-12-02",
-   "summary": "skills: Update Figma skills to 2.2.254 (#141)",
    "points": [],
    "breaking": false,
    "first_seen": "2026-12-17",
@@ -637,20 +669,6 @@
    "breaking": false,
    "first_seen": "2026-12-16",
    "relevant": false
-  },
-  {
-   "id": "chrome-blog:https://developer.chrome.com/blog/mwg-technical-deep-dive?hl=en",
-   "source": "chrome-blog",
-   "group": "Web platform",
-   "label": "Chrome for Developers",
-   "title": "Local vector search for coding agents: From 507 MB to a 7-line loop",
-   "url": "https://developer.chrome.com/blog/mwg-technical-deep-dive?hl=en",
-   "date": "2026-11-12",
-   "summary": "How we shrunk Modern Web Guidance's local vector search to a 7-line loop while improving search accuracy.",
-   "points": [],
-   "breaking": false,
-   "first_seen": "2026-12-16",
-   "relevant": true
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
@@ -816,24 +834,6 @@
    "points": [],
    "breaking": false,
    "first_seen": "2026-12-17",
-   "relevant": true
-  },
-  {
-   "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.12.0",
-   "source": "chrome-devtools-mcp",
-   "group": "MCP",
-   "label": "Chrome DevTools MCP releases",
-   "title": "chrome-devtools-mcp: v1.12.0",
-   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.12.0",
-   "date": "2026-10-22",
-   "summary": "1.12.0 (2026-10-22) 🎉 Features add --maxNavigationSaved flag to configure retained navigation history ( #3018 ) ( a580d13 ) add Kimi Code plugin manifest ( #3029 ) ( cd00b64 ) Analyze heap snapshots without a browser connection ( #3156 ) ( 78c8320 ) config:…",
-   "points": [
-    "add --maxNavigationSaved flag to configure retained navigation history ( #3018 ) ( a580d13 )",
-    "add Kimi Code plugin manifest ( #3029 ) ( cd00b64 )",
-    "Analyze heap snapshots without a browser connection ( #3156 ) ( 78c8320 )"
-   ],
-   "breaking": false,
-   "first_seen": "2026-12-16",
    "relevant": true
   }
  ],
@@ -1011,7 +1011,7 @@
   {
    "kind": "update",
    "target": "Claude Code",
-   "title": "Claude Code 2.1.348 → 2.1.351",
+   "title": "Claude Code 2.1.351 → 2.1.352",
    "why": "Your installed version is behind the newest release. Run `claude update`, then read the release notes below for anything the guide should mention.",
    "evidence": [
     [
@@ -1019,13 +1019,25 @@
      "https://github.com/anthropics/claude-code/releases"
     ]
    ]
+  },
+  {
+   "kind": "update",
+   "target": "emilkowalski/skills",
+   "title": "3 new change(s) in emilkowalski/skills",
+   "why": "You use 21 skills from here. Refresh with `npx skills add emilkowalski/skills` and check the guide's purpose lines.",
+   "evidence": [
+    [
+     "Address Snyk findings in ui-research",
+     "https://github.com/emilkowalski/skills/commit/82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+    ]
+   ]
   }
  ],
- "toolkit_generated_at": "2026-12-17T10:09+05:30",
+ "toolkit_generated_at": "2026-12-18T00:11+05:30",
  "counts": {
   "items": 48,
-  "new_today": 14,
-  "advice": 1
+  "new_today": 6,
+  "advice": 2
  },
- "generated_at": "2026-12-17T17:46+05:30"
+ "generated_at": "2026-12-18T00:12+05:30"
 }
