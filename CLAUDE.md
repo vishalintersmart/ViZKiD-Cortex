@@ -6,7 +6,7 @@ Static site on GitHub Pages: https://vishalintersmart.github.io/ViZKiD-Cortex/ (
 
 | Path | What it is |
 |---|---|
-| `index.html`, `space3d.js`, `vendor/` | "Agent Web" dashboard. Reads `agents.json` and `status.json`. |
+| `index.html` | "Agent Web" dashboard. Reads `agents.json` and `status.json`. |
 | `toolkit-guide.html` | Toolkit Guide page. All content is rendered in the browser from `toolkit-data.json`. |
 | `toolkit-data.json` | Generated. Never edit by hand. |
 | `agents.json` | Agent roster. Agent 02 (`a2`) is updated by the generator. |
