@@ -1,6 +1,13 @@
 [
  {
   "date": "2026-12-18",
+  "at": "2026-12-18T01:03+05:30",
+  "status": "success",
+  "new_items": 6,
+  "advice": 0
+ },
+ {
+  "date": "2026-12-18",
   "at": "2026-12-18T01:02+05:30",
   "status": "success",
   "new_items": 6,
