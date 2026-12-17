@@ -304,6 +304,13 @@
      "curated": true
     },
     {
+     "name": "interrupt-ui",
+     "state": "Active",
+     "purpose": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore…",
+     "category": "Animation and motion",
+     "curated": false
+    },
+    {
      "name": "learn-taste",
      "state": "Active",
      "purpose": "Turns a session's design corrections into rules.",
@@ -344,6 +351,13 @@
      "purpose": "Strict review of motion code against a craft bar.",
      "category": "Animation and motion",
      "curated": true
+    },
+    {
+     "name": "ui-research",
+     "state": "Active",
+     "purpose": "Research a UI question before building — open the products, open-source components, and docs that solve it…",
+     "category": "Frontend and React",
+     "curated": false
     },
     {
      "name": "write-swift",
@@ -1170,7 +1184,7 @@
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-18T00:11+05:30",
+  "checked_at": "2026-12-18T01:02+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1224,7 +1238,7 @@
    }
   ],
   "claude_latest": "2.1.352",
-  "claude_local": "2.1.351",
+  "claude_local": "2.1.352",
   "winget": {
    "Node.js (current LTS)": true,
    "Git": true,
@@ -1290,6 +1304,15 @@
  },
  "changes": [
   {
+   "date": "2026-12-18",
+   "added": [
+    "interrupt-ui",
+    "ui-research"
+   ],
+   "removed": [],
+   "changed": []
+  },
+  {
    "date": "2026-12-16",
    "added": [],
    "removed": [
@@ -1314,11 +1337,14 @@
    ]
   }
  ],
- "uncurated": [],
+ "uncurated": [
+  "interrupt-ui",
+  "ui-research"
+ ],
  "counts": {
   "plugins": 6,
   "cloud": 8,
-  "skills": 82
+  "skills": 84
  },
- "generated_at": "2026-12-18T00:11+05:30"
+ "generated_at": "2026-12-18T01:02+05:30"
 }
