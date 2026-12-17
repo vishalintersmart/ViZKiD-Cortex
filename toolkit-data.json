@@ -1170,7 +1170,7 @@
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-17T10:09+05:30",
+  "checked_at": "2026-12-18T00:11+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1223,8 +1223,8 @@
     "status": "ok"
    }
   ],
-  "claude_latest": "2.1.351",
-  "claude_local": "2.1.348",
+  "claude_latest": "2.1.352",
+  "claude_local": "2.1.351",
   "winget": {
    "Node.js (current LTS)": true,
    "Git": true,
@@ -1320,5 +1320,5 @@
   "cloud": 8,
   "skills": 82
  },
- "generated_at": "2026-12-17T10:09+05:30"
+ "generated_at": "2026-12-18T00:11+05:30"
 }
