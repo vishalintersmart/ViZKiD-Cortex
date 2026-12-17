@@ -1,0 +1,72 @@
+[
+ {
+  "title": "Claude Code 2.1.351 → 2.1.352",
+  "kind": "update",
+  "target": "Claude Code",
+  "first_seen": "2026-12-18",
+  "status": "open"
+ },
+ {
+  "title": "3 new change(s) in emilkowalski/skills",
+  "kind": "update",
+  "target": "emilkowalski/skills",
+  "first_seen": "2026-12-18",
+  "status": "open"
+ },
+ {
+  "title": "Claude Code 2.1.348 → 2.1.349",
+  "kind": "update",
+  "target": "Claude Code",
+  "first_seen": "2026-12-17",
+  "status": "resolved",
+  "closed": "2026-12-17"
+ },
+ {
+  "title": "Claude Code 2.1.348 → 2.1.351",
+  "kind": "update",
+  "target": "Claude Code",
+  "first_seen": "2026-12-17",
+  "status": "resolved",
+  "closed": "2026-12-17"
+ },
+ {
+  "title": "Claude Code 2.1.293 → 2.1.348",
+  "kind": "update",
+  "target": "Claude Code",
+  "first_seen": "2026-12-16",
+  "status": "resolved",
+  "closed": "2026-12-16"
+ },
+ {
+  "title": "antigravity: Move MCP config to plugin root (#147)",
+  "kind": "review",
+  "target": "Antigravity",
+  "first_seen": "2026-12-16",
+  "status": "resolved",
+  "closed": "2026-12-17"
+ },
+ {
+  "title": "chrome-devtools-mcp: v1.16.0",
+  "kind": "review",
+  "target": "chrome-devtools (and -mobile)",
+  "first_seen": "2026-12-16",
+  "status": "resolved",
+  "closed": "2026-12-17"
+ },
+ {
+  "title": "1 new change(s) in vercel-labs/agent-skills",
+  "kind": "update",
+  "target": "vercel-labs/agent-skills",
+  "first_seen": "2026-12-16",
+  "status": "resolved",
+  "closed": "2026-12-17"
+ },
+ {
+  "title": "6 new change(s) in emilkowalski/skills",
+  "kind": "update",
+  "target": "emilkowalski/skills",
+  "first_seen": "2026-12-16",
+  "status": "resolved",
+  "closed": "2026-12-17"
+ }
+]

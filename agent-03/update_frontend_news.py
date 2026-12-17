@@ -16,6 +16,7 @@ BREAKING = re.compile(r"\b(deprecat\w*|removed?|breaking|renamed?|sunset\w*|no l
 NOISE = re.compile(r"^(merge|revert|chore|docs?|ci|test|style|build|bump)\b|readme|banner|badge|\bimages?\b|\bicons?\b|typo|lint|format|directory review|hidden characters|\bbump\b|\bcidr\b", re.I)
 GENERIC = {"design", "engineering", "prototype", "animate", "gestures", "brand", "github", "context7"}
 HOME = Path(os.environ.get("USERPROFILE") or Path.home())
+HISTORY = HERE / "advice-history.json"  # every piece of advice ever shown, and how it ended
 HANDLED = HERE / "handled.json"  # {"advice title": "date done"}: advice already acted on, never shown again
 
 
@@ -235,6 +236,24 @@ def update_agent(now, status, new=0, adv=0, error=None):
     AGENTS.write_text(json.dumps(ag, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def update_history(adv, now):
+    """Log each advice title once: open while it is shown, applied when you marked it handled, resolved when it stopped applying (for example you updated)."""
+    today, hist = now.strftime("%Y-%m-%d"), load(HISTORY, []) or []
+    handled, shown = load(HANDLED, {}) or {}, {a["title"] for a in adv}
+    known = {h["title"]: h for h in hist}
+    for a in adv:
+        if a["title"] not in known:
+            hist.append({"title": a["title"], "kind": a["kind"], "target": a["target"], "first_seen": today, "status": "open"})
+    for h in hist:
+        if h["status"] != "open":
+            continue
+        if h["title"] in handled:
+            h.update(status="applied", closed=handled[h["title"]])
+        elif h["title"] not in shown:
+            h.update(status="resolved", closed=today)
+    HISTORY.write_text(json.dumps(sorted(hist, key=lambda h: h["first_seen"], reverse=True)[:150], indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main():
     now = datetime.now(IST)
     src = load(HERE / "sources.json")
@@ -266,6 +285,8 @@ def main():
                 c.update({k: prev[k] for k in ("names", "total", "not_installed", "new") if k in prev}, status="stale")
     adv = advise(items, cats, tk, {"_feeds": src["feeds"]}, now, local_state()) if tk else []
 
+    if tk:
+        update_history(adv, now)
     out = {"sources": status, "items": items, "catalogs": cats, "advice": adv, "toolkit_generated_at": tk.get("generated_at"),
            "counts": {"items": len(items), "new_today": new_today, "advice": len(adv)}}
     stable = lambda d: json.dumps({k: v for k, v in d.items() if k != "generated_at"}, sort_keys=True)

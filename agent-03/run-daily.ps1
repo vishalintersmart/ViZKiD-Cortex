@@ -9,7 +9,7 @@ try {
     git pull --rebase --autostash origin main
     python -I (Join-Path $PSScriptRoot 'update_frontend_news.py')
     $generatorFailed = ($LASTEXITCODE -ne 0)
-    git add news-data.json agents.json agent-03/runs.json
+    git add news-data.json agents.json agent-03/runs.json agent-03/advice-history.json
     if (git status --porcelain) {
         $stamp = (Get-Date).ToString('yyyy-MM-dd')
         git commit -m "Agent 03: frontend AI news ($stamp)"
