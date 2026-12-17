@@ -1,151 +1,266 @@
 {
- "_about": "Official sources only. type: atom or rss feed. ai_only: keep only items whose TITLE mentions AI, agents, MCP or Claude (for general web feeds). commits: repo commit feeds, with housekeeping commits (merges, README, images, chores) dropped. always / uses: the item counts as relevant when it is Claude Code itself, or when something in the toolkit contains the word in `uses`. toolkit_source: matches a skills source in toolkit-data.json so new commits become an update advice. New entries in anthropics/claude-plugins-official are caught by the catalogs list, not by its commit feed.",
- "feeds": [
-  {
-   "id": "claude-code",
-   "label": "Claude Code releases",
-   "url": "https://github.com/anthropics/claude-code/releases.atom",
-   "group": "Claude Code",
-   "limit": 12,
-   "always": true
-  },
-  {
-   "id": "mcp-spec",
-   "label": "Model Context Protocol releases",
-   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom",
-   "group": "MCP",
-   "limit": 6,
-   "uses": "mcp"
-  },
-  {
-   "id": "chrome-devtools-mcp",
-   "label": "Chrome DevTools MCP releases",
-   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases.atom",
-   "group": "MCP",
-   "limit": 5,
-   "uses": "chrome-devtools"
-  },
-  {
-   "id": "playwright-mcp",
-   "label": "Playwright MCP releases",
-   "url": "https://github.com/microsoft/playwright-mcp/releases.atom",
-   "group": "MCP",
-   "limit": 5,
-   "uses": "playwright"
-  },
-  {
-   "id": "figma-mcp",
-   "commits": true,
-   "label": "Figma MCP guide",
-   "url": "https://github.com/figma/mcp-server-guide/commits/main.atom",
-   "group": "MCP",
-   "limit": 5,
-   "uses": "figma"
-  },
-  {
-   "id": "anthropic-skills",
-   "commits": true,
-   "label": "anthropics/skills",
-   "url": "https://github.com/anthropics/skills/commits/main.atom",
-   "group": "Skills and plugins",
-   "limit": 8,
-   "uses": "anthropic"
-  },
-  {
-   "id": "vercel-skills",
-   "commits": true,
-   "label": "vercel-labs/agent-skills",
-   "url": "https://github.com/vercel-labs/agent-skills/commits/main.atom",
-   "group": "Skills and plugins",
-   "limit": 6,
-   "toolkit_source": "vercel-labs/agent-skills",
-   "uses": "vercel-labs/agent-skills"
-  },
-  {
-   "id": "emil-skills",
-   "commits": true,
-   "label": "emilkowalski/skills",
-   "url": "https://github.com/emilkowalski/skills/commits/main.atom",
-   "group": "Skills and plugins",
-   "limit": 6,
-   "toolkit_source": "emilkowalski/skills",
-   "uses": "emilkowalski/skills"
-  },
-  {
-   "id": "chrome-blog",
-   "label": "Chrome for Developers",
-   "url": "https://developer.chrome.com/static/blog/feed.xml",
-   "group": "Web platform",
-   "ai_only": true,
-   "limit": 8
-  },
-  {
-   "id": "webdev",
-   "label": "web.dev",
-   "url": "https://web.dev/static/blog/feed.xml",
-   "group": "Web platform",
-   "ai_only": true,
-   "limit": 8
-  },
-  {
-   "id": "mdn-blog",
-   "label": "MDN blog",
-   "url": "https://developer.mozilla.org/en-US/blog/rss.xml",
-   "group": "Web platform",
-   "ai_only": true,
-   "limit": 8
-  },
-  {
-   "id": "react-blog",
-   "label": "React blog",
-   "url": "https://react.dev/rss.xml",
-   "group": "Frameworks",
-   "ai_only": true,
-   "limit": 8
-  },
-  {
-   "id": "nextjs-blog",
-   "label": "Next.js blog",
-   "url": "https://nextjs.org/feed.xml",
-   "group": "Frameworks",
-   "ai_only": true,
-   "limit": 8
-  },
-  {
-   "id": "tailwind-blog",
-   "label": "Tailwind CSS",
-   "url": "https://tailwindcss.com/feeds/feed.xml",
-   "group": "Frameworks",
-   "ai_only": true,
-   "limit": 8
-  },
-  {
-   "id": "shadcn",
-   "label": "shadcn/ui releases",
-   "url": "https://github.com/shadcn-ui/ui/releases.atom",
-   "group": "Frameworks",
-   "ai_only": true,
-   "limit": 8
-  }
- ],
- "catalogs": [
-  {
-   "label": "Official Anthropic skills",
-   "repo": "anthropics/skills",
-   "path": "skills",
-   "official": true
-  },
-  {
-   "label": "Official Anthropic plugins",
-   "repo": "anthropics/claude-plugins-official",
-   "path": "plugins",
-   "official": true
-  },
-  {
-   "label": "Vercel agent skills",
-   "repo": "vercel-labs/agent-skills",
-   "path": "skills",
-   "official": false
-  }
- ]
+  "_about": "Official sources only. type: atom or rss feed. ai_only: keep only items whose TITLE mentions AI, agents, MCP or Claude (for general web feeds). commits: repo commit feeds, with housekeeping commits (merges, README, images, chores) dropped. always / uses: the item counts as relevant when it is Claude Code itself, or when something in the toolkit contains the word in `uses`. toolkit_source: matches a skills source in toolkit-data.json so new commits become an update advice. New entries in anthropics/claude-plugins-official are caught by the catalogs list, not by its commit feed.",
+  "feeds": [
+    {
+      "id": "claude-code",
+      "label": "Claude Code releases",
+      "url": "https://github.com/anthropics/claude-code/releases.atom",
+      "group": "Claude Code",
+      "limit": 12,
+      "always": true
+    },
+    {
+      "id": "mcp-spec",
+      "label": "Model Context Protocol releases",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom",
+      "group": "MCP",
+      "limit": 6,
+      "uses": "mcp"
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "label": "Chrome DevTools MCP releases",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases.atom",
+      "group": "MCP",
+      "limit": 5,
+      "uses": "chrome-devtools"
+    },
+    {
+      "id": "playwright-mcp",
+      "label": "Playwright MCP releases",
+      "url": "https://github.com/microsoft/playwright-mcp/releases.atom",
+      "group": "MCP",
+      "limit": 5,
+      "uses": "playwright"
+    },
+    {
+      "id": "figma-mcp",
+      "commits": true,
+      "label": "Figma MCP guide",
+      "url": "https://github.com/figma/mcp-server-guide/commits/main.atom",
+      "group": "MCP",
+      "limit": 5,
+      "uses": "figma"
+    },
+    {
+      "id": "anthropic-skills",
+      "commits": true,
+      "label": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/commits/main.atom",
+      "group": "Skills and plugins",
+      "limit": 8,
+      "uses": "anthropic"
+    },
+    {
+      "id": "vercel-skills",
+      "commits": true,
+      "label": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills/commits/main.atom",
+      "group": "Skills and plugins",
+      "limit": 6,
+      "toolkit_source": "vercel-labs/agent-skills",
+      "uses": "vercel-labs/agent-skills"
+    },
+    {
+      "id": "emil-skills",
+      "commits": true,
+      "label": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills/commits/main.atom",
+      "group": "Skills and plugins",
+      "limit": 6,
+      "toolkit_source": "emilkowalski/skills",
+      "uses": "emilkowalski/skills"
+    },
+    {
+      "id": "chrome-blog",
+      "label": "Chrome for Developers",
+      "url": "https://developer.chrome.com/static/blog/feed.xml",
+      "group": "Web platform",
+      "ai_only": true,
+      "limit": 8
+    },
+    {
+      "id": "webdev",
+      "label": "web.dev",
+      "url": "https://web.dev/static/blog/feed.xml",
+      "group": "Web platform",
+      "ai_only": true,
+      "limit": 8
+    },
+    {
+      "id": "mdn-blog",
+      "label": "MDN blog",
+      "url": "https://developer.mozilla.org/en-US/blog/rss.xml",
+      "group": "Web platform",
+      "ai_only": true,
+      "limit": 8
+    },
+    {
+      "id": "react-blog",
+      "label": "React blog",
+      "url": "https://react.dev/rss.xml",
+      "group": "Frameworks",
+      "ai_only": true,
+      "limit": 8
+    },
+    {
+      "id": "nextjs-blog",
+      "label": "Next.js blog",
+      "url": "https://nextjs.org/feed.xml",
+      "group": "Frameworks",
+      "ai_only": true,
+      "limit": 8
+    },
+    {
+      "id": "tailwind-blog",
+      "label": "Tailwind CSS",
+      "url": "https://tailwindcss.com/feeds/feed.xml",
+      "group": "Frameworks",
+      "ai_only": true,
+      "limit": 8
+    },
+    {
+      "id": "shadcn",
+      "label": "shadcn/ui releases",
+      "url": "https://github.com/shadcn-ui/ui/releases.atom",
+      "group": "Frameworks",
+      "ai_only": true,
+      "limit": 8
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript blog",
+      "url": "https://devblogs.microsoft.com/typescript/feed/",
+      "group": "Languages and runtimes",
+      "limit": 5
+    },
+    {
+      "id": "node-blog",
+      "label": "Node.js blog",
+      "url": "https://nodejs.org/en/feed/blog.xml",
+      "group": "Languages and runtimes",
+      "limit": 5,
+      "uses": "node",
+      "exclude": "alpha|beta|nightly|canary|insiders|\\brc\\b|-rc"
+    },
+    {
+      "id": "bun",
+      "label": "Bun releases",
+      "url": "https://github.com/oven-sh/bun/releases.atom",
+      "group": "Languages and runtimes",
+      "limit": 4,
+      "uses": "bun",
+      "exclude": "alpha|beta|nightly|canary|insiders|\\brc\\b|-rc"
+    },
+    {
+      "id": "vite",
+      "label": "Vite releases",
+      "url": "https://github.com/vitejs/vite/releases.atom",
+      "group": "Frameworks",
+      "limit": 4,
+      "exclude": "alpha|beta|nightly|canary|insiders|\\brc\\b|-rc"
+    },
+    {
+      "id": "astro",
+      "label": "Astro blog",
+      "url": "https://astro.build/rss.xml",
+      "group": "Frameworks",
+      "limit": 4
+    },
+    {
+      "id": "svelte",
+      "label": "Svelte blog",
+      "url": "https://svelte.dev/blog/rss.xml",
+      "group": "Frameworks",
+      "limit": 3
+    },
+    {
+      "id": "angular",
+      "label": "Angular blog",
+      "url": "https://blog.angular.dev/feed",
+      "group": "Frameworks",
+      "limit": 3
+    },
+    {
+      "id": "vitest",
+      "label": "Vitest releases",
+      "url": "https://github.com/vitest-dev/vitest/releases.atom",
+      "group": "Frameworks",
+      "limit": 3,
+      "exclude": "alpha|beta|nightly|canary|insiders|\\brc\\b|-rc"
+    },
+    {
+      "id": "playwright",
+      "label": "Playwright releases",
+      "url": "https://github.com/microsoft/playwright/releases.atom",
+      "group": "Frameworks",
+      "limit": 3,
+      "uses": "playwright",
+      "exclude": "alpha|beta|nightly|canary|insiders|\\brc\\b|-rc"
+    },
+    {
+      "id": "webkit",
+      "label": "WebKit blog",
+      "url": "https://webkit.org/feed/",
+      "group": "Web platform",
+      "limit": 4
+    },
+    {
+      "id": "moz-hacks",
+      "label": "Mozilla Hacks",
+      "url": "https://hacks.mozilla.org/feed/",
+      "group": "Web platform",
+      "limit": 3
+    },
+    {
+      "id": "gh-changelog",
+      "label": "GitHub changelog",
+      "url": "https://github.blog/changelog/feed/",
+      "group": "Platforms",
+      "limit": 6
+    },
+    {
+      "id": "vercel",
+      "label": "Vercel changelog",
+      "url": "https://vercel.com/atom",
+      "group": "Platforms",
+      "limit": 5
+    },
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare blog",
+      "url": "https://blog.cloudflare.com/rss/",
+      "group": "Platforms",
+      "limit": 4
+    },
+    {
+      "id": "vscode-rel",
+      "label": "VS Code releases",
+      "url": "https://github.com/microsoft/vscode/releases.atom",
+      "group": "Platforms",
+      "limit": 3,
+      "uses": "visual studio code",
+      "exclude": "alpha|beta|nightly|canary|insiders|\\brc\\b|-rc"
+    }
+  ],
+  "catalogs": [
+    {
+      "label": "Official Anthropic skills",
+      "repo": "anthropics/skills",
+      "path": "skills",
+      "official": true
+    },
+    {
+      "label": "Official Anthropic plugins",
+      "repo": "anthropics/claude-plugins-official",
+      "path": "plugins",
+      "official": true
+    },
+    {
+      "label": "Vercel agent skills",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills",
+      "official": false
+    }
+  ]
 }

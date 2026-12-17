@@ -12,7 +12,8 @@ TOOLKIT, CURATED = ROOT / "toolkit-data.json", ROOT / "agent-02" / "curated.json
 IST = timezone(timedelta(hours=5, minutes=30))
 KEEP_DAYS, MAX_ITEMS = 60, 250
 AI = re.compile(r"\b(ai|llms?|agents?|agentic|mcp|claude|gemini|copilot|skills?|prompt|model context)\b", re.I)
-BREAKING = re.compile(r"\b(deprecat\w*|removed?|breaking|renamed?|sunset\w*|no longer|end of life|migrat\w*)\b", re.I)
+BREAKING = re.compile(r"\b(deprecat\w*|breaking|no longer|end[- ]of[- ]life|sunset\w*|will be removed|removed? support|dropped? support|migrat\w*)\b", re.I)
+SECURITY = re.compile(r"\b(security|vulnerabilit\w*|CVE-\d+|exploit\w*|critical)\b", re.I)
 NOISE = re.compile(r"^(merge|revert|chore|docs?|ci|test|style|build|bump)\b|readme|banner|badge|\bimages?\b|\bicons?\b|typo|lint|format|directory review|hidden characters|\bbump\b|\bcidr\b", re.I)
 GENERIC = {"design", "engineering", "prototype", "animate", "gestures", "brand", "github", "context7"}
 HOME = Path(os.environ.get("USERPROFILE") or Path.home())
@@ -100,11 +101,16 @@ def collect_feeds(feeds, now):
                 text = f"{title} {clean(body, 600)}"
                 if f.get("ai_only") and not AI.search(clean(title)):
                     continue
+                if f.get("exclude") and re.search(f["exclude"], clean(title), re.I):  # pre-releases and nightlies
+                    continue
+                if d.date() > now.date() + timedelta(days=1):  # some feeds date items in the future
+                    continue
                 if f.get("commits") and NOISE.search(clean(title)):
                     continue
                 got.append({"id": f"{f['id']}:{url or title}", "source": f["id"], "group": f["group"], "label": f["label"],
                             "title": clean(title, 140), "url": url, "date": d.strftime("%Y-%m-%d"),
-                            "summary": clean(body), "points": points(body), "breaking": bool(BREAKING.search(text))})
+                            "summary": clean(body), "points": points(body), "breaking": bool(BREAKING.search(text)),
+                            "security": bool(SECURITY.search(clean(title)))})
             got.sort(key=lambda x: x["date"], reverse=True)
             items += got[: f.get("limit", 8)]
             status.append({"id": f["id"], "label": f["label"], "status": "ok", "count": len(got)})
@@ -114,7 +120,8 @@ def collect_feeds(feeds, now):
 
 
 def relevance(items, feeds, tk):
-    """Mark each item relevant when it is Claude Code, comes from something you use, or names something in your toolkit."""
+    """Score each item: 3 Claude Code itself, 2 a source you use or a title naming something you have, 1 only the body names it.
+    relevant = score >= 2, and `why` says which rule fired so the page can show it."""
     norm = lambda t: re.sub(r"[-_/]+", " ", t.lower()).strip()
     names = set()
     for p in tk.get("plugins", []):
@@ -123,19 +130,31 @@ def relevance(items, feeds, tk):
         names.add(c["name"])
     for m in tk.get("mcp", []):
         names.add(m["name"])
+    for d in tk.get("dependencies", []):
+        if d.get("installed"):
+            names.add(d["name"])
     for g in tk.get("skills", []):
         names.add(g["source"])
         names |= {x["name"] for x in g["skills"]}
     parts = {norm(x) for n in names for x in re.split(r",| \(| and ", n) if len(x.strip()) >= 4 and x.strip().lower() not in GENERIC}
     parts -= {"no recorded source"}
-    parts |= {"claude", "mcp", "agent skills"}
     rx = re.compile(r"\b(" + "|".join(re.escape(p) for p in sorted(parts, key=len, reverse=True)) + r")\b") if parts else None
     fmap = {f["id"]: f for f in feeds}
     for i in items:
-        f = fmap.get(i["source"], {})
-        uses = f.get("uses")
-        i["relevant"] = bool(f.get("always") or (uses and any(norm(uses) in norm(n) for n in names))
-                             or (rx and rx.search(norm(f"{i['title']} {i['summary']}"))))
+        f, uses = fmap.get(i["source"], {}), fmap.get(i["source"], {}).get("uses")
+        title, body = norm(i["title"]), norm(i["summary"])
+        score, why = 0, ""
+        if f.get("always"):
+            score, why = 3, "Claude Code"
+        elif uses and any(norm(uses) in norm(n) for n in names):
+            score, why = 2, f"you use {uses}"
+        elif re.search(r"\bclaude\b|\bmcp\b", title):
+            score, why = 2, "Claude / MCP"
+        elif rx and (m := rx.search(title)):
+            score, why = 2, f"names {m.group(1)}"
+        elif rx and (m := rx.search(body)):
+            score, why = 1, f"mentions {m.group(1)}"
+        i["relevant"], i["why"] = score >= 2, why
 
 
 def collect_catalogs(cats, installed, old):
@@ -187,6 +206,11 @@ def advise(items, cats, tk, cur, now, here=None):
                 why="A recent notice mentions a removal, rename or deprecation near something the guide covers. It may not affect the guide; read it and check the wording.",
                 evidence=[[it["label"], it["url"]]])
 
+    for it in items:  # a security fix in something you use is worth a push notification
+        if it.get("security") and it.get("relevant") and (now.date() - datetime.strptime(it["date"], "%Y-%m-%d").date()).days <= 7:
+            add(kind="update", target=it["why"].replace("you use ", "") or it["label"], title=f"Security: {it['title']}",
+                why="A security fix was announced for something you use. Update it, then read the notice for anything the guide should mention.",
+                evidence=[[it["label"], it["url"]]])
     installed_src = {g["source"]: g for g in tk.get("skills", [])}
     for sid, g in {f["toolkit_source"]: f for f in cur.get("_feeds", []) if f.get("toolkit_source")}.items():
         recent = [i for i in items if i["source"] == g["id"] and (now.date() - datetime.strptime(i["date"], "%Y-%m-%d").date()).days <= 7]

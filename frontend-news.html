@@ -174,6 +174,8 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
   .qb { background: none; border: 1px solid rgba(0,240,255,.5); color: #7cf6ff; width: 24px; height: 24px; padding: 0; cursor: pointer; font-size: 10px; line-height: 1; }
   .qb:hover { background: rgba(0,240,255,.15); }
   .qcur { outline: 2px solid #fcee0a; outline-offset: -2px; }
+.item.read{opacity:.62}.item.pin{border-color:var(--yellow);box-shadow:0 0 14px rgba(252,238,10,.18)}.item .why{color:var(--cyan)}
+.tbar{display:flex;gap:6px;margin-top:10px}.tb{font:11px var(--mono);letter-spacing:.06em;padding:2px 9px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer}.tb:hover{color:var(--text);border-color:var(--cyan)}
 </style>
 <style>
 .item{padding:12px 16px}.item a{font:600 14px var(--sans);color:var(--text);text-decoration:none}.item a:hover{color:var(--cyan);text-decoration:underline}
@@ -224,7 +226,7 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
       <p class="empty" id="histE">no history yet</p></section>
 
     <section id="news"><div class="sec-head"><div class="st"><em>04</em>Latest updates</div>
-      <div class="cap">Grouped by day, newest first. "My toolkit" shows only items about Claude Code or something you have installed. Official sources only. Repo commits are filtered to real changes (merges, README, image and version-bump commits are hidden), and general web blogs appear only when the title is about AI.</div></div>
+      <div class="cap">Grouped by day, newest first. "My toolkit" shows only items about Claude Code or something you have installed; the small label under each title says why. Triage with the keyboard: j and k move, x dismisses, p pins, u marks unread, o opens (kept in this browser). Official sources only. Repo commits are filtered to real changes (merges, README, image and version-bump commits are hidden), and general web blogs appear only when the title is about AI.</div></div>
       <div class="flt" id="flt"></div><ul class="list" id="items"></ul><p class="empty" id="itemsE">no updates match</p></section>
 
     <section id="catalogs"><div class="sec-head"><div class="st"><em>05</em>Official catalogs</div>
@@ -243,7 +245,11 @@ document.getElementById("nav").innerHTML=NAV.map(function(n,i){return '<a href="
 var KIND={update:["update","k"],review:["check","dup"],outdated:["outdated","rd"],add:["add","on"],replace:["replace","pk"],remove:["remove","rd"]};
 var group="All",query="",D=null;
 var link=function(e){return '<a href="'+esc(e[1])+'" target="_blank" rel="noopener">'+esc(e[0])+'</a>'};
-var mine=true;
+var mine=false,mode="",curId=null;
+var TRI={};try{TRI=JSON.parse(localStorage.getItem("vk-triage"))||{}}catch(e){}  // per item: r read, p pinned, x dismissed (kept in this browser only)
+var saveTri=function(){try{localStorage.setItem("vk-triage",JSON.stringify(TRI))}catch(e){}};
+var tri=function(id){return TRI[id]||{}};
+var setTri=function(id,k,v){var t=TRI[id]||(TRI[id]={});if(v)t[k]=1;else delete t[k];if(!Object.keys(t).length)delete TRI[id];saveTri()};
 var dayLabel=function(d){var t=new Date(),iso=function(x){return x.toLocaleDateString("en-CA")},y=new Date(t.getTime()-864e5);return d===iso(t)?"Today":d===iso(y)?"Yesterday":d};
 var qi=-1,ql=[];
 function qGo(d){if(!ql.length)return;if(ql[qi])ql[qi].classList.remove("qcur");qi=(qi+d+ql.length)%ql.length;var e=ql[qi];e.classList.add("qcur");e.scrollIntoView({block:"center",behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});qShow()}
@@ -267,14 +273,24 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   if(on&&ql.length){qi=0;ql[0].classList.add("qcur");var r=ql[0].getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)ql[0].scrollIntoView({block:"center",behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")})}
   if(on)qShow()}
 function items(){
-  var l=D.items.filter(function(i){return (!mine||i.relevant)&&(group==="All"||i.group===group)&&(!query||(i.title+" "+i.summary+" "+i.label).toLowerCase().indexOf(query)>-1)}).slice(0,80);
-  var html="",day="";
+  var q=function(i){return !query||(i.title+" "+i.summary+" "+i.label).toLowerCase().indexOf(query)>-1};
+  var l=D.items.map(function(i,n){return [i,n]}).filter(function(x){var i=x[0],t=tri(i.id);
+    if(mode==="dismissed"?!t.x:t.x)return false;
+    if(mode==="pinned"&&!t.p)return false;
+    if(mode==="unread"&&t.r)return false;
+    return (!mine||i.relevant)&&(group==="All"||i.group===group)&&q(i)});
+  l.sort(function(a,b){return a[0].date<b[0].date?1:a[0].date>b[0].date?-1:((b[0].security||0)-(a[0].security||0))||(b[0].relevant-a[0].relevant)||(a[1]-b[1])});  // newest day first; security, then your toolkit, first within a day
+  l=l.slice(0,80).map(function(x){return x[0]});
+  var today=new Date().toLocaleDateString("en-CA"),html="",day="";
   l.forEach(function(i){
+    var t=tri(i.id);
     if(i.date!==day){day=i.date;html+='<li class="day"><h3>'+esc(dayLabel(day))+(dayLabel(day)===day?"":' <small>'+esc(day)+'</small>')+'</h3></li>'}
     var pts=i.points&&i.points.length?'<ul class="pts">'+i.points.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+"</ul>":(i.summary&&i.summary!==i.title?"<p>"+esc(i.summary)+"</p>":"");
-    html+='<li class="card item"><div class="m">'+esc(i.label)+(i.breaking?' · <span class="pill dup">may affect you</span>':"")+'</div><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a>'+pts+'</li>'});
+    html+='<li class="card item'+(t.r?" read":"")+(t.p?" pin":"")+'" data-id="'+esc(i.id)+'"><div class="m">'+esc(i.label)+(i.why?' · <span class="why">'+esc(i.why)+'</span>':"")+(i.security?' · <span class="pill rd">security</span>':"")+(i.breaking&&i.relevant?' · <span class="pill dup">may affect you</span>':"")+(!t.r&&i.first_seen===today?' · <span class="pill on">new</span>':"")+'</div><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a>'+pts+
+      '<div class="tbar"><button type="button" class="tb" data-t="p">'+(t.p?"Unpin":"Pin")+'</button><button type="button" class="tb" data-t="x">'+(t.x?"Restore":"Dismiss")+'</button><button type="button" class="tb" data-t="r">'+(t.r?"Mark unread":"Mark read")+'</button></div></li>'});
   document.getElementById("items").innerHTML=html;
   document.getElementById("itemsE").style.display=l.length?"none":"block";
+  var c=curId&&document.querySelector('#items .item[data-id="'+(window.CSS&&CSS.escape?CSS.escape(curId):curId)+'"]');if(c)c.classList.add("qcur");
   qFeedback(l.length,document.querySelectorAll("#items .item"),!!query);
 }
 function prompt(d){
@@ -296,10 +312,34 @@ function render(d){
     return '<li class="card item"><div class="m"><span class="pill '+k[1]+'">'+esc(k[0])+'</span> '+esc(a.target)+'</div><b>'+esc(a.title)+'</b><p>'+esc(a.why)+'</p><div class="ev">'+a.evidence.map(link).join("")+'</div><button type="button" class="cp" data-ap="'+ix+'">Copy prompt</button></li>'}).join("");
   document.getElementById("advE").style.display=d.advice.length?"none":"block";
   var groups=["All"].concat(d.items.map(function(i){return i.group}).filter(function(g,i,a){return a.indexOf(g)===i}));
-  var f=document.getElementById("flt"),nm=d.items.filter(function(i){return i.relevant}).length;
-  var draw=function(){f.innerHTML='<button type="button" data-m="1" aria-pressed="'+mine+'">My toolkit ('+nm+')</button><button type="button" data-m="0" aria-pressed="'+!mine+'">Everything ('+d.items.length+')</button><span style="width:14px"></span>'+groups.map(function(g){return '<button type="button" aria-pressed="'+(g===group)+'">'+esc(g)+'</button>'}).join("")};
+  var f=document.getElementById("flt");
+  var cnt=function(fn){return D.items.filter(fn).length};
+  var draw=function(){
+    var nm=cnt(function(i){return i.relevant&&!tri(i.id).x}),nu=cnt(function(i){var t=tri(i.id);return !t.r&&!t.x}),np=cnt(function(i){var t=tri(i.id);return t.p&&!t.x}),nx=cnt(function(i){return tri(i.id).x});
+    var btn=function(on,attr,text){return '<button type="button" '+attr+' aria-pressed="'+on+'">'+text+'</button>'};
+    f.innerHTML=btn(mine,'data-m="1"','My toolkit ('+nm+')')+btn(!mine,'data-m="0"','Everything ('+cnt(function(i){return !tri(i.id).x})+')')+'<span style="width:14px"></span>'+
+      btn(mode==="unread",'data-o="unread"','Unread ('+nu+')')+btn(mode==="pinned",'data-o="pinned"','Pinned ('+np+')')+btn(mode==="dismissed",'data-o="dismissed"','Dismissed ('+nx+')')+'<span style="width:14px"></span>'+
+      groups.map(function(g){return btn(g===group,'data-g="'+esc(g)+'"',esc(g)+(g==="All"?"":" ("+cnt(function(i){return i.group===g&&!tri(i.id).x})+")"))}).join("")};
   draw();
-  f.onclick=function(e){var b=e.target;if(b.tagName!=="BUTTON")return;if(b.dataset.m)mine=b.dataset.m==="1";else group=b.textContent;draw();items()};
+  f.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.m)mine=b.dataset.m==="1";else if(b.dataset.o)mode=mode===b.dataset.o?"":b.dataset.o;else group=b.dataset.g;draw();items()};
+  var act=function(id,k){var t=tri(id);if(k==="x"){setTri(id,"x",!t.x);if(!t.x)setTri(id,"r",true)}else if(k==="p")setTri(id,"p",!t.p);else if(k==="r")setTri(id,"r",!t.r);draw();items()};
+  var list=document.getElementById("items");
+  list.addEventListener("click",function(e){var li=e.target.closest(".item");if(!li)return;var id=li.dataset.id,b=e.target.closest(".tb");
+    if(b){curId=id;act(id,b.dataset.t);return}
+    if(e.target.closest("a")&&!tri(id).r){setTri(id,"r",true);li.classList.add("read");draw()}});
+  // keyboard triage while no search is active: j/k move, x dismiss, p pin, u unread, o open
+  document.addEventListener("keydown",function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName)||t.isContentEditable))return;
+    if(document.querySelector("#vkp.on,#vkh.on"))return;var qn=document.getElementById("qn");if(qn&&qn.style.display==="flex")return;
+    var k=e.key,els=[].slice.call(list.querySelectorAll(".item"));if(!els.length||"jkxpuo".indexOf(k)<0||k.length!==1)return;
+    var at=els.findIndex(function(x){return x.dataset.id===curId});
+    if(k==="j"||k==="k"){e.preventDefault();at=k==="j"?Math.min(els.length-1,at+1):Math.max(0,at<0?0:at-1);
+      els.forEach(function(x){x.classList.remove("qcur")});curId=els[at].dataset.id;els[at].classList.add("qcur");
+      els[at].scrollIntoView({block:"center",behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});return}
+    if(at<0)return;e.preventDefault();
+    if(k==="o"){var a=els[at].querySelector("a");if(a)a.click();return}
+    var nxt=els[at+1]||els[at-1];if(k==="x"&&nxt)curId=nxt.dataset.id;act(els[at].dataset.id,k==="u"?"r":k);
+  });
   items();
   document.getElementById("cats").innerHTML=d.catalogs.map(function(c){
     if(!c.names)return '<p>'+esc(c.label)+': unreachable</p>';

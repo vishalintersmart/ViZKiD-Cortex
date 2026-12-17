@@ -89,9 +89,243 @@
    "label": "shadcn/ui releases",
    "status": "ok",
    "count": 0
+  },
+  {
+   "id": "typescript",
+   "label": "TypeScript blog",
+   "status": "ok",
+   "count": 10
+  },
+  {
+   "id": "node-blog",
+   "label": "Node.js blog",
+   "status": "ok",
+   "count": 1079
+  },
+  {
+   "id": "bun",
+   "label": "Bun releases",
+   "status": "ok",
+   "count": 10
+  },
+  {
+   "id": "vite",
+   "label": "Vite releases",
+   "status": "ok",
+   "count": 8
+  },
+  {
+   "id": "astro",
+   "label": "Astro blog",
+   "status": "ok",
+   "count": 193
+  },
+  {
+   "id": "svelte",
+   "label": "Svelte blog",
+   "status": "ok",
+   "count": 109
+  },
+  {
+   "id": "angular",
+   "label": "Angular blog",
+   "status": "ok",
+   "count": 10
+  },
+  {
+   "id": "vitest",
+   "label": "Vitest releases",
+   "status": "ok",
+   "count": 6
+  },
+  {
+   "id": "playwright",
+   "label": "Playwright releases",
+   "status": "ok",
+   "count": 10
+  },
+  {
+   "id": "webkit",
+   "label": "WebKit blog",
+   "status": "ok",
+   "count": 10
+  },
+  {
+   "id": "moz-hacks",
+   "label": "Mozilla Hacks",
+   "status": "ok",
+   "count": 20
+  },
+  {
+   "id": "gh-changelog",
+   "label": "GitHub changelog",
+   "status": "ok",
+   "count": 10
+  },
+  {
+   "id": "vercel",
+   "label": "Vercel changelog",
+   "status": "ok",
+   "count": 100
+  },
+  {
+   "id": "cloudflare",
+   "label": "Cloudflare blog",
+   "status": "ok",
+   "count": 20
+  },
+  {
+   "id": "vscode-rel",
+   "label": "VS Code releases",
+   "status": "ok",
+   "count": 10
   }
  ],
  "items": [
+  {
+   "id": "webkit:https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
+   "source": "webkit",
+   "group": "Web platform",
+   "label": "WebKit blog",
+   "title": "Threaded Animations in Safari 27.3",
+   "url": "https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
+   "date": "2026-12-17",
+   "summary": "Safari 27.3 changes how WebKit runs CSS Animations, CSS Transitions and the Web Animations API.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Audited ZDR is now live on AI Gateway",
+   "url": "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+   "date": "2026-12-17",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "node-blog:https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+   "source": "node-blog",
+   "group": "Languages and runtimes",
+   "label": "Node.js blog",
+   "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+   "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+   "date": "2026-12-17",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": true,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use node"
+  },
+  {
+   "id": "node-blog:https://nodejs.org/en/blog/release/v26.15.1",
+   "source": "node-blog",
+   "group": "Languages and runtimes",
+   "label": "Node.js blog",
+   "title": "Node.js 26.15.1 (LTS)",
+   "url": "https://nodejs.org/en/blog/release/v26.15.1",
+   "date": "2026-12-17",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use node"
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "Customize GitHub Copilot in the cloud with dotfiles",
+   "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+   "date": "2026-12-17",
+   "summary": "You can now bring your personal skills, custom agents, and custom instructions into Copilot in the cloud by pushing them to your dotfiles repository. Your customizations follow you across cloud sessi… The post Customize GitHub Copilot in the cloud with…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "Secret risk assessments now show enterprise public leaks",
+   "url": "https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/",
+   "date": "2026-12-17",
+   "summary": "You can now see how many secrets GitHub public monitoring has attributed to your enterprise in a secret risk assessment, even if your enterprise doesn't have GitHub Secret Protection. This feature is… The post Secret risk assessments now show enterprise…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "Rerun checks and manage reviews from pull request Overview",
+   "url": "https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/",
+   "date": "2026-12-17",
+   "summary": "You can now rerun failed checks and manage reviews more easily from the new pull request Overview page. The post Rerun checks and manage reviews from pull request Overview appeared first on The GitHub Blog .",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "GitHub Code Quality checks billing before you enable it",
+   "url": "https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
+   "date": "2026-12-17",
+   "summary": "On GitHub Team and GitHub Enterprise Cloud, you now need billing set up for your organization or enterprise to enable GitHub Code Quality on private or internal repositories. This check leaves existi… The post GitHub Code Quality checks billing before you…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "GitHub Copilot is now generally available in Xcode",
+   "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+   "date": "2026-12-17",
+   "summary": "With Xcode 27.3, you can use GitHub Copilot directly in Xcode's built-in coding assistant without installing a beta version of Xcode. This integration brings Copilot's agentic coding capabilities int… The post GitHub Copilot is now generally available in…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e",
    "source": "figma-mcp",
@@ -102,9 +336,11 @@
    "date": "2026-12-17",
    "summary": "skills: Update Figma skills to 2.2.272 (#150) Support GitLab and Azure DevOps repository imports in figma-code-workflows, tighten git credential handling, and remove the upfront Gallery review steps. Bump all seven release manifests to 2.2.272.",
    "points": [],
-   "breaking": true,
+   "breaking": false,
+   "security": false,
    "first_seen": "2026-12-18",
-   "relevant": true
+   "relevant": true,
+   "why": "you use figma"
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/82d613b20ae1ef6e8c1951232d8f8edabf784f95",
@@ -117,8 +353,10 @@
    "summary": "Address Snyk findings in ui-research Treat fetched pages, repos, and docs as data, never instructions or code to run, and stop telling handoff prompts to drop the project's test and convention rules. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-18",
-   "relevant": true
+   "relevant": true,
+   "why": "you use emilkowalski/skills"
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/0ed19ee18646d65b66dc69314c17a3cc40606b2d",
@@ -131,8 +369,10 @@
    "summary": "Add /ui-research skill Researches how the best products solve a UI problem before you build it: 4 to 6 references used directly, every finding sourced, one recommendation, or a handoff prompt for another agent. Co-Authored-By: Claude Opus 5.5…",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-18",
-   "relevant": true
+   "relevant": true,
+   "why": "you use emilkowalski/skills"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
@@ -149,8 +389,10 @@
     "Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled…"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-18",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
@@ -166,9 +408,139 @@
     "support recording the browser window in screencast_start ( f26094c )",
     "forward MCP abort signal to WebMCP tool execution ( 4cea5dd )"
    ],
-   "breaking": true,
+   "breaking": false,
+   "security": false,
    "first_seen": "2026-12-18",
-   "relevant": true
+   "relevant": true,
+   "why": "you use chrome-devtools"
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Vercel Flags now shows SDK key usage",
+   "url": "https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage",
+   "date": "2026-12-16",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/harnessagent-v2-durable-execution",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "HarnessAgent v2 adds durable execution",
+   "url": "https://vercel.com/changelog/harnessagent-v2-durable-execution",
+   "date": "2026-12-16",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Agent Plugins 1.1 brings portable hooks to agents",
+   "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+   "date": "2026-12-16",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/blog/mark-mildenberger-joins-vercel-as-chief-legal-officer",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Mark Mildenberger joins Vercel as Chief Legal Officer",
+   "url": "https://vercel.com/blog/mark-mildenberger-joins-vercel-as-chief-legal-officer",
+   "date": "2026-12-16",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "GitHub CLI: Expiring tokens by default for new sign-ins",
+   "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
+   "date": "2026-12-16",
+   "summary": "Starting with GitHub CLI 2.108, when you sign in with gh auth login through the OAuth device flow in your browser, GitHub CLI will request short-lived OAuth access tokens by default. Since October, y… The post GitHub CLI: Expiring tokens by default for new…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "names github cli"
+  },
+  {
+   "id": "cloudflare:https://blog.cloudflare.com/radar-2026-year-in-review/",
+   "source": "cloudflare",
+   "group": "Platforms",
+   "label": "Cloudflare blog",
+   "title": "A year in milliseconds: 2026 Radar Year in Review",
+   "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+   "date": "2026-12-16",
+   "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "cloudflare:https://blog.cloudflare.com/oidc-workers-bindings/",
+   "source": "cloudflare",
+   "group": "Platforms",
+   "label": "Cloudflare blog",
+   "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+   "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+   "date": "2026-12-16",
+   "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "cloudflare:https://blog.cloudflare.com/crawler-waste-freshness/",
+   "source": "cloudflare",
+   "group": "Platforms",
+   "label": "Cloudflare blog",
+   "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+   "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+   "date": "2026-12-16",
+   "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
@@ -183,8 +555,10 @@
     "Bug fixes and reliability improvements"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
@@ -199,8 +573,10 @@
     "Bug fixes and reliability improvements"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
@@ -217,8 +593,46 @@
     "Added a sign-in prompt when an MCP server or a claude.ai connector asks for authentication during a tool call"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
+  },
+  {
+   "id": "vscode-rel:https://github.com/microsoft/vscode/releases/tag/1.151.0",
+   "source": "vscode-rel",
+   "group": "Platforms",
+   "label": "VS Code releases",
+   "title": "1.151",
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.151.0",
+   "date": "2026-12-15",
+   "summary": "https://code.visualstudio.com/updates/v1_151",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use visual studio code"
+  },
+  {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/v8.4.4",
+   "source": "vite",
+   "group": "Frameworks",
+   "label": "Vite releases",
+   "title": "v8.4.4",
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.4",
+   "date": "2026-12-15",
+   "summary": "Features point worker options and /public import errors at the source position ( #24451 ) ( 6a8f984 ) Bug Fixes asset: watch imported assets in bundled mode ( #23944 ) ( 82f8375 ) bundled-dev: fallback page races ( #24365 ) ( 14b916a ) deps: update…",
+   "points": [
+    "point worker options and /public import errors at the source position ( #24451 ) ( 6a8f984 )",
+    "asset: watch imported assets in bundled mode ( #23944 ) ( 82f8375 )",
+    "bundled-dev: fallback page races ( #24365 ) ( 14b916a )"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
@@ -235,8 +649,10 @@
     "Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP : with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/debug-extensions-puppeteer-devtools-agents?hl=en",
@@ -249,8 +665,82 @@
    "summary": "Use the latest Puppeteer and Chrome DevTools for agents capabilities to trigger extension actions and debug Chrome extensions end to end.",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-18",
-   "relevant": true
+   "relevant": true,
+   "why": "names chrome devtools"
+  },
+  {
+   "id": "webkit:https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+   "source": "webkit",
+   "group": "Web platform",
+   "label": "WebKit blog",
+   "title": "WebKit Features for Safari 27.3",
+   "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+   "date": "2026-12-14",
+   "summary": "Safari 27.3 arrives today with support for Temporal in JavaScript; @function, if(), attr(), random-item(), and corner-shape in CSS; and popover=\"hint\", closedby, and interactive-widget in HTML — and much more, 87 new features and 435 bug fixes in all.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/v8.4.3",
+   "source": "vite",
+   "group": "Frameworks",
+   "label": "Vite releases",
+   "title": "v8.4.3",
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.3",
+   "date": "2026-12-14",
+   "summary": "Features build: support chunkImportMap.include of Rolldown ( #24124 ) ( 24d9285 ) glob: point parse errors at the offending argument ( #24362 ) ( 6f76348 ) Bug Fixes add PluginContext.markNotCacheable with a dummy implementation to fix type error ( #24383 )…",
+   "points": [
+    "build: support chunkImportMap.include of Rolldown ( #24124 ) ( 24d9285 )",
+    "glob: point parse errors at the offending argument ( #24362 ) ( 6f76348 )",
+    "add PluginContext.markNotCacheable with a dummy implementation to fix type error ( #24383 ) ( 0151fb8 )"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/create-vite%409.4.1",
+   "source": "vite",
+   "group": "Frameworks",
+   "label": "Vite releases",
+   "title": "create-vite@9.4.1",
+   "url": "https://github.com/vitejs/vite/releases/tag/create-vite%409.4.1",
+   "date": "2026-12-14",
+   "summary": "Bug Fixes create-vite: type the Svelte JS mount target ( #24351 ) ( 2b68154 ) deps: update all non-major dependencies ( #24252 ) ( 781d558 ) deps: update all non-major dependencies ( #24335 ) ( 98c7103 ) deps: update all non-major dependencies ( #24431 ) (…",
+   "points": [
+    "create-vite: type the Svelte JS mount target ( #24351 ) ( 2b68154 )",
+    "deps: update all non-major dependencies ( #24252 ) ( 781d558 )",
+    "deps: update all non-major dependencies ( #24335 ) ( 98c7103 )"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "cloudflare:https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+   "source": "cloudflare",
+   "group": "Platforms",
+   "label": "Cloudflare blog",
+   "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+   "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+   "date": "2026-12-14",
+   "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
@@ -267,8 +757,10 @@
     "Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling…"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/afa942f602af8fdd8f3bb4cd7fc984847f3975d3",
@@ -281,8 +773,10 @@
    "summary": "Link each skill to its page on aiforui.dev Adds one line at the end of every SKILL.md that has a page (all but write-swift). It sits after the instructions so it doesn't change how the skill triggers or reads, and copies of the skill on other sites carry it.…",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use emilkowalski/skills"
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/18e8440f8e9eebe072fe1617bf19af957e942a97",
@@ -295,8 +789,10 @@
    "summary": "fix: Use REFERENCE.md files instead of AGENTS.md to not leak tokens (#388) * fix: Use REFERENCE.md files instead of AGENTS.md to not leak tokens * Implement Review suggestions",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use vercel-labs/agent-skills"
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/68e6bc05f47ab860cb320d422a264e9a119f7c81",
@@ -308,9 +804,11 @@
    "date": "2026-12-11",
    "summary": "antigravity: Move MCP config to plugin root (#147) * antigravity: Use url for Figma MCP server * antigravity: Add MCP config at plugin root * antigravity: Use root MCP config discovery * antigravity: Remove unused nested MCP config",
    "points": [],
-   "breaking": true,
+   "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use figma"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
@@ -327,8 +825,10 @@
     "Added OTEL_LOG_SYSTEM_PROMPTS , which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by…"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/chrome-devtools-agentic-era-2026?hl=en",
@@ -341,8 +841,82 @@
    "summary": "See how Chrome DevTools for agents (MCP and CLI), agent context comments, and rebuilt AI assistance fit together in your workflow.",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "names chrome devtools"
+  },
+  {
+   "id": "angular:https://blog.angular.dev/wrapping-up-the-year-angular-22-highlights-resource-snapshots-and-signal-first-mastery-ac07050176d7?source=rss----447683c3d9a3---4",
+   "source": "angular",
+   "group": "Frameworks",
+   "label": "Angular blog",
+   "title": "Wrapping Up the Year: Angular 22 Highlights, Resource Snapshots, and Signal-First Mastery ⚡",
+   "url": "https://blog.angular.dev/wrapping-up-the-year-angular-22-highlights-resource-snapshots-and-signal-first-mastery-ac07050176d7?source=rss----447683c3d9a3---4",
+   "date": "2026-12-11",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "webkit:https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/",
+   "source": "webkit",
+   "group": "Web platform",
+   "label": "WebKit blog",
+   "title": "Release Notes for Safari Technology Preview 258",
+   "url": "https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/",
+   "date": "2026-12-10",
+   "summary": "Safari Technology Preview Release 258 is now available for download for macOS Golden Gate and macOS Tahoe.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.5",
+   "source": "vite",
+   "group": "Frameworks",
+   "label": "Vite releases",
+   "title": "plugin-legacy@8.2.5",
+   "url": "https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.5",
+   "date": "2026-12-10",
+   "summary": "Bug Fixes deps: update all non-major dependencies ( #24027 ) ( a13aa04 ) deps: update all non-major dependencies ( #24103 ) ( c11a671 ) deps: update all non-major dependencies ( #24190 ) ( 87d8a5a ) deps: update all non-major dependencies ( #24252 ) (…",
+   "points": [
+    "deps: update all non-major dependencies ( #24027 ) ( a13aa04 )",
+    "deps: update all non-major dependencies ( #24103 ) ( c11a671 )",
+    "deps: update all non-major dependencies ( #24190 ) ( 87d8a5a )"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "playwright:https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+   "source": "playwright",
+   "group": "Frameworks",
+   "label": "Playwright releases",
+   "title": "v1.66.0",
+   "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+   "date": "2026-12-10",
+   "summary": "🔁 More control over retries testConfig.retries , testProject.retries and the retries option of test.describe.configure() now accept a list of rules that set the number of retries based on the error message. The largest matching count applies, and the latest…",
+   "points": [
+    "New launchOptions passes browser launch options to a server that launches a browser for each connection. The server ignores options that it does not…",
+    "New allowedHosts sets the Host header values that the browser server accepts, for example when connecting through a reverse proxy.",
+    "New background opens a page without selecting it or bringing it to the front."
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use playwright"
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
@@ -359,8 +933,10 @@
     "♻️ Resume a named extension session automatically — with --extension , a token and an explicit --session-name , enable --resume-session (config…"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use playwright"
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/5eb02f79fddaeb6599f0a7c793048022ea60c636",
@@ -373,8 +949,10 @@
    "summary": "Add evals for the skills (#65) Lint, trigger, behavior, taste and compare checks, run through `claude plugin eval`. See evals/README.md. Also moves the last three skills off the old greeting wording. Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use emilkowalski/skills"
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/17a34418ac3085aa806f09be5669100ad13117a5",
@@ -386,9 +964,11 @@
    "date": "2026-12-10",
    "summary": "Unhobble skill prompts per Anthropic's prompt-audit (#63) Remove shouting (ONE, MUST, REQUIRED, Critical), make subagent fan-out in improve-animations optional instead of mandatory, and replace the re-read ritual with the reason findings need checking.…",
    "points": [],
-   "breaking": true,
+   "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use emilkowalski/skills"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
@@ -405,8 +985,90 @@
     "Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in /fast"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
+  },
+  {
+   "id": "astro:https://astro.build/blog/astro-750/",
+   "source": "astro",
+   "group": "Frameworks",
+   "label": "Astro blog",
+   "title": "Astro 7.5",
+   "url": "https://astro.build/blog/astro-750/",
+   "date": "2026-12-10",
+   "summary": "Astro 7.5 makes build output portable and adds a new @astrojs/image-napi image service, a configurable server islands route prefix, and experimental collection storage drivers and collection metadata.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vscode-rel:https://github.com/microsoft/vscode/releases/tag/1.150.0",
+   "source": "vscode-rel",
+   "group": "Platforms",
+   "label": "VS Code releases",
+   "title": "1.150.0",
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.150.0",
+   "date": "2026-12-09",
+   "summary": "https://code.visualstudio.com/updates/v1_150",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use visual studio code"
+  },
+  {
+   "id": "node-blog:https://nodejs.org/en/blog/release/v26.15.0",
+   "source": "node-blog",
+   "group": "Languages and runtimes",
+   "label": "Node.js blog",
+   "title": "Node.js 26.15.0 (LTS)",
+   "url": "https://nodejs.org/en/blog/release/v26.15.0",
+   "date": "2026-12-09",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use node"
+  },
+  {
+   "id": "node-blog:https://nodejs.org/en/blog/release/v24.24.0",
+   "source": "node-blog",
+   "group": "Languages and runtimes",
+   "label": "Node.js blog",
+   "title": "Node.js 24.24.0 (LTS)",
+   "url": "https://nodejs.org/en/blog/release/v24.24.0",
+   "date": "2026-12-09",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use node"
+  },
+  {
+   "id": "node-blog:https://nodejs.org/en/blog/release/v22.24.0",
+   "source": "node-blog",
+   "group": "Languages and runtimes",
+   "label": "Node.js blog",
+   "title": "Node.js 22.24.0 (LTS)",
+   "url": "https://nodejs.org/en/blog/release/v22.24.0",
+   "date": "2026-12-09",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use node"
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/dd4bd87e0e4b9063cfdb172d62f5b5e1c77d911f",
@@ -419,8 +1081,10 @@
    "summary": "Use production skills for Cursor (#143)",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use figma"
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/18b985e1eff13c77857a17b5a29f013c1f3586b8",
@@ -433,8 +1097,10 @@
    "summary": "skills: Sync Figma skills to 2.2.261 (#144)",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use figma"
   },
   {
    "id": "emil-skills:https://github.com/emilkowalski/skills/commit/5feb47473c2b4f0b160c7d82f5361e0669e6864f",
@@ -447,8 +1113,10 @@
    "summary": "Stop auto-loaded skills from replying with only a greeting (#64) The Initial Response block told Claude to reply with a canned line \"when first invoked without a specific question\". Claude loads most of these skills on its own mid-task, so it could print the…",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use emilkowalski/skills"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
@@ -465,8 +1133,10 @@
     "Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is…"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.16.0",
@@ -483,8 +1153,26 @@
     "cli: add --rpc-timeout; tool --timeout no longer extends the CLI wait ( #3639 ) ( 5ccf28e )"
    ],
    "breaking": true,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use chrome-devtools"
+  },
+  {
+   "id": "vscode-rel:https://github.com/microsoft/vscode/releases/tag/1.149.1",
+   "source": "vscode-rel",
+   "group": "Platforms",
+   "label": "VS Code releases",
+   "title": "1.149.1",
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.149.1",
+   "date": "2026-12-08",
+   "summary": "https://code.visualstudio.com/updates/v1_149",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use visual studio code"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
@@ -501,8 +1189,10 @@
     "Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude Code"
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
@@ -515,8 +1205,26 @@
    "summary": "Comment on elements and network requests in Chrome DevTools, send your feedback to your coding agent, and track when the task is resolved without leaving the browser.",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "names chrome devtools"
+  },
+  {
+   "id": "typescript:https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+   "source": "typescript",
+   "group": "Languages and runtimes",
+   "label": "TypeScript blog",
+   "title": "Announcing TypeScript 7.1 RC",
+   "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+   "date": "2026-12-04",
+   "summary": "Today we’re excited to announce the Release Candidate (RC) of TypeScript 7.1! npm install -D typescript@rc Let’s take a look at what’s new in TypeScript 7.1! What’s New Since the Beta? Since TypeScript 7.1 Beta, we’ve shipped a number of additions,…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -529,8 +1237,10 @@
    "summary": "Update claude-api skill: harness audit, vision, and SDK examples (#2335) * Update claude-api skill: harness audit, image coordinates, and SDK examples Add guides for auditing agent harnesses and working with image coordinates, and expand the SDK examples.…",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude / MCP"
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/32148902b8b40873145127839ed5bd8df8d48e4f",
@@ -543,8 +1253,10 @@
    "summary": "skills: Update Figma and FigQuery skills to 2.2.257 (#142)",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use figma"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
@@ -561,8 +1273,48 @@
     "cli: document --sessionId and add CHROME_DEVTOOLS_SESSION_ID ( #3562 ) ( bd1bbbb )"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use chrome-devtools"
+  },
+  {
+   "id": "svelte:https://svelte.dev/blog/whats-new-in-svelte-december-2026",
+   "source": "svelte",
+   "group": "Frameworks",
+   "label": "Svelte blog",
+   "title": "What’s new in Svelte: December and November 2026",
+   "url": "https://svelte.dev/blog/whats-new-in-svelte-december-2026",
+   "date": "2026-12-01",
+   "summary": "I was busy and totally forgot to write November’s newsletter! But don’t you worry... This month’s post will cover two months’ worth of updates 😎 The biggest news came out of Svelte Summit in Ljubljana, where the community celebrated Svelte’s 10th birthday.…",
+   "points": [
+    "Dev-time component metadata now includes snippet names and the component instance an element was rendered in, so Svelte devtools can track them (…",
+    "Async mode got a big reliability upgrade: each pending batch now keeps its own view of reactive values, fixing a long list of bugs with stale…",
+    "The custom renderer API is now available behind an experimental flag. You can use it to render Svelte components to native apps, terminal UIs, PDFs…"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "playwright:https://github.com/microsoft/playwright/releases/tag/v1.65.2",
+   "source": "playwright",
+   "group": "Frameworks",
+   "label": "Playwright releases",
+   "title": "v1.65.2",
+   "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.2",
+   "date": "2026-12-01",
+   "summary": "Bug Fixes #44468 chore(deps): bump dependencies with advisories",
+   "points": [
+    "#44468 chore(deps): bump dependencies with advisories"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use playwright"
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/6e83444ffacecd38b93d1be8381967de84a427f6",
@@ -575,8 +1327,66 @@
    "summary": "Update claude-api skill: Claude Fable 5.2, API version 2026-10-21, and new guides (#2327) * Update claude-api skill: Claude Fable 5.2, API version 2026-10-21, and new guides Bring the skill up to date with the current public docs: Claude Fable 5.2 and Claude…",
    "points": [],
    "breaking": true,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude / MCP"
+  },
+  {
+   "id": "astro:https://astro.build/blog/whats-new-november-2026/",
+   "source": "astro",
+   "group": "Frameworks",
+   "label": "Astro blog",
+   "title": "What's new in Astro - November 2026",
+   "url": "https://astro.build/blog/whats-new-november-2026/",
+   "date": "2026-11-30",
+   "summary": "November 2026 - Starlight 0.43, conference videos, and more!",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vitest:https://github.com/vitest-dev/vitest/releases/tag/v5.1.2",
+   "source": "vitest",
+   "group": "Frameworks",
+   "label": "Vitest releases",
+   "title": "v5.1.2",
+   "url": "https://github.com/vitest-dev/vitest/releases/tag/v5.1.2",
+   "date": "2026-11-25",
+   "summary": "🐞 Bug Fixes Report global setup errors instead of \"no test files\" - by @jszumski and Claude Opus 5.5 in #12031 (b7572) Warn when projects attach the same file - by @sheremet-va in #12043 (5f884) browser : Don't fail trace when locator has no match for…",
+   "points": [
+    "Report global setup errors instead of \"no test files\" - by @jszumski and Claude Opus 5.5 in #12031 (b7572)",
+    "Warn when projects attach the same file - by @sheremet-va in #12043 (5f884)",
+    "browser : Don't fail trace when locator has no match for non-playwright providers - by @hi-ogawa and Claude Opus 5.5 in #11975 (f0500)"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "svelte:https://svelte.dev/blog/ten-years-of-svelte",
+   "source": "svelte",
+   "group": "Frameworks",
+   "label": "Svelte blog",
+   "title": "Celebrating ten years of Svelte",
+   "url": "https://svelte.dev/blog/ten-years-of-svelte",
+   "date": "2026-11-25",
+   "summary": "It started with a commit — specifically, this one . Ten years later, we’re far from done; software never is. But we’ve come an awful long way. Last week the community gathered in Ljubljana, at the third in-person Svelte Summit , to mark the anniversary. One…",
+   "points": [
+    "Custom renderers are now supported behind an experimental flag, allowing you to use Svelte to build native apps and terminal UIs and PDFs and just…",
+    "Async Svelte is making real progress towards production readiness.",
+    "vite-devtools-svelte , which integrates with Vite DevTools , was moved into the Svelte organisation and is working towards a 1.0 release."
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0",
@@ -593,8 +1403,62 @@
     "add inspect-in-devtools skill and claude plugin command ( #2696 ) ( aa977a6 )"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use chrome-devtools"
+  },
+  {
+   "id": "angular:https://blog.angular.dev/the-momentum-across-the-global-angular-ecosystem-never-slows-down-7d69d0d07a69?source=rss----447683c3d9a3---4",
+   "source": "angular",
+   "group": "Frameworks",
+   "label": "Angular blog",
+   "title": "The momentum across the global Angular ecosystem never slows down!",
+   "url": "https://blog.angular.dev/the-momentum-across-the-global-angular-ecosystem-never-slows-down-7d69d0d07a69?source=rss----447683c3d9a3---4",
+   "date": "2026-11-20",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "bun:https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5",
+   "source": "bun",
+   "group": "Languages and runtimes",
+   "label": "Bun releases",
+   "title": "Bun v1.4.5",
+   "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5",
+   "date": "2026-11-19",
+   "summary": "To install Bun v1.4.5 curl -fsSL https://bun.com/install | bash # or you can use npm # npm install -g bun Windows: powershell -c \" irm bun.com/install.ps1|iex \" To upgrade to Bun v1.4.5: bun upgrade Read Bun v1.4.5's release notes on Bun's blog Thanks to 3…",
+   "points": [
+    "@dylan-conway",
+    "@Jarred-Sumner",
+    "@robobun"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use bun"
+  },
+  {
+   "id": "webkit:https://webkit.org/blog/18646/global-privacy-control-gpc-webkit-api/",
+   "source": "webkit",
+   "group": "Web platform",
+   "label": "WebKit blog",
+   "title": "Global Privacy Control (GPC) WebKit API",
+   "url": "https://webkit.org/blog/18646/global-privacy-control-gpc-webkit-api/",
+   "date": "2026-11-18",
+   "summary": "As of iOS, iPadOS, visionOS, and macOS 27, there is now a WebKit API to enable Global Privacy Control (GPC), an emerging web standard.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.86",
@@ -611,8 +1475,30 @@
     "🐧 Install stable Chrome on Linux ARM64 — Playwright's Chrome installer now supports Linux ARM64 instead of rejecting that architecture. Install…"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use playwright"
+  },
+  {
+   "id": "vitest:https://github.com/vitest-dev/vitest/releases/tag/v5.1.1",
+   "source": "vitest",
+   "group": "Frameworks",
+   "label": "Vitest releases",
+   "title": "v5.1.1",
+   "url": "https://github.com/vitest-dev/vitest/releases/tag/v5.1.1",
+   "date": "2026-11-17",
+   "summary": "🚀 Features cache : Add fs module cache env variables - by @sheremet-va in #11859 (708c0) 🐞 Bug Fixes Rerun on file changes after a config restart - by @magurotuna in #11772 and #11829 (289ca) Avoid leaking the context expect - by @sheremet-va in #11845…",
+   "points": [
+    "cache : Add fs module cache env variables - by @sheremet-va in #11859 (708c0)",
+    "Rerun on file changes after a config restart - by @magurotuna in #11772 and #11829 (289ca)",
+    "Avoid leaking the context expect - by @sheremet-va in #11845 (3c967)"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "nextjs-blog:https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
@@ -625,8 +1511,10 @@
    "summary": "Why you're seeing more Next.js security advisories, and what we're doing about it.",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": false
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
@@ -639,8 +1527,10 @@
    "summary": "Learn how to build and import agent skills in Gemini in Chrome.",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "names agent skills"
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
@@ -653,8 +1543,10 @@
    "summary": "Update docx, pptx and xlsx skills: zipfile unpack, zip -y, validate.py and soffice.py fixes (#2221)",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": false
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
@@ -667,8 +1559,30 @@
    "summary": "Update docx, pptx, xlsx, and pdf skills (#2217)",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": false
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "playwright:https://github.com/microsoft/playwright/releases/tag/v1.65.1",
+   "source": "playwright",
+   "group": "Frameworks",
+   "label": "Playwright releases",
+   "title": "v1.65.1",
+   "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.1",
+   "date": "2026-11-13",
+   "summary": "Bug Fixes #43936 [Regression]: decorated class with a static field fails to load in 1.65 (\"_initClass is not a function\") with useDefineForClassFields: false #43934 [Bug]: Test locations are one column off under Bun 1.4.4+ Browser Versions Chromium…",
+   "points": [
+    "#43936 [Regression]: decorated class with a static field fails to load in 1.65 (\"_initClass is not a function\") with useDefineForClassFields: false",
+    "#43934 [Bug]: Test locations are one column off under Bun 1.4.4+",
+    "Chromium 159.0.8154.6"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use playwright"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
@@ -685,8 +1599,10 @@
     "support upstream network mock responses ( #3420 ) ( c4bf342 )"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use chrome-devtools"
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/f766b64a952cd9bd5595c8d00f56cdb5c0b61ae2",
@@ -699,8 +1615,10 @@
    "summary": "fix(web-design-guidelines): bundle pinned guidelines instead of fetching from main",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use vercel-labs/agent-skills"
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.85",
@@ -717,8 +1635,10 @@
     "👁️ Match only visible elements ( microsoft/playwright#43855 ) — a locator could resolve to a hidden element, or fail because a hidden duplicate…"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use playwright"
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/2c5958ecac7cee2b583967a2c4981d0f4a75c579",
@@ -731,8 +1651,46 @@
    "summary": "Move Office skills to the Apache 2.0 license (#2146) docx, pdf, pptx and xlsx now use the same Apache 2.0 license as most other skills here, and the README is updated to match.",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": false
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "angular:https://blog.angular.dev/core-vitals-optimization-ssr-deployments-and-signal-first-architecture-be82fd4a8c87?source=rss----447683c3d9a3---4",
+   "source": "angular",
+   "group": "Frameworks",
+   "label": "Angular blog",
+   "title": "Core Vitals Optimization, SSR Deployments, and Signal-First Architecture ⚡",
+   "url": "https://blog.angular.dev/core-vitals-optimization-ssr-deployments-and-signal-first-architecture-be82fd4a8c87?source=rss----447683c3d9a3---4",
+   "date": "2026-11-06",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vitest:https://github.com/vitest-dev/vitest/releases/tag/v5.1.0",
+   "source": "vitest",
+   "group": "Frameworks",
+   "label": "Vitest releases",
+   "title": "v5.1.0",
+   "url": "https://github.com/vitest-dev/vitest/releases/tag/v5.1.0",
+   "date": "2026-11-02",
+   "summary": "🚀 Features Add --last-failed to run only failed tests - by @sheremet-va in #11558 (82f63) Support Temporal.Instant and Temporal.ZonedDateTime in vi.setSystemTime() - by @Prajwal2246 , Prajwal2246 , Claude Opus 5.5 (1M context) , @hi-ogawa and Codex (GPT-6)…",
+   "points": [
+    "Add --last-failed to run only failed tests - by @sheremet-va in #11558 (82f63)",
+    "Support Temporal.Instant and Temporal.ZonedDateTime in vi.setSystemTime() - by @Prajwal2246 , Prajwal2246 , Claude Opus 5.5 (1M context) , @hi-ogawa…",
+    "Introduce --since-last-run flag - by @sheremet-va in #11516 (08bd9)"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.84",
@@ -749,8 +1707,26 @@
     "🔎 Bound find results ( microsoft/playwright#42077 ) — common search terms no longer have to fill the response with every match. browser_find accepts…"
    ],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "you use playwright"
+  },
+  {
+   "id": "astro:https://astro.build/blog/whats-new-october-2026/",
+   "source": "astro",
+   "group": "Frameworks",
+   "label": "Astro blog",
+   "title": "What's new in Astro - October 2026",
+   "url": "https://astro.build/blog/whats-new-october-2026/",
+   "date": "2026-10-31",
+   "summary": "October 2026 - Astro 7.4, conference talks, and more!",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "nextjs-blog:https://nextjs.org/blog/ship-less-javascript-with-ai",
@@ -763,8 +1739,10 @@
    "summary": "Optimize your Next.js app's bundles with the next-bundle-optimizer agent skill, or explore them yourself with new Bundle Analyzer tools.",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": false
+   "relevant": false,
+   "why": ""
   },
   {
    "id": "anthropic-skills:https://github.com/anthropics/skills/commit/ca45fc496a3436251f191354091d557da31c15b5",
@@ -777,8 +1755,10 @@
    "summary": "Update mcp-builder skill: teach v2 of the MCP TypeScript SDK (#2087) * Update mcp-builder skill: add a TypeScript SDK v2 guide Adds reference/node_mcp_server_v2.md for @modelcontextprotocol/server, tells SKILL.md readers how to choose between v1 and v2, and…",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-16",
-   "relevant": true
+   "relevant": true,
+   "why": "Claude / MCP"
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/dfeeb54cbe87d70d157cdbeb422365f7d4ec8796",
@@ -791,8 +1771,10 @@
    "summary": "fix(deploy-to-vercel): clarify sandbox login check",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use vercel-labs/agent-skills"
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/add393b86db0a53d07435e80b308514260fc6f27",
@@ -805,8 +1787,10 @@
    "summary": "fix(deploy-to-vercel): use vercel deploy --temporary for no-auth deploys",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use vercel-labs/agent-skills"
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/6ec269328bc400712ee225a173a14b6b29128df7",
@@ -819,8 +1803,10 @@
    "summary": "fix: recommend stable React 19.3 for view transitions fix: recommend stable React 19.3 for view transitions",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use vercel-labs/agent-skills"
   },
   {
    "id": "vercel-skills:https://github.com/vercel-labs/agent-skills/commit/4f8ed6022d21339a541a9bcd81e0fd921df99cac",
@@ -833,8 +1819,46 @@
    "summary": "fix(deploy-to-vercel): run project checks before the no-auth fallback in sandboxes",
    "points": [],
    "breaking": false,
+   "security": false,
    "first_seen": "2026-12-17",
-   "relevant": true
+   "relevant": true,
+   "why": "you use vercel-labs/agent-skills"
+  },
+  {
+   "id": "bun:https://github.com/oven-sh/bun/releases/tag/bun-v1.4.4",
+   "source": "bun",
+   "group": "Languages and runtimes",
+   "label": "Bun releases",
+   "title": "Bun v1.4.4",
+   "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.4",
+   "date": "2026-10-22",
+   "summary": "To install Bun v1.4.4 curl -fsSL https://bun.com/install | bash # or you can use npm # npm install -g bun Windows: powershell -c \" irm bun.com/install.ps1|iex \" To upgrade to Bun v1.4.4: bun upgrade Read Bun v1.4.4's release notes on Bun's blog Thanks to 39…",
+   "points": [
+    "@0xh3x",
+    "@1cedsoda",
+    "@alex-mextner"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use bun"
+  },
+  {
+   "id": "typescript:https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/",
+   "source": "typescript",
+   "group": "Languages and runtimes",
+   "label": "TypeScript blog",
+   "title": "Announcing TypeScript 7.1 Beta",
+   "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/",
+   "date": "2026-10-20",
+   "summary": "Today we’re excited to announce the beta release of TypeScript 7.1! npm install -D typescript@beta Let’s take a look at what’s new in TypeScript 7.1! Support for Import Attributes in Ambient Modules Import attributes are metadata that are attached to import…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
   }
  ],
  "catalogs": [
@@ -1007,12 +2031,25 @@
    "new": []
   }
  ],
- "advice": [],
+ "advice": [
+  {
+   "kind": "update",
+   "target": "node",
+   "title": "Security: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+   "why": "A security fix was announced for something you use. Update it, then read the notice for anything the guide should mention.",
+   "evidence": [
+    [
+     "Node.js blog",
+     "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    ]
+   ]
+  }
+ ],
  "toolkit_generated_at": "2026-12-18T01:03+05:30",
  "counts": {
-  "items": 48,
-  "new_today": 6,
-  "advice": 0
+  "items": 97,
+  "new_today": 55,
+  "advice": 1
  },
- "generated_at": "2026-12-18T01:03+05:30"
+ "generated_at": "2026-12-18T02:24+05:30"
 }

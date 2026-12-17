@@ -16,6 +16,13 @@
   "closed": "2026-12-18"
  },
  {
+  "title": "Security: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+  "kind": "update",
+  "target": "node",
+  "first_seen": "2026-12-18",
+  "status": "open"
+ },
+ {
   "title": "Claude Code 2.1.348 → 2.1.349",
   "kind": "update",
   "target": "Claude Code",
