@@ -2034,42 +2034,6 @@
  "advice": [
   {
    "kind": "update",
-   "target": "Node.js",
-   "title": "Node.js 26.12.1 → 26.15.1",
-   "why": "Your installed Node.js is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
-   "evidence": [
-    [
-     "Node.js release",
-     "https://nodejs.org/en/blog/release/v26.15.1"
-    ]
-   ]
-  },
-  {
-   "kind": "update",
-   "target": "GitHub CLI",
-   "title": "GitHub CLI 2.106.1 → 2.108.0",
-   "why": "Your installed GitHub CLI is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
-   "evidence": [
-    [
-     "GitHub CLI release",
-     "https://github.com/cli/cli/releases/tag/v2.108.0"
-    ]
-   ]
-  },
-  {
-   "kind": "update",
-   "target": "uv",
-   "title": "uv 0.13.7 → 0.13.17",
-   "why": "Your installed uv is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
-   "evidence": [
-    [
-     "uv release",
-     "https://github.com/astral-sh/uv/releases/tag/0.13.17"
-    ]
-   ]
-  },
-  {
-   "kind": "update",
    "target": "PowerShell",
    "title": "PowerShell 7.6.11 → 7.7.1",
    "why": "Your installed PowerShell is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
@@ -2079,27 +2043,15 @@
      "https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1"
     ]
    ]
-  },
-  {
-   "kind": "update",
-   "target": "VS Code",
-   "title": "VS Code 1.149.1 → 1.151.0",
-   "why": "Your installed VS Code is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
-   "evidence": [
-    [
-     "VS Code release",
-     "https://github.com/microsoft/vscode/releases/tag/1.151.0"
-    ]
-   ]
   }
  ],
  "stack": [
   {
    "name": "Node.js",
    "key": "node",
-   "local": "26.12.1",
+   "local": "26.15.1",
    "latest": "26.15.1",
-   "behind": true,
+   "behind": false,
    "url": "https://nodejs.org/en/blog/release/v26.15.1"
   },
   {
@@ -2121,17 +2073,17 @@
   {
    "name": "GitHub CLI",
    "key": "gh",
-   "local": "2.106.1",
+   "local": "2.108.0",
    "latest": "2.108.0",
-   "behind": true,
+   "behind": false,
    "url": "https://github.com/cli/cli/releases/tag/v2.108.0"
   },
   {
    "name": "uv",
    "key": "uv",
-   "local": "0.13.7",
+   "local": "0.13.17",
    "latest": "0.13.17",
-   "behind": true,
+   "behind": false,
    "url": "https://github.com/astral-sh/uv/releases/tag/0.13.17"
   },
   {
@@ -2145,9 +2097,9 @@
   {
    "name": "VS Code",
    "key": "visual studio code",
-   "local": "1.149.1",
+   "local": "1.151.0",
    "latest": "1.151.0",
-   "behind": true,
+   "behind": false,
    "url": "https://github.com/microsoft/vscode/releases/tag/1.151.0"
   }
  ],
@@ -2155,7 +2107,7 @@
  "counts": {
   "items": 97,
   "new_today": 55,
-  "advice": 5
+  "advice": 1
  },
- "generated_at": "2026-12-18T02:27+05:30"
+ "generated_at": "2026-12-18T02:35+05:30"
 }
