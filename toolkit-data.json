@@ -986,7 +986,7 @@
    "winget": "OpenJS.NodeJS.LTS",
    "extra": "",
    "installed": true,
-   "version": "26.12.1"
+   "version": "26.15.1"
   },
   {
    "name": "Git",
@@ -1006,7 +1006,7 @@
    "winget": "GitHub.cli",
    "extra": "After installing run: gh auth login",
    "installed": true,
-   "version": "2.106.1"
+   "version": "2.108.0"
   },
   {
    "name": "Python 3",
@@ -1026,7 +1026,7 @@
    "winget": "astral-sh.uv",
    "extra": "",
    "installed": true,
-   "version": "0.13.7"
+   "version": "0.13.17"
   },
   {
    "name": "PowerShell 7",
@@ -1036,7 +1036,7 @@
    "winget": "Microsoft.PowerShell",
    "extra": "",
    "installed": true,
-   "version": "7.6.11"
+   "version": "7.7.1"
   },
   {
    "name": "FFmpeg (with ffprobe)",
@@ -1116,7 +1116,7 @@
    "winget": "Microsoft.VisualStudioCode",
    "extra": "",
    "installed": true,
-   "version": "1.149.1"
+   "version": "1.151.0"
   },
   {
    "name": "Antigravity",
@@ -1184,7 +1184,7 @@
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-18T01:03+05:30",
+  "checked_at": "2026-12-18T18:49+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1343,5 +1343,5 @@
   "cloud": 8,
   "skills": 84
  },
- "generated_at": "2026-12-18T01:03+05:30"
+ "generated_at": "2026-12-18T18:49+05:30"
 }
