@@ -52,5 +52,14 @@ const nav: [string, string][] = [["Overview","top"],["Advice","advice"],["One pr
   .chip.old{color:var(--yellow);border-color:var(--yellow)}
   .chip:hover{border-color:var(--cyan)}
   .item, .item li, .item p { overflow-wrap: anywhere; }
+  /* second style block of the original page: list, item and filter styles */
+  .item{padding:12px 16px}.item a{font:600 14px var(--sans);color:var(--text);text-decoration:none}.item a:hover{color:var(--cyan);text-decoration:underline}
+  .item .m{font:12px var(--mono);color:var(--faint);margin-bottom:3px}.item p{margin:.3rem 0 0;font-size:13px;max-width:none}
+  .list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .k{color:var(--cyan);border-color:rgba(0,240,255,.6)}.pk{color:var(--pink);border-color:rgba(255,43,214,.6)}.rd{color:var(--red);border-color:rgba(255,43,94,.6)}
+  .ev{font:12px var(--mono);margin-top:6px;color:var(--faint)}.ev a{font:inherit;color:var(--cyan);margin-right:12px}
+  .day h3{margin:10px 0 0}.day h3 small{color:var(--faint);font:12px var(--mono);text-transform:none;letter-spacing:0}.pts{margin:.4rem 0 0;padding-left:1.1rem;font-size:13px;color:var(--muted)}.pts li{margin:.15rem 0}
+  .flt{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.flt button{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer}
+  .flt button[aria-pressed=true]{color:var(--yellow);border-color:var(--yellow);background:rgba(252,238,10,.1)}
 </style>
 <script>import '../scripts/frontend-news.js';</script>
