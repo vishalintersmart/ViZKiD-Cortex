@@ -1,12 +1,17 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
 <!doctype html>
 <html lang="en" data-theme="y2k">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23120a2c%27/%3E%3Cpath d=%27M3 3h10v2H3zm0 4h6v2H3zm0 4h10v2H3z%27 fill=%27%2300f0ff%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07040f">
 <title>Toolkit Guide · Agent Web</title>
-<style>
+<link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml">
+<link rel="manifest" href={`${base}/manifest.webmanifest`}>
+<style is:global>
   /* Y2K / Cyberpunk tokens, copied from index.html so both pages stay in step */
   :root {
     --bg: #07040f; --side: #0b0618; --card: #0e0820; --card2: #150c30;
@@ -407,8 +412,7 @@ claude plugin marketplace remove &lt;marketplace&gt;</pre><button data-c="c3">Co
     <footer>Maintained by Agent 02, the toolkit guide updater. Built from the local Claude Code setup plus the hand-written notes in agent-02/curated.json. Skills with no recorded source were copied in by hand, so there is no install command for them.</footer>
   </main>
 </div>
-
-<script>
+<script is:inline>
 var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
 var fmt=function(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>")};
 var pill=function(t){var c=t==="Enabled"||t==="Active"?"on":t==="Disabled"?"off":"dup";return '<span class="pill '+c+'">'+esc(t)+'</span>'};
@@ -576,6 +580,9 @@ var NOW=null;
 fetch("toolkit-data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){NOW=d;render(d);timeTravel()})
  .catch(function(err){document.getElementById("kpis").innerHTML='<div class="card kpi" style="--c:255,43,94"><div class="l">Error</div><div class="s">Could not load toolkit-data.json ('+esc(err.message)+'). Open this page from the site, not from a file.</div></div>';});
 </script>
-<script src="shared.js"></script>
+<script is:inline src={`${base}/shared.js`}></script>
+<script is:inline define:vars={{ base }}>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(base + '/sw.js').catch(function () {});
+</script>
 </body>
 </html>

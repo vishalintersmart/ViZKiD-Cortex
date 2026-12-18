@@ -1,12 +1,17 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
 <!doctype html>
 <html lang="en" data-theme="y2k">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23120a2c%27/%3E%3Cpath d=%27M3 3h10v2H3zm0 4h6v2H3zm0 4h10v2H3z%27 fill=%27%2300f0ff%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07040f">
 <title>Agent Web</title>
-<style>
+<link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml">
+<link rel="manifest" href={`${base}/manifest.webmanifest`}>
+<style is:global>
   :root {
     --bg: #080b0e; --side: #0a0e12; --card: #0d1217; --card2: #10171d;
     --line: #1c2730; --line2: #28363f;
@@ -447,8 +452,7 @@
     </section>
   </main>
 </div>
-
-<script>
+<script is:inline>
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var TZ = "Asia/Kolkata";
@@ -970,6 +974,9 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   setInterval(function () { nextRefresh = Date.now() + 30000; loadAgents(); loadBrief(); loadRuns(); loadHealth(); }, 30000);
 })();
 </script>
-<script src="shared.js"></script>
+<script is:inline src={`${base}/shared.js`}></script>
+<script is:inline define:vars={{ base }}>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(base + '/sw.js').catch(function () {});
+</script>
 </body>
 </html>

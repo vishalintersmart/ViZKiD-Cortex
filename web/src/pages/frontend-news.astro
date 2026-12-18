@@ -1,12 +1,17 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
 <!doctype html>
 <html lang="en" data-theme="y2k">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23120a2c%27/%3E%3Cpath d=%27M3 3h10v2H3zm0 4h6v2H3zm0 4h10v2H3z%27 fill=%27%2300f0ff%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07040f">
 <title>Frontend AI News · Agent Web</title>
-<style>
+<link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml">
+<link rel="manifest" href={`${base}/manifest.webmanifest`}>
+<style is:global>
   /* Y2K / Cyberpunk tokens, copied from index.html so both pages stay in step */
   :root {
     --bg: #07040f; --side: #0b0618; --card: #0e0820; --card2: #150c30;
@@ -177,16 +182,9 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
 .item.read{opacity:.62}.item.pin{border-color:var(--yellow);box-shadow:0 0 14px rgba(252,238,10,.18)}.item .why{color:var(--cyan)}
 .tbar{display:flex;gap:6px;margin-top:10px}.tb{font:11px var(--mono);letter-spacing:.06em;padding:2px 9px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer}.tb:hover{color:var(--text);border-color:var(--cyan)}
 .stk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font:11px var(--mono);padding:3px 9px;border:1px solid var(--line2);color:var(--muted);text-decoration:none}.chip.old{color:var(--yellow);border-color:var(--yellow)}.chip:hover{border-color:var(--cyan)}
-</style>
-<style>
-.item{padding:12px 16px}.item a{font:600 14px var(--sans);color:var(--text);text-decoration:none}.item a:hover{color:var(--cyan);text-decoration:underline}
-.item .m{font:12px var(--mono);color:var(--faint);margin-bottom:3px}.item p{margin:.3rem 0 0;font-size:13px;max-width:none}
-.list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.k{color:var(--cyan);border-color:rgba(0,240,255,.6)}.pk{color:var(--pink);border-color:rgba(255,43,214,.6)}.rd{color:var(--red);border-color:rgba(255,43,94,.6)}
-.ev{font:12px var(--mono);margin-top:6px;color:var(--faint)}.ev a{font:inherit;color:var(--cyan);margin-right:12px}
-.day h3{margin:10px 0 0}.day h3 small{color:var(--faint);font:12px var(--mono);text-transform:none;letter-spacing:0}.pts{margin:.4rem 0 0;padding-left:1.1rem;font-size:13px;color:var(--muted)}.pts li{margin:.15rem 0}
-.flt{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.flt button{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer}
-.flt button[aria-pressed=true]{color:var(--yellow);border-color:var(--yellow);background:rgba(252,238,10,.1)}
+
+  /* long unbroken tokens in release notes must wrap, not widen the page on phones */
+  .item, .item li, .item p { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -240,7 +238,7 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
     <footer>Maintained by Agent 03. Sources are listed in agent-03/sources.json. Advice is generated from news-data.json and toolkit-data.json; run <code>/agent-03</code> in Claude Code for a reviewed version.</footer>
   </main>
 </div>
-<script>
+<script is:inline>
 var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
 var NAV=[["Overview","top"],["Advice","advice"],["One prompt","prompt"],["Advice history","history"],["Latest updates","news"],["Official catalogs","catalogs"],["Sources","sources"]];
 document.getElementById("nav").innerHTML=NAV.map(function(n,i){return '<a href="#'+n[1]+'"'+(i===0?' class="on"':"")+'><i>'+(i?"0"+i:"··")+'</i>'+n[0]+'</a>'}).join("");
@@ -361,6 +359,9 @@ document.getElementById("q").addEventListener("input",function(e){query=e.target
 fetch("news-data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
  .catch(function(err){document.getElementById("kpis").innerHTML='<div class="card kpi" style="--c:255,43,94"><div class="l">Error</div><div class="s">Could not load news-data.json ('+esc(err.message)+'). Open this page from the site, not from a file.</div></div>'});
 </script>
-<script src="shared.js"></script>
+<script is:inline src={`${base}/shared.js`}></script>
+<script is:inline define:vars={{ base }}>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(base + '/sw.js').catch(function () {});
+</script>
 </body>
 </html>
