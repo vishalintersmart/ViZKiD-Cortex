@@ -182,6 +182,9 @@ details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-
 .item.read{opacity:.62}.item.pin{border-color:var(--yellow);box-shadow:0 0 14px rgba(252,238,10,.18)}.item .why{color:var(--cyan)}
 .tbar{display:flex;gap:6px;margin-top:10px}.tb{font:11px var(--mono);letter-spacing:.06em;padding:2px 9px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:pointer}.tb:hover{color:var(--text);border-color:var(--cyan)}
 .stk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font:11px var(--mono);padding:3px 9px;border:1px solid var(--line2);color:var(--muted);text-decoration:none}.chip.old{color:var(--yellow);border-color:var(--yellow)}.chip:hover{border-color:var(--cyan)}
+
+  /* long unbroken tokens in release notes must wrap, not widen the page on phones */
+  .item, .item li, .item p { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>

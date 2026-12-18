@@ -5,4 +5,3 @@ dist/
 public/*.json
 public/agent-02/
 public/agent-03/
-public/shared.js
