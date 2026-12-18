@@ -28,11 +28,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </nav>
     </div>
     <a class="back" href="./">&larr; Back to Agent Web</a>
+    <slot name="foot" />
   </aside>
   <main id="top">
     <a class="back back-top" href="./">&larr; Back to Agent Web</a>
     <div class="crumb">~/agent-web / <b>{crumb}</b></div>
-    <div class="top"><div><h1 set:html={heading} /><div class="lead">{lead}</div></div></div>
+    <div class="top"><div><h1 set:html={heading} /><div class="lead">{lead}</div></div><slot name="top-extra" /></div>
     <slot />
     {footer && <footer>{footer}</footer>}
   </main>

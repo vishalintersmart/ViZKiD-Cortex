@@ -9,10 +9,13 @@ let tick = false;
 const track = () => {
   tick = false;
   if (lock) return mark(lock);
+  // no link to a section that is hidden (Advice, when there is none)
+  const shown = (id: string) => { const el = document.getElementById(id); return !!el && !el.hidden; };
+  links.forEach((a, i) => { a.style.display = shown(ids[i]) ? '' : 'none'; });
   let cur = ids[0];
   const line = window.innerHeight * 0.3;
-  if (window.scrollY > 60) ids.slice(1).forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) cur = id; });
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = ids[ids.length - 1];
+  if (window.scrollY > 60) ids.slice(1).forEach((id) => { const el = document.getElementById(id); if (el && !el.hidden && el.getBoundingClientRect().top <= line) cur = id; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = ids.filter(shown).pop() ?? cur;
   mark(cur);
 };
 window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(track); } }, { passive: true });
