@@ -183,6 +183,74 @@
  ],
  "items": [
   {
+   "id": "playwright:https://github.com/microsoft/playwright/releases/tag/v1.66.1",
+   "source": "playwright",
+   "group": "Frameworks",
+   "label": "Playwright releases",
+   "title": "v1.66.1",
+   "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.1",
+   "date": "2026-12-18",
+   "summary": "Bug Fixes #44630 [Bug]: WebKit on macOS: navigator.language doesn't match Accept-Language for some locales (ja-JP becomes ja) #44707 feat(firefox): roll to r1587 #44796 feat(firefox): roll to r1588 #44837 feat(chromium): roll to 161.0.8219.4 #44844…",
+   "points": [
+    "#44630 [Bug]: WebKit on macOS: navigator.language doesn't match Accept-Language for some locales (ja-JP becomes ja)",
+    "#44707 feat(firefox): roll to r1587",
+    "#44796 feat(firefox): roll to r1588"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use playwright"
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "Corrected VS Code agent counts in Copilot usage metrics",
+   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+   "date": "2026-12-18",
+   "summary": "We fixed a bug in Copilot usage metrics that counted Copilot agent activity in Visual Studio Code twice. Your developers' actual Copilot usage hasn't changed. Only how it's counted has. The post Corrected VS Code agent counts in Copilot usage metrics…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": "mentions visual studio code"
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "GitHub Copilot app versions now available in the usage metrics API",
+   "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
+   "date": "2026-12-18",
+   "summary": "You can now see the latest Copilot app version recorded for each user in per-user Copilot usage metrics reports. The post GitHub Copilot app versions now available in the usage metrics API appeared first on The GitHub Blog .",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "webkit:https://webkit.org/blog/18688/release-notes-for-safari-technology-preview-259/",
+   "source": "webkit",
+   "group": "Web platform",
+   "label": "WebKit blog",
+   "title": "Release Notes for Safari Technology Preview 259",
+   "url": "https://webkit.org/blog/18688/release-notes-for-safari-technology-preview-259/",
+   "date": "2026-12-17",
+   "summary": "Safari Technology Preview Release 259 is now available for download for macOS Golden Gate and macOS Tahoe.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
    "id": "webkit:https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
    "source": "webkit",
    "group": "Web platform",
@@ -191,6 +259,54 @@
    "url": "https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
    "date": "2026-12-17",
    "summary": "Safari 27.3 changes how WebKit runs CSS Animations, CSS Transitions and the Web Animations API.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Workflow SDK now supports unlimited events per run",
+   "url": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
+   "date": "2026-12-17",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/muse-realtime-voice-1-0-now-available-on-ai-gateway",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Muse Realtime Voice 1.0 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/muse-realtime-voice-1-0-now-available-on-ai-gateway",
+   "date": "2026-12-17",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
+   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway",
+   "date": "2026-12-17",
+   "summary": "",
    "points": [],
    "breaking": false,
    "security": false,
@@ -213,6 +329,26 @@
    "first_seen": "2026-12-18",
    "relevant": false,
    "why": ""
+  },
+  {
+   "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.88",
+   "source": "playwright-mcp",
+   "group": "MCP",
+   "label": "Playwright MCP releases",
+   "title": "v0.0.88",
+   "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.88",
+   "date": "2026-12-17",
+   "summary": "✨ Highlights This patch focuses on session isolation and reliability. There are no new MCP tools or options. 🐛 Fixes fix(mcp): preserve isolated context during crash recovery — after a tab crashes, its replacement stays in the same named isolated context…",
+   "points": [
+    "fix(mcp): preserve isolated context during crash recovery — after a tab crashes, its replacement stays in the same named isolated context rather…",
+    "fix(mcp): separate HTTP client output directories — HTTP and SSE sessions save automatically generated snapshots, screenshots and session logs in…",
+    "fix(mcp): resolve dangling symlinks before checking file access — tools saving files, such as browser_evaluate with filename , reject dangling…"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-18",
+   "relevant": true,
+   "why": "you use playwright"
   },
   {
    "id": "node-blog:https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
@@ -295,36 +431,20 @@
    "why": ""
   },
   {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
    "source": "gh-changelog",
    "group": "Platforms",
    "label": "GitHub changelog",
-   "title": "GitHub Code Quality checks billing before you enable it",
-   "url": "https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
+   "title": "List GitHub Code Quality findings with the GitHub MCP server",
+   "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
    "date": "2026-12-17",
-   "summary": "On GitHub Team and GitHub Enterprise Cloud, you now need billing set up for your organization or enterprise to enable GitHub Code Quality on private or internal repositories. This check leaves existi… The post GitHub Code Quality checks billing before you…",
+   "summary": "The GitHub MCP server now includes a list_code_quality_findings tool, so your AI agents can find and triage GitHub Code Quality findings in a repository without you looking up finding numbers first. The post List GitHub Code Quality findings with the GitHub…",
    "points": [],
    "breaking": false,
    "security": false,
    "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
-   "source": "gh-changelog",
-   "group": "Platforms",
-   "label": "GitHub changelog",
-   "title": "GitHub Copilot is now generally available in Xcode",
-   "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
-   "date": "2026-12-17",
-   "summary": "With Xcode 27.3, you can use GitHub Copilot directly in Xcode's built-in coding assistant without installing a beta version of Xcode. This integration brings Copilot's agentic coding capabilities int… The post GitHub Copilot is now generally available in…",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
+   "relevant": true,
+   "why": "Claude / MCP"
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e",
@@ -415,38 +535,6 @@
    "why": "you use chrome-devtools"
   },
   {
-   "id": "vercel:https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Vercel Flags now shows SDK key usage",
-   "url": "https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage",
-   "date": "2026-12-16",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vercel:https://vercel.com/changelog/harnessagent-v2-durable-execution",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "HarnessAgent v2 adds durable execution",
-   "url": "https://vercel.com/changelog/harnessagent-v2-durable-execution",
-   "date": "2026-12-16",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
    "id": "vercel:https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
    "source": "vercel",
    "group": "Platforms",
@@ -461,38 +549,6 @@
    "first_seen": "2026-12-18",
    "relevant": false,
    "why": ""
-  },
-  {
-   "id": "vercel:https://vercel.com/blog/mark-mildenberger-joins-vercel-as-chief-legal-officer",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Mark Mildenberger joins Vercel as Chief Legal Officer",
-   "url": "https://vercel.com/blog/mark-mildenberger-joins-vercel-as-chief-legal-officer",
-   "date": "2026-12-16",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
-   "source": "gh-changelog",
-   "group": "Platforms",
-   "label": "GitHub changelog",
-   "title": "GitHub CLI: Expiring tokens by default for new sign-ins",
-   "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
-   "date": "2026-12-16",
-   "summary": "Starting with GitHub CLI 2.108, when you sign in with gh auth login through the OAuth device flow in your browser, GitHub CLI will request short-lived OAuth access tokens by default. Since October, y… The post GitHub CLI: Expiring tokens by default for new…",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": true,
-   "why": "names github cli"
   },
   {
    "id": "cloudflare:https://blog.cloudflare.com/radar-2026-year-in-review/",
@@ -1445,22 +1501,6 @@
    "why": "you use bun"
   },
   {
-   "id": "webkit:https://webkit.org/blog/18646/global-privacy-control-gpc-webkit-api/",
-   "source": "webkit",
-   "group": "Web platform",
-   "label": "WebKit blog",
-   "title": "Global Privacy Control (GPC) WebKit API",
-   "url": "https://webkit.org/blog/18646/global-privacy-control-gpc-webkit-api/",
-   "date": "2026-11-18",
-   "summary": "As of iOS, iPadOS, visionOS, and macOS 27, there is now a WebKit API to enable Global Privacy Control (GPC), an emerging web standard.",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.86",
    "source": "playwright-mcp",
    "group": "MCP",
@@ -1563,26 +1603,6 @@
    "first_seen": "2026-12-16",
    "relevant": false,
    "why": ""
-  },
-  {
-   "id": "playwright:https://github.com/microsoft/playwright/releases/tag/v1.65.1",
-   "source": "playwright",
-   "group": "Frameworks",
-   "label": "Playwright releases",
-   "title": "v1.65.1",
-   "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.1",
-   "date": "2026-11-13",
-   "summary": "Bug Fixes #43936 [Regression]: decorated class with a static field fails to load in 1.65 (\"_initClass is not a function\") with useDefineForClassFields: false #43934 [Bug]: Test locations are one column off under Bun 1.4.4+ Browser Versions Chromium…",
-   "points": [
-    "#43936 [Regression]: decorated class with a static field fails to load in 1.65 (\"_initClass is not a function\") with useDefineForClassFields: false",
-    "#43934 [Bug]: Test locations are one column off under Bun 1.4.4+",
-    "Chromium 159.0.8154.6"
-   ],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": true,
-   "why": "you use playwright"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
@@ -2031,7 +2051,20 @@
    "new": []
   }
  ],
- "advice": [],
+ "advice": [
+  {
+   "kind": "update",
+   "target": "uv",
+   "title": "uv 0.13.17 → 0.14.0",
+   "why": "Your installed uv is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
+   "evidence": [
+    [
+     "uv release",
+     "https://github.com/astral-sh/uv/releases/tag/0.14.0"
+    ]
+   ]
+  }
+ ],
  "stack": [
   {
    "name": "Node.js",
@@ -2069,9 +2102,9 @@
    "name": "uv",
    "key": "uv",
    "local": "0.13.17",
-   "latest": "0.13.17",
-   "behind": false,
-   "url": "https://github.com/astral-sh/uv/releases/tag/0.13.17"
+   "latest": "0.14.0",
+   "behind": true,
+   "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0"
   },
   {
    "name": "PowerShell",
@@ -2090,11 +2123,11 @@
    "url": "https://github.com/microsoft/vscode/releases/tag/1.151.0"
   }
  ],
- "toolkit_generated_at": "2026-12-18T01:03+05:30",
+ "toolkit_generated_at": "2026-12-18T18:49+05:30",
  "counts": {
-  "items": 97,
-  "new_today": 55,
-  "advice": 0
+  "items": 98,
+  "new_today": 56,
+  "advice": 1
  },
- "generated_at": "2026-12-18T02:40+05:30"
+ "generated_at": "2026-12-18T18:50+05:30"
 }

@@ -64,6 +64,13 @@
   "closed": "2026-12-18"
  },
  {
+  "title": "uv 0.13.17 → 0.14.0",
+  "kind": "update",
+  "target": "uv",
+  "first_seen": "2026-12-18",
+  "status": "open"
+ },
+ {
   "title": "Claude Code 2.1.348 → 2.1.349",
   "kind": "update",
   "target": "Claude Code",
