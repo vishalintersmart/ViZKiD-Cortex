@@ -1,0 +1,5 @@
+---
+// A command box with a Copy button. The click handler lives in scripts/guide.ts.
+const { code } = Astro.props;
+---
+<div class="cmd"><pre>{code}</pre><button type="button" data-copy>Copy</button></div>

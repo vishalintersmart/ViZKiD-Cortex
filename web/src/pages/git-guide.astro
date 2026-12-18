@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CopyBlock from '../components/CopyBlock.astro';
+const nav: [string, string][] = [["Overview", "top"], ["Start here", "start"], ["One-time setup", "setup"], ["Start or get a project", "begin"], ["Daily loop", "daily"], ["Branches", "branches"], ["Merge into master", "merge"], ["Undo mistakes", "undo"], ["Look at history", "history"], ["Keep secrets out", "secrets"], ["Deploy Next.js", "deploy"]];
+---
+<Layout
+  title="Git & Deploy Guide"
+  crumb="git-guide"
+  heading="Git &amp; Deploy Guide"
+  lead="Use Git day to day with copy-ready commands, then deploy a Next.js project to a server from master, with approval every time."
+  nav={nav}
+  footer="Hand-written guide. Values such as the server IP, user and repo are dummy data. Never put real credentials on this page."
+>
+    <section id="start">
+      <div class="sec-head"><div class="st"><em>01</em>Start here</div>
+        <div class="cap">Git saves snapshots of your project so you can go back, compare and share. Two minutes.</div></div>
+      <div class="cols">
+        <div class="card"><h3>Repository</h3><p>A project folder that Git tracks. The history lives in a hidden <code>.git</code> folder inside it.</p></div>
+        <div class="card"><h3>Commit</h3><p>A saved snapshot with a message. You choose what goes in it with <code>git add</code>.</p></div>
+        <div class="card"><h3>Branch</h3><p>A separate line of work. You build on a branch, then merge it into <code>master</code> when it is approved.</p></div>
+        <div class="card"><h3>Remote</h3><p>The copy on GitHub, usually named <code>origin</code>. <code>push</code> sends commits up, <code>pull</code> brings them down.</p></div>
+      </div>
+      <div class="note">Branch names: older projects use <code>master</code>, newer ones use <code>main</code>. Check yours with <code>git branch</code> and use that name wherever this page says master.</div>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><div class="st"><em>02</em>One-time setup</div>
+        <div class="cap">Run once on a new PC. Use your own name and email.</div></div>
+      <h3>Install Git and tell it who you are</h3>
+      <CopyBlock code={"winget install Git.Git"} />
+      <CopyBlock code={"git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit config --global init.defaultBranch master\ngit config --global pull.ff only"} />
+      <p>Open a new terminal after installing. Check with <code>git --version</code>. <code>pull.ff only</code> makes a pull stop instead of creating a surprise merge commit.</p>
+    </section>
+
+    <section id="begin">
+      <div class="sec-head"><div class="st"><em>03</em>Start or get a project</div>
+        <div class="cap">Either turn a folder into a repository, or download an existing one.</div></div>
+      <h3>New project</h3>
+      <CopyBlock code={"cd path/to/your-project\ngit init\ngit add .\ngit commit -m \"First commit\"\ngit remote add origin https://github.com/your-org/your-repo.git\ngit push -u origin master"} />
+      <h3>Existing project from GitHub</h3>
+      <CopyBlock code={"git clone https://github.com/your-org/your-repo.git\ncd your-repo"} />
+    </section>
+
+    <section id="daily">
+      <div class="sec-head"><div class="st"><em>04</em>The daily loop</div>
+        <div class="cap">Check, stage, commit, push. Repeat.</div></div>
+      <h3>See what changed</h3>
+      <CopyBlock code={"git status\ngit diff"} />
+      <h3>Save a snapshot</h3>
+      <CopyBlock code={"git add .\ngit commit -m \"Short description of the change\""} />
+      <p><code>git add .</code> stages everything. To stage one file use <code>git add path/to/file</code>. Read <code>git status</code> first so nothing private slips in.</p>
+      <h3>Share and update</h3>
+      <CopyBlock code={"git push\ngit pull"} />
+      <p>Pull before you start work each day so you build on the latest code.</p>
+    </section>
+
+    <section id="branches">
+      <div class="sec-head"><div class="st"><em>05</em>Branches</div>
+        <div class="cap">Never build directly on master. Work on a branch, then merge it.</div></div>
+      <h3>Make a branch and switch</h3>
+      <CopyBlock code={"git switch -c feature/short-name"} />
+      <h3>Switch, list and delete</h3>
+      <CopyBlock code={"git branch\ngit switch master\ngit branch -d feature/short-name"} />
+      <h3>Push a new branch for the first time</h3>
+      <CopyBlock code={"git push -u origin feature/short-name"} />
+    </section>
+
+    <section id="merge">
+      <div class="sec-head"><div class="st"><em>06</em>Merge into master</div>
+        <div class="cap">Do this only when the change is finished and approved. Merging is what makes it deployable.</div></div>
+      <h3>Merge locally</h3>
+      <CopyBlock code={"git switch master\ngit pull\ngit merge feature/short-name\ngit push"} />
+      <p>On a team, open a pull request on GitHub instead and merge it there, then run <code>git switch master</code> and <code>git pull</code> locally.</p>
+      <h3>If Git reports a conflict</h3>
+      <p>Open the files it lists, keep the right lines, delete the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markers, then:</p>
+      <CopyBlock code={"git add .\ngit commit"} />
+    </section>
+
+    <section id="undo">
+      <div class="sec-head"><div class="st"><em>07</em>Undo and fix mistakes</div>
+        <div class="cap">Pick the smallest tool that fixes the problem.</div></div>
+      <div class="card tw"><table>
+        <thead><tr><th>Situation</th><th>Command</th></tr></thead>
+        <tbody>
+          <tr><td>Throw away edits to one file (cannot be undone)</td><td><code>git restore path/to/file</code></td></tr>
+          <tr><td>Unstage a file, keep the edits</td><td><code>git restore --staged path/to/file</code></td></tr>
+          <tr><td>Fix the last commit message (before pushing)</td><td><code>git commit --amend -m "New message"</code></td></tr>
+          <tr><td>Undo a commit that is already pushed</td><td><code>git revert &lt;commit-id&gt;</code></td></tr>
+          <tr><td>Park unfinished work, then bring it back</td><td><code>git stash</code> then <code>git stash pop</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">Avoid <code>git reset --hard</code> and <code>git push --force</code> unless you know exactly what they delete. On a shared branch, use <code>git revert</code> instead.</div>
+    </section>
+
+    <section id="history">
+      <div class="sec-head"><div class="st"><em>08</em>Look at history</div>
+        <div class="cap">Find out what changed and who changed it.</div></div>
+      <CopyBlock code={"git log --oneline -10\ngit show <commit-id>\ngit diff master..feature/short-name\ngit blame path/to/file"} />
+    </section>
+
+    <section id="secrets">
+      <div class="sec-head"><div class="st"><em>09</em>Keep secrets out of Git</div>
+        <div class="cap">A password pushed once is public history. Rotate it if it ever happens.</div></div>
+      <p>Put keys in a local file such as <code>.env</code> or <code>.deploy.env</code> and list it in <code>.gitignore</code> before the first commit.</p>
+      <CopyBlock code={"echo \".env\" >> .gitignore\necho \".deploy.env\" >> .gitignore\ngit status"} />
+      <p>If <code>git status</code> still lists the file, it was committed earlier. Stop and rotate the secret before doing anything else.</p>
+    </section>
+
+    <section id="deploy">
+      <div class="sec-head"><div class="st"><em>10</em>Deploy a Next.js project to the server</div>
+        <div class="cap">Master only, ask first, never automatic. Every value is dummy data: use your own and keep real credentials out of Git and out of this page.</div></div>
+      <h3>Prompt for Claude Code</h3>
+      <p>Paste this at the start of a deployment session. It makes Claude save the rules in <code>AGENTS.md</code> in your project root and ask you before every deployment.</p>
+      <CopyBlock code={"Server IP:   203.0.113.10\nUsername:    deployuser\nPassword:    (keep in a local secrets file or an SSH key, never in Git)\nDomain:      app.example.com\nDocroot:     /home/deployuser/app\nNext.js port: 3000\nRepo URL:    https://github.com/your-org/your-repo.git\nBranch:      master\n\n\nFollow these mandatory rules for all current and future deployments, regardless of the session:\n\n# AGENTS.md - deployment rules (mandatory, every session)\n\n1. Before every server deployment, ask me:\n   - Have the latest changes been merged into the master branch?\n   - Is the master branch ready for deployment?\n   - Do I have your approval to proceed with the server deployment?\n2. Deploy only from the master branch, over the SSH details kept locally. Never deploy from any other branch.\n3. Before deploying, verify the latest approved changes are in the remote master branch.\n4. Read this file at the start of every session that involves Git or deployment.\n5. Keep SSH credentials in a secure local config. Never commit or push them to GitHub.\n6. Never start a deployment automatically after pushing to GitHub. Explicit confirmation is required for every deployment, always.\n\nSave these instructions in an AGENTS.md file inside the local project root directory."} />
+      <div class="note"><b>Strict rule:</b> never deploy automatically after a push. Every deployment needs your explicit yes, every session.</div>
+      <h3>1. Check master has the approved changes</h3>
+      <CopyBlock code={"git fetch origin\ngit switch master\ngit pull --ff-only\ngit log origin/master --oneline -5"} />
+      <h3>2. Connect to the server</h3>
+      <CopyBlock code={"ssh deployuser@203.0.113.10"} />
+      <h3>3. First time only: clone and build</h3>
+      <CopyBlock code={"cd /home/deployuser\ngit clone -b master https://github.com/your-org/your-repo.git app\ncd app\nnpm ci\nnpm run build"} />
+      <h3>4. Every later deployment</h3>
+      <CopyBlock code={"cd /home/deployuser/app\ngit fetch origin\ngit checkout master\ngit pull --ff-only origin master\nnpm ci\nnpm run build\npm2 restart app || pm2 start npm --name app -- start -- -p 3000\npm2 save"} />
+      <p>The domain must proxy to the Next.js port (3000 here). Ask your host to point <code>app.example.com</code> at it if it does not already.</p>
+      <h3>5. Check it is live</h3>
+      <CopyBlock code={"pm2 status\ncurl -I http://127.0.0.1:3000\ncurl -I https://app.example.com"} />
+      <p class="src-line">Template for shared hosting with Node.js and PM2. Confirm each command with your host before first use.</p>
+    </section>
+
+</Layout>
