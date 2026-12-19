@@ -1026,7 +1026,7 @@
    "winget": "astral-sh.uv",
    "extra": "",
    "installed": true,
-   "version": "0.13.17"
+   "version": "0.14.0"
   },
   {
    "name": "PowerShell 7",
@@ -1116,7 +1116,7 @@
    "winget": "Microsoft.VisualStudioCode",
    "extra": "",
    "installed": true,
-   "version": "1.151.0"
+   "version": "1.151.1"
   },
   {
    "name": "Antigravity",
@@ -1184,7 +1184,7 @@
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-18T18:49+05:30",
+  "checked_at": "2026-12-19T14:11+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1237,7 +1237,7 @@
     "status": "ok"
    }
   ],
-  "claude_latest": "2.1.352",
+  "claude_latest": "2.1.353",
   "claude_local": "2.1.352",
   "winget": {
    "Node.js (current LTS)": true,
@@ -1343,5 +1343,5 @@
   "cloud": 8,
   "skills": 84
  },
- "generated_at": "2026-12-18T18:49+05:30"
+ "generated_at": "2026-12-19T14:11+05:30"
 }
