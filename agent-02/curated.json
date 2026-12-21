@@ -18,6 +18,12 @@
   },
   "claude-mem": {
    "purpose": "Persistent cross-session memory database with search and timeline. Marketplace is added, plugin is not."
+  },
+  "typescript-lsp": {
+   "purpose": "TypeScript and JavaScript code intelligence (definitions, references, errors). Needs `typescript-language-server` installed."
+  },
+  "claude-md-management": {
+   "purpose": "Audits and updates CLAUDE.md files with what a session learned."
   }
  },
  "cloud": {

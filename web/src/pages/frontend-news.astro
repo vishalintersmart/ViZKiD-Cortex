@@ -45,10 +45,9 @@ const nav: [string, string][] = [["Overview","top"],["Advice","advice"],["One pr
       <p>For Gemini, use Antigravity CLI (<code>agy</code>). Google <a href="https://github.com/google-gemini/gemini-cli">moved free and Google AI Pro and Ultra users to it from Gemini CLI</a> (<a href="https://antigravity.google/download">download</a>).</p>
       <h3>What to improve first</h3>
       <ul class="pts"><li>Every listed skill costs context on every turn. Run <code>/skill-doctor</code> and turn off the ones you never use.</li><li>Run <code>/context</code> to see what fills the window, and <code>/compact</code> when a session gets long.</li><li>Keep one tool per job: see <a href="toolkit-guide">Toolkit Guide</a> for where yours overlap.</li><li><code>/model opusplan</code> plans with Opus and builds with Sonnet (<a href="https://code.claude.com/docs/en/model-config">docs</a>).</li></ul>
-      <h3>Worth adding</h3>
-      <p>Official plugins you do not have. The first needs <code>npm install -g typescript-language-server typescript</code> as well.</p>
-      <div class="cmd"><pre>/plugin install typescript-lsp@claude-plugins-official</pre><button type="button" data-copy>Copy</button></div>
-      <div class="cmd"><pre>/plugin install claude-md-management@claude-plugins-official</pre><button type="button" data-copy>Copy</button></div>
+      <h3>Plugins added on 2026-12-21</h3>
+      <p><code>claude-md-management</code> audits your CLAUDE.md files. <code>typescript-lsp</code> gives code intelligence, but only once its language server is installed:</p>
+      <div class="cmd"><pre>npm install -g typescript-language-server typescript</pre><button type="button" data-copy>Copy</button></div>
     </section>
 
     <section id="history"><div class="sec-head"><div class="st"><em>04</em>Advice history</div>
