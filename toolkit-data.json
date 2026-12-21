@@ -1066,7 +1066,7 @@
    "winget": "Oven-sh.Bun",
    "extra": "",
    "installed": true,
-   "version": "1.4.5"
+   "version": "1.5.0"
   },
   {
    "name": "ImageMagick",
@@ -1184,7 +1184,7 @@
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-21T17:16+05:30",
+  "checked_at": "2026-12-21T17:23+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1351,5 +1351,5 @@
   "cloud": 8,
   "skills": 84
  },
- "generated_at": "2026-12-21T17:16+05:30"
+ "generated_at": "2026-12-21T17:23+05:30"
 }
