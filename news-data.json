@@ -81,8 +81,8 @@
   {
    "id": "tailwind-blog",
    "label": "Tailwind CSS",
-   "status": "ok",
-   "count": 0
+   "status": "unreachable",
+   "error": "The read operation timed out"
   },
   {
    "id": "shadcn",
@@ -112,7 +112,7 @@
    "id": "vite",
    "label": "Vite releases",
    "status": "ok",
-   "count": 8
+   "count": 10
   },
   {
    "id": "astro",
@@ -183,6 +183,194 @@
  ],
  "items": [
   {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/v8.4.5",
+   "source": "vite",
+   "group": "Frameworks",
+   "label": "Vite releases",
+   "title": "v8.4.5",
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.5",
+   "date": "2026-12-21",
+   "summary": "Features css: support es2026 build target for lightningcss ( #24533 ) ( 530dcb2 ) Bug Fixes build: close result on watch errors ( #24226 ) ( 3626087 ) build: skip directories when locating license files (fix #24526 ) ( #24530 ) ( e7606b8 ) css: preserve bare…",
+   "points": [
+    "css: support es2026 build target for lightningcss ( #24533 ) ( 530dcb2 )",
+    "build: close result on watch errors ( #24226 ) ( 3626087 )",
+    "build: skip directories when locating license files (fix #24526 ) ( #24530 ) ( e7606b8 )"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.6",
+   "source": "vite",
+   "group": "Frameworks",
+   "label": "Vite releases",
+   "title": "plugin-legacy@8.2.6",
+   "url": "https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.6",
+   "date": "2026-12-21",
+   "summary": "Bug Fixes build: escape inline chunk import maps ( #24392 ) ( b021d81 ) deps: update all non-major dependencies ( #24431 ) ( 694a698 ) deps: update all non-major dependencies ( #24529 ) ( 034c7fc ) deps: update rolldown-related dependencies ( #24432 ) (…",
+   "points": [
+    "build: escape inline chunk import maps ( #24392 ) ( b021d81 )",
+    "deps: update all non-major dependencies ( #24431 ) ( 694a698 )",
+    "deps: update all non-major dependencies ( #24529 ) ( 034c7fc )"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/create-vite%409.4.2",
+   "source": "vite",
+   "group": "Frameworks",
+   "label": "Vite releases",
+   "title": "create-vite@9.4.2",
+   "url": "https://github.com/vitejs/vite/releases/tag/create-vite%409.4.2",
+   "date": "2026-12-21",
+   "summary": "Features create-vite: update to TypeScript 7.1 ( #24542 ) ( 3c8690f ) Bug Fixes deps: update all non-major dependencies ( #24529 ) ( 034c7fc ) deps: update rolldown-related dependencies ( #24432 ) ( 9a95c18 ) Miscellaneous Chores deps: update…",
+   "points": [
+    "create-vite: update to TypeScript 7.1 ( #24542 ) ( 3c8690f )",
+    "deps: update all non-major dependencies ( #24529 ) ( 034c7fc )",
+    "deps: update rolldown-related dependencies ( #24432 ) ( 9a95c18 )"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/botid-checks-now-include-reason-categories",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "BotID checks now include reason categories",
+   "url": "https://vercel.com/changelog/botid-checks-now-include-reason-categories",
+   "date": "2026-12-21",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "Code scanning webhook for completed SARIF uploads",
+   "url": "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
+   "date": "2026-12-21",
+   "summary": "You can now tell when GitHub code scanning has finished processing a SARIF upload without polling the API. The code_scanning_analysis webhook sends a completed event when processing ends, whether it… The post Code scanning webhook for completed SARIF uploads…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vscode-rel:https://github.com/microsoft/vscode/releases/tag/1.151.1",
+   "source": "vscode-rel",
+   "group": "Platforms",
+   "label": "VS Code releases",
+   "title": "1.151.1",
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.151.1",
+   "date": "2026-12-19",
+   "summary": "https://code.visualstudio.com/updates/v1_151",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": true,
+   "why": "you use visual studio code"
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Muse Glimmer 1.5 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway",
+   "date": "2026-12-19",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "webkit:https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/",
+   "source": "webkit",
+   "group": "Web platform",
+   "label": "WebKit blog",
+   "title": "Introducing ❮img controls❯ for Spatial Photos and Panoramas",
+   "url": "https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/",
+   "date": "2026-12-18",
+   "summary": "Displaying spatial photos and immersive panoramas on the web is a lot easier in visionOS 27.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Token Pass now starts at $5 for up to $100 in tokens",
+   "url": "https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens",
+   "date": "2026-12-18",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/kling-4-5-preview-now-available-on-ai-gateway",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Kling 4.5 Preview now available on AI Gateway",
+   "url": "https://vercel.com/changelog/kling-4-5-preview-now-available-on-ai-gateway",
+   "date": "2026-12-18",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Holiday bundle: $10 for Pro and Token Pass",
+   "url": "https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass",
+   "date": "2026-12-18",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
    "id": "playwright:https://github.com/microsoft/playwright/releases/tag/v1.66.1",
    "source": "playwright",
    "group": "Frameworks",
@@ -203,36 +391,140 @@
    "why": "you use playwright"
   },
   {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
    "source": "gh-changelog",
    "group": "Platforms",
    "label": "GitHub changelog",
-   "title": "Corrected VS Code agent counts in Copilot usage metrics",
-   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+   "title": "Separate policy for Copilot in GitHub Mobile",
+   "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
    "date": "2026-12-18",
-   "summary": "We fixed a bug in Copilot usage metrics that counted Copilot agent activity in Visual Studio Code twice. Your developers' actual Copilot usage hasn't changed. Only how it's counted has. The post Corrected VS Code agent counts in Copilot usage metrics…",
+   "summary": "You can now control whether your teams can use GitHub Copilot in GitHub Mobile from an enterprise setting. The policy is generally available. The post Separate policy for Copilot in GitHub Mobile appeared first on The GitHub Blog .",
    "points": [],
    "breaking": false,
    "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": "mentions visual studio code"
-  },
-  {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
-   "source": "gh-changelog",
-   "group": "Platforms",
-   "label": "GitHub changelog",
-   "title": "GitHub Copilot app versions now available in the usage metrics API",
-   "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
-   "date": "2026-12-18",
-   "summary": "You can now see the latest Copilot app version recorded for each user in per-user Copilot usage metrics reports. The post GitHub Copilot app versions now available in the usage metrics API appeared first on The GitHub Blog .",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
+   "first_seen": "2026-12-21",
    "relevant": false,
    "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "GitHub Copilot models deprecated on December 18, 2026",
+   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+   "date": "2026-12-18",
+   "summary": "As of today, December 18, 2026, we have deprecated the following models across all GitHub Copilot experiences (including Copilot Chat, inline edits, ask and agent modes, and code completions). The post GitHub Copilot models deprecated on December 18, 2026…",
+   "points": [],
+   "breaking": true,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "GitHub Apps now trust Actions workflows as credentials",
+   "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
+   "date": "2026-12-18",
+   "summary": "As part of our continued efforts to strengthen GitHub Actions security, GitHub Apps introduced workload federation support for GitHub Actions workflows, now in public preview. A trusted workflow can… The post GitHub Apps now trust Actions workflows as…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "Gemini Helium in GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+   "date": "2026-12-18",
+   "summary": "Google's Gemini Helium is now generally available in GitHub Copilot. Its intended use includes agentic coding, working through a task using a sequence of tool calls. Try it for tool-assisted, multist… The post Gemini Helium in GitHub Copilot appeared first…",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/",
+   "source": "gh-changelog",
+   "group": "Platforms",
+   "label": "GitHub changelog",
+   "title": "AI Scan adds alerts for weak and classical cryptography",
+   "url": "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/",
+   "date": "2026-12-18",
+   "summary": "You can now use AI Scan for repositories in GitHub code scanning to spot weak cryptography and prepare for a move to post-quantum cryptography (PQC). The post AI Scan adds alerts for weak and classical cryptography appeared first on The GitHub Blog .",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/",
+   "source": "cloudflare",
+   "group": "Platforms",
+   "label": "Cloudflare blog",
+   "title": "Observing BGP during an RPKI outage",
+   "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+   "date": "2026-12-18",
+   "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "v2.1.353",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+   "date": "2026-12-18",
+   "summary": "What's changed Skills from MCP servers are now generally available Added earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn Added ctrl+x d to deny a blocked site or command and go on to…",
+   "points": [
+    "Skills from MCP servers are now generally available",
+    "Added earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn",
+    "Added ctrl+x d to deny a blocked site or command and go on to the next prompt"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": true,
+   "why": "Claude Code"
+  },
+  {
+   "id": "bun:https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0",
+   "source": "bun",
+   "group": "Languages and runtimes",
+   "label": "Bun releases",
+   "title": "Bun v1.5",
+   "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0",
+   "date": "2026-12-18",
+   "summary": "To install Bun v1.5 curl -fsSL https://bun.com/install | bash # or you can use npm # npm install -g bun Windows: powershell -c \" irm bun.com/install.ps1|iex \" To upgrade to Bun v1.5.0: bun upgrade Read the blog post : Thank you Bun is free, open source, and…",
+   "points": [
+    "@0xh3x",
+    "@1cedsoda",
+    "@alex-mextner"
+   ],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-21",
+   "relevant": true,
+   "why": "you use bun"
   },
   {
    "id": "webkit:https://webkit.org/blog/18688/release-notes-for-safari-technology-preview-259/",
@@ -259,70 +551,6 @@
    "url": "https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
    "date": "2026-12-17",
    "summary": "Safari 27.3 changes how WebKit runs CSS Animations, CSS Transitions and the Web Animations API.",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vercel:https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Workflow SDK now supports unlimited events per run",
-   "url": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
-   "date": "2026-12-17",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vercel:https://vercel.com/changelog/muse-realtime-voice-1-0-now-available-on-ai-gateway",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Muse Realtime Voice 1.0 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/muse-realtime-voice-1-0-now-available-on-ai-gateway",
-   "date": "2026-12-17",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vercel:https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
-   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway",
-   "date": "2026-12-17",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vercel:https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Audited ZDR is now live on AI Gateway",
-   "url": "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
-   "date": "2026-12-17",
-   "summary": "",
    "points": [],
    "breaking": false,
    "security": false,
@@ -381,70 +609,6 @@
    "first_seen": "2026-12-18",
    "relevant": true,
    "why": "you use node"
-  },
-  {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
-   "source": "gh-changelog",
-   "group": "Platforms",
-   "label": "GitHub changelog",
-   "title": "Customize GitHub Copilot in the cloud with dotfiles",
-   "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
-   "date": "2026-12-17",
-   "summary": "You can now bring your personal skills, custom agents, and custom instructions into Copilot in the cloud by pushing them to your dotfiles repository. Your customizations follow you across cloud sessi… The post Customize GitHub Copilot in the cloud with…",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/",
-   "source": "gh-changelog",
-   "group": "Platforms",
-   "label": "GitHub changelog",
-   "title": "Secret risk assessments now show enterprise public leaks",
-   "url": "https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/",
-   "date": "2026-12-17",
-   "summary": "You can now see how many secrets GitHub public monitoring has attributed to your enterprise in a secret risk assessment, even if your enterprise doesn't have GitHub Secret Protection. This feature is… The post Secret risk assessments now show enterprise…",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/",
-   "source": "gh-changelog",
-   "group": "Platforms",
-   "label": "GitHub changelog",
-   "title": "Rerun checks and manage reviews from pull request Overview",
-   "url": "https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/",
-   "date": "2026-12-17",
-   "summary": "You can now rerun failed checks and manage reviews more easily from the new pull request Overview page. The post Rerun checks and manage reviews from pull request Overview appeared first on The GitHub Blog .",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "gh-changelog:https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
-   "source": "gh-changelog",
-   "group": "Platforms",
-   "label": "GitHub changelog",
-   "title": "List GitHub Code Quality findings with the GitHub MCP server",
-   "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
-   "date": "2026-12-17",
-   "summary": "The GitHub MCP server now includes a list_code_quality_findings tool, so your AI agents can find and triage GitHub Code Quality findings in a repository without you looking up finding numbers first. The post List GitHub Code Quality findings with the GitHub…",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": true,
-   "why": "Claude / MCP"
   },
   {
    "id": "figma-mcp:https://github.com/figma/mcp-server-guide/commit/e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e",
@@ -533,22 +697,6 @@
    "first_seen": "2026-12-18",
    "relevant": true,
    "why": "you use chrome-devtools"
-  },
-  {
-   "id": "vercel:https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Agent Plugins 1.1 brings portable hooks to agents",
-   "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
-   "date": "2026-12-16",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
   },
   {
    "id": "cloudflare:https://blog.cloudflare.com/radar-2026-year-in-review/",
@@ -734,63 +882,7 @@
    "title": "WebKit Features for Safari 27.3",
    "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
    "date": "2026-12-14",
-   "summary": "Safari 27.3 arrives today with support for Temporal in JavaScript; @function, if(), attr(), random-item(), and corner-shape in CSS; and popover=\"hint\", closedby, and interactive-widget in HTML — and much more, 87 new features and 435 bug fixes in all.",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vite:https://github.com/vitejs/vite/releases/tag/v8.4.3",
-   "source": "vite",
-   "group": "Frameworks",
-   "label": "Vite releases",
-   "title": "v8.4.3",
-   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.3",
-   "date": "2026-12-14",
-   "summary": "Features build: support chunkImportMap.include of Rolldown ( #24124 ) ( 24d9285 ) glob: point parse errors at the offending argument ( #24362 ) ( 6f76348 ) Bug Fixes add PluginContext.markNotCacheable with a dummy implementation to fix type error ( #24383 )…",
-   "points": [
-    "build: support chunkImportMap.include of Rolldown ( #24124 ) ( 24d9285 )",
-    "glob: point parse errors at the offending argument ( #24362 ) ( 6f76348 )",
-    "add PluginContext.markNotCacheable with a dummy implementation to fix type error ( #24383 ) ( 0151fb8 )"
-   ],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vite:https://github.com/vitejs/vite/releases/tag/create-vite%409.4.1",
-   "source": "vite",
-   "group": "Frameworks",
-   "label": "Vite releases",
-   "title": "create-vite@9.4.1",
-   "url": "https://github.com/vitejs/vite/releases/tag/create-vite%409.4.1",
-   "date": "2026-12-14",
-   "summary": "Bug Fixes create-vite: type the Svelte JS mount target ( #24351 ) ( 2b68154 ) deps: update all non-major dependencies ( #24252 ) ( 781d558 ) deps: update all non-major dependencies ( #24335 ) ( 98c7103 ) deps: update all non-major dependencies ( #24431 ) (…",
-   "points": [
-    "create-vite: type the Svelte JS mount target ( #24351 ) ( 2b68154 )",
-    "deps: update all non-major dependencies ( #24252 ) ( 781d558 )",
-    "deps: update all non-major dependencies ( #24335 ) ( 98c7103 )"
-   ],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "cloudflare:https://blog.cloudflare.com/terms-and-privacy-policy-update/",
-   "source": "cloudflare",
-   "group": "Platforms",
-   "label": "Cloudflare blog",
-   "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
-   "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
-   "date": "2026-12-14",
-   "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
+   "summary": "Safari 27.3 arrives today with support for Temporal in JavaScript; @function, if(), attr(), random-item(), and corner-shape in CSS; and popover=\"hint\", closedby, and interactive-widget in HTML — and much more, 90 new features and 435 bug fixes in all.",
    "points": [],
    "breaking": false,
    "security": false,
@@ -912,42 +1004,6 @@
    "date": "2026-12-11",
    "summary": "",
    "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "webkit:https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/",
-   "source": "webkit",
-   "group": "Web platform",
-   "label": "WebKit blog",
-   "title": "Release Notes for Safari Technology Preview 258",
-   "url": "https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/",
-   "date": "2026-12-10",
-   "summary": "Safari Technology Preview Release 258 is now available for download for macOS Golden Gate and macOS Tahoe.",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vite:https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.5",
-   "source": "vite",
-   "group": "Frameworks",
-   "label": "Vite releases",
-   "title": "plugin-legacy@8.2.5",
-   "url": "https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.5",
-   "date": "2026-12-10",
-   "summary": "Bug Fixes deps: update all non-major dependencies ( #24027 ) ( a13aa04 ) deps: update all non-major dependencies ( #24103 ) ( c11a671 ) deps: update all non-major dependencies ( #24190 ) ( 87d8a5a ) deps: update all non-major dependencies ( #24252 ) (…",
-   "points": [
-    "deps: update all non-major dependencies ( #24027 ) ( a13aa04 )",
-    "deps: update all non-major dependencies ( #24103 ) ( c11a671 )",
-    "deps: update all non-major dependencies ( #24190 ) ( 87d8a5a )"
-   ],
    "breaking": false,
    "security": false,
    "first_seen": "2026-12-18",
@@ -1213,42 +1269,6 @@
    "first_seen": "2026-12-16",
    "relevant": true,
    "why": "you use chrome-devtools"
-  },
-  {
-   "id": "vscode-rel:https://github.com/microsoft/vscode/releases/tag/1.149.1",
-   "source": "vscode-rel",
-   "group": "Platforms",
-   "label": "VS Code releases",
-   "title": "1.149.1",
-   "url": "https://github.com/microsoft/vscode/releases/tag/1.149.1",
-   "date": "2026-12-08",
-   "summary": "https://code.visualstudio.com/updates/v1_149",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": true,
-   "why": "you use visual studio code"
-  },
-  {
-   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
-   "source": "claude-code",
-   "group": "Claude Code",
-   "label": "Claude Code releases",
-   "title": "v2.1.340",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
-   "date": "2026-12-08",
-   "summary": "What's changed Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used…",
-   "points": [
-    "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization",
-    "Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of…",
-    "Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript"
-   ],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-16",
-   "relevant": true,
-   "why": "Claude Code"
   },
   {
    "id": "chrome-blog:https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
@@ -1863,22 +1883,6 @@
    "first_seen": "2026-12-18",
    "relevant": true,
    "why": "you use bun"
-  },
-  {
-   "id": "typescript:https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/",
-   "source": "typescript",
-   "group": "Languages and runtimes",
-   "label": "TypeScript blog",
-   "title": "Announcing TypeScript 7.1 Beta",
-   "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/",
-   "date": "2026-10-20",
-   "summary": "Today we’re excited to announce the beta release of TypeScript 7.1! npm install -D typescript@beta Let’s take a look at what’s new in TypeScript 7.1! Support for Import Attributes in Ambient Modules Import attributes are metadata that are attached to import…",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
   }
  ],
  "catalogs": [
@@ -2053,14 +2057,38 @@
  ],
  "advice": [
   {
-   "kind": "update",
-   "target": "uv",
-   "title": "uv 0.13.17 → 0.14.0",
-   "why": "Your installed uv is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
+   "kind": "review",
+   "target": "github",
+   "title": "GitHub Copilot models deprecated on December 18, 2026",
+   "why": "A recent notice mentions a removal, rename or deprecation near something the guide covers. It may not affect the guide; read it and check the wording.",
    "evidence": [
     [
-     "uv release",
-     "https://github.com/astral-sh/uv/releases/tag/0.14.0"
+     "GitHub changelog",
+     "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+    ]
+   ]
+  },
+  {
+   "kind": "update",
+   "target": "Bun",
+   "title": "Bun 1.4.5 → 1.5.0",
+   "why": "Your installed Bun is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
+   "evidence": [
+    [
+     "Bun release",
+     "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0"
+    ]
+   ]
+  },
+  {
+   "kind": "update",
+   "target": "emilkowalski/skills",
+   "title": "2 new change(s) in emilkowalski/skills",
+   "why": "You use 23 skills from here. Refresh with `npx skills add emilkowalski/skills` and check the guide's purpose lines.",
+   "evidence": [
+    [
+     "Address Snyk findings in ui-research",
+     "https://github.com/emilkowalski/skills/commit/82d613b20ae1ef6e8c1951232d8f8edabf784f95"
     ]
    ]
   }
@@ -2078,9 +2106,9 @@
    "name": "Bun",
    "key": "bun",
    "local": "1.4.5",
-   "latest": "1.4.5",
-   "behind": false,
-   "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5"
+   "latest": "1.5.0",
+   "behind": true,
+   "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0"
   },
   {
    "name": "Git",
@@ -2101,9 +2129,9 @@
   {
    "name": "uv",
    "key": "uv",
-   "local": "0.13.17",
+   "local": "0.14.0",
    "latest": "0.14.0",
-   "behind": true,
+   "behind": false,
    "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0"
   },
   {
@@ -2117,17 +2145,17 @@
   {
    "name": "VS Code",
    "key": "visual studio code",
-   "local": "1.151.0",
-   "latest": "1.151.0",
+   "local": "1.151.1",
+   "latest": "1.151.1",
    "behind": false,
-   "url": "https://github.com/microsoft/vscode/releases/tag/1.151.0"
+   "url": "https://github.com/microsoft/vscode/releases/tag/1.151.1"
   }
  ],
- "toolkit_generated_at": "2026-12-18T18:49+05:30",
+ "toolkit_generated_at": "2026-12-21T17:16+05:30",
  "counts": {
   "items": 98,
-  "new_today": 56,
-  "advice": 1
+  "new_today": 19,
+  "advice": 3
  },
- "generated_at": "2026-12-18T18:50+05:30"
+ "generated_at": "2026-12-21T17:16+05:30"
 }
