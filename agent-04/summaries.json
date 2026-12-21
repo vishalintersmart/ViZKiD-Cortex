@@ -1,5 +1,11 @@
 [
  {
+  "date": "2026-12-21",
+  "at": "2026-12-21T17:29+05:30",
+  "line": "21 Dec: +2 plugins (claude-md-management, typescript-lsp) · Claude Code 2.1.352 → 2.1.353 · 22 new updates (5 for your toolkit) · advice: 3 new, 3 closed",
+  "changes": 4
+ },
+ {
   "date": "2026-12-18",
   "at": "2026-12-18T18:38+05:30",
   "line": "18 Dec: +2 skills (interrupt-ui, ui-research) · Claude Code 2.1.348 → 2.1.352 · 55 new updates (20 for your toolkit) · advice: 8 new, 8 closed",
