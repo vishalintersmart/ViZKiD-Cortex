@@ -81,8 +81,8 @@
   {
    "id": "tailwind-blog",
    "label": "Tailwind CSS",
-   "status": "unreachable",
-   "error": "The read operation timed out"
+   "status": "ok",
+   "count": 0
   },
   {
    "id": "shadcn",
@@ -2055,44 +2055,7 @@
    "new": []
   }
  ],
- "advice": [
-  {
-   "kind": "review",
-   "target": "github",
-   "title": "GitHub Copilot models deprecated on December 18, 2026",
-   "why": "A recent notice mentions a removal, rename or deprecation near something the guide covers. It may not affect the guide; read it and check the wording.",
-   "evidence": [
-    [
-     "GitHub changelog",
-     "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
-    ]
-   ]
-  },
-  {
-   "kind": "update",
-   "target": "Bun",
-   "title": "Bun 1.4.5 → 1.5.0",
-   "why": "Your installed Bun is behind the newest stable release. Update it (winget upgrade, or the tool's own updater), then check the guide's version notes.",
-   "evidence": [
-    [
-     "Bun release",
-     "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0"
-    ]
-   ]
-  },
-  {
-   "kind": "update",
-   "target": "emilkowalski/skills",
-   "title": "2 new change(s) in emilkowalski/skills",
-   "why": "You use 23 skills from here. Refresh with `npx skills add emilkowalski/skills` and check the guide's purpose lines.",
-   "evidence": [
-    [
-     "Address Snyk findings in ui-research",
-     "https://github.com/emilkowalski/skills/commit/82d613b20ae1ef6e8c1951232d8f8edabf784f95"
-    ]
-   ]
-  }
- ],
+ "advice": [],
  "stack": [
   {
    "name": "Node.js",
@@ -2105,9 +2068,9 @@
   {
    "name": "Bun",
    "key": "bun",
-   "local": "1.4.5",
+   "local": "1.5.0",
    "latest": "1.5.0",
-   "behind": true,
+   "behind": false,
    "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0"
   },
   {
@@ -2151,11 +2114,11 @@
    "url": "https://github.com/microsoft/vscode/releases/tag/1.151.1"
   }
  ],
- "toolkit_generated_at": "2026-12-21T17:16+05:30",
+ "toolkit_generated_at": "2026-12-21T17:23+05:30",
  "counts": {
   "items": 98,
   "new_today": 19,
-  "advice": 3
+  "advice": 0
  },
- "generated_at": "2026-12-21T17:16+05:30"
+ "generated_at": "2026-12-21T17:23+05:30"
 }
