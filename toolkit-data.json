@@ -1,6 +1,13 @@
 {
  "plugins": [
   {
+   "name": "claude-md-management",
+   "id": "claude-md-management@claude-plugins-official",
+   "state": "Enabled",
+   "purpose": "Audits and updates CLAUDE.md files with what a session learned.",
+   "install": "/plugin marketplace add anthropics/claude-plugins-official then /plugin install claude-md-management@claude-plugins-official"
+  },
+  {
    "name": "claude-memory",
    "id": "claude-memory@anthropic-plugin-directory",
    "state": "Enabled",
@@ -13,6 +20,13 @@
    "state": "Enabled",
    "purpose": "Lazy senior dev mode: the smallest change that solves the task and a short reply. Adds `ponytail-review`, `-audit`, `-debt`, `-gain` and `-help`.",
    "install": "/plugin marketplace add DietrichGebert/ponytail then /plugin install ponytail@ponytail"
+  },
+  {
+   "name": "typescript-lsp",
+   "id": "typescript-lsp@claude-plugins-official",
+   "state": "Enabled",
+   "purpose": "TypeScript and JavaScript code intelligence (definitions, references, errors). Needs `typescript-language-server` installed.",
+   "install": "/plugin marketplace add anthropics/claude-plugins-official then /plugin install typescript-lsp@claude-plugins-official"
   },
   {
    "name": "agent-skills",
@@ -1184,7 +1198,7 @@
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-21T17:23+05:30",
+  "checked_at": "2026-12-21T17:28+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1305,6 +1319,15 @@
  "changes": [
   {
    "date": "2026-12-21",
+   "added": [
+    "claude-md-management@claude-plugins-official",
+    "typescript-lsp@claude-plugins-official"
+   ],
+   "removed": [],
+   "changed": []
+  },
+  {
+   "date": "2026-12-21",
    "added": [],
    "removed": [],
    "changed": [
@@ -1347,9 +1370,9 @@
  ],
  "uncurated": [],
  "counts": {
-  "plugins": 6,
+  "plugins": 8,
   "cloud": 8,
   "skills": 84
  },
- "generated_at": "2026-12-21T17:23+05:30"
+ "generated_at": "2026-12-21T17:28+05:30"
 }
