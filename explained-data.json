@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-24T10:37+05:30",
+ "generated_at": "2026-12-24T10:39+05:30",
  "reviewed": "2026-12-24",
  "counts": {
-  "updates": 75,
-  "new_today": 7,
+  "updates": 59,
+  "new_today": 5,
   "tools": 51
  },
  "updates": [
@@ -34,23 +34,6 @@
    "points": [
     "Start with past work, even for an ordinary lookup. Claude-Mem now asks connected agents to check memory before searching code, files, apps, the web or another memory…",
     "Carry the rule across agents. Shared MCP instructions, native integrations and the copy-paste setup prompts include the same search order. Existing settings for MCP…"
-   ],
-   "relevant": false,
-   "first_seen": "2026-12-24"
-  },
-  {
-   "id": "rel:thedotmack/claude-mem:v17.20.0",
-   "source": "rel:thedotmack/claude-mem",
-   "group": "Tools",
-   "label": "Claude Mem",
-   "title": "Claude Mem v17.20.0",
-   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.0",
-   "date": "2026-12-23",
-   "what": "Saves notes from each session and brings them back later.",
-   "points": [
-    "Mark a rule or a tool once, and Claude-Mem brings it up when it fits. Top of mind is a short ranked list of the rules you keep repeating and the tools you name for a…",
-    "Agents can read and mark the list. Two new MCP tools, `top_of_mind` and `top_of_mind_mark`, and a new `top-of-mind` skill. An item rises when it is marked, repeated or…",
-    "The same list on every computer. Top of mind travels through Cloud Sync alongside your synced to-do lists, and reaches the Claude Cowork plugin through cmem.ai. To turn…"
    ],
    "relevant": false,
    "first_seen": "2026-12-24"
@@ -91,28 +74,17 @@
    "first_seen": "2026-12-24"
   },
   {
-   "id": "rel:upstash/context7:mcpb-v4.9.19",
+   "id": "rel:upstash/context7:ctx7@0.13.8",
    "source": "rel:upstash/context7",
    "group": "Tools",
    "label": "Context7",
-   "title": "Context7 mcpb-v4.9.19",
-   "url": "https://github.com/upstash/context7/releases/tag/mcpb-v4.9.19",
+   "title": "Context7 ctx7@0.13.8",
+   "url": "https://github.com/upstash/context7/releases/tag/ctx7%400.13.8",
    "date": "2026-12-22",
    "what": "Fetches the current documentation for the library version you use.",
-   "points": [],
-   "relevant": true,
-   "first_seen": "2026-12-24"
-  },
-  {
-   "id": "rel:upstash/context7:mcpb-v4.9.18",
-   "source": "rel:upstash/context7",
-   "group": "Tools",
-   "label": "Context7",
-   "title": "Context7 mcpb-v4.9.18",
-   "url": "https://github.com/upstash/context7/releases/tag/mcpb-v4.9.18",
-   "date": "2026-12-22",
-   "what": "Fetches the current documentation for the library version you use.",
-   "points": [],
+   "points": [
+    "1af9775: Rebuild Context7 stdio entries during setup so existing commands, arguments, and environment settings cannot redirect API keys. Preserve pinned package…"
+   ],
    "relevant": true,
    "first_seen": "2026-12-24"
   },
@@ -131,32 +103,6 @@
     "build: skip directories when locating license files (fix #24526 )"
    ],
    "relevant": false,
-   "first_seen": "2026-12-21"
-  },
-  {
-   "id": "rel:pbakaus/impeccable:skill-v4.13.20",
-   "source": "rel:pbakaus/impeccable",
-   "group": "Tools",
-   "label": "Impeccable",
-   "title": "Impeccable skill-v4.13.20",
-   "url": "https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.20",
-   "date": "2026-12-21",
-   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
-   "points": [],
-   "relevant": true,
-   "first_seen": "2026-12-21"
-  },
-  {
-   "id": "rel:pbakaus/impeccable:cli-v4.13.20",
-   "source": "rel:pbakaus/impeccable",
-   "group": "Tools",
-   "label": "Impeccable",
-   "title": "Impeccable cli-v4.13.20",
-   "url": "https://github.com/pbakaus/impeccable/releases/tag/cli-v4.13.20",
-   "date": "2026-12-21",
-   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
-   "points": [],
-   "relevant": true,
    "first_seen": "2026-12-21"
   },
   {
@@ -194,38 +140,21 @@
    "first_seen": "2026-12-21"
   },
   {
-   "id": "rel:safishamsi/graphify:v0.9.132",
-   "source": "rel:safishamsi/graphify",
+   "id": "rel:pbakaus/impeccable:loop-v0.3.2",
+   "source": "rel:pbakaus/impeccable",
    "group": "Tools",
-   "label": "Graphify",
-   "title": "Graphify v0.9.132",
-   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.132",
+   "label": "Impeccable",
+   "title": "Impeccable loop-v0.3.2",
+   "url": "https://github.com/pbakaus/impeccable/releases/tag/loop-v0.3.2",
    "date": "2026-12-20",
-   "what": "Builds a map of your code so Claude can find things faster.",
+   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
    "points": [
-    "go method calls resolve on composite-literal receivers (`Greeter{}.Greet()`, `(&Greeter{}).M()`, cross-package) (#6194, thanks @Gaurav-meena95) and on factory-typed or…",
-    "kotlin each overload in a class gets its own node so delegating overloads and self-recursion no longer collapse (#6118, thanks @lumpen-mya); a file using an explicit…",
-    "php `self::`/`static::`/`parent::`/`$this` resolve to the enclosing method's class inside closures (#6084, thanks @FazeelUsmani); and a nullsafe `$obj?->method()`…"
+    "Loop is no longer labelled Beta.",
+    "First run: Setup's last step lets you choose how Loop starts (small, docked or a window) and on which side. A new Loop starts on the side with the most room, and stays…",
+    "Artifact cards open at their final height instead of growing as they load. Hovering comment pins is smoother, and comments look and behave like the rest of Loop."
    ],
    "relevant": true,
    "first_seen": "2026-12-20"
-  },
-  {
-   "id": "rel:OthmanAdi/planning-with-files:v3.34.2",
-   "source": "rel:OthmanAdi/planning-with-files",
-   "group": "Tools",
-   "label": "Planning with Files",
-   "title": "Planning with Files v3.34.2",
-   "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.34.2",
-   "date": "2026-12-19",
-   "what": "Writes the plan and progress to files, so work survives a cleared or crashed session.",
-   "points": [
-    "The plan check ignores invalid names, linked plan directories and folders named `task_plan.md`. MastraCode reads and prints UTF-8 when the host defaults to a legacy…",
-    "Local history replay ends with the requested excerpts. The helper no longer directs the agent to run Git, update planning files or continue the task.",
-    "Metadata output explains that viewing excerpts requires a separate request."
-   ],
-   "relevant": false,
-   "first_seen": "2026-12-19"
   },
   {
    "id": "webkit:https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/",
@@ -240,21 +169,6 @@
     "Displaying spatial photos and immersive panoramas on the web is a lot easier in visionOS 27."
    ],
    "relevant": false,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "id": "new:khangvicky/Ui_Nexus_Agent",
-   "source": "discover",
-   "group": "New tools",
-   "label": "khangvicky/Ui_Nexus_Agent",
-   "title": "Ui_Nexus_Agent",
-   "url": "https://github.com/khangvicky/Ui_Nexus_Agent",
-   "date": "2026-12-18",
-   "what": "Let Claude Code, Codex and Antigravity chats on one Windows PC message each other by chat title — delivered instantly, even mid-task. No mouse control, one-command install.",
-   "points": [],
-   "relevant": false,
-   "reviewed": false,
-   "stars": 112,
    "first_seen": "2026-12-18"
   },
   {
@@ -449,16 +363,14 @@
    "title": "Stop Using One AI at a Time: The Council Skill",
    "url": "https://chaseai.io/blog/council-ai-models-check-each-others-work",
    "date": "2026-12-16",
-   "what": "AI is terrible at checking its own work. The free Council skill makes Claude, Codex, and Gemini verify each other — and the error-catching numbers back it up.",
+   "what": "A free skill that makes Claude, Codex and Gemini review each other's work.",
    "points": [
-    "Why Does a Second AI Model Catch More Errors?",
-    "Does This Actually Hold Up on Real Code?",
-    "Is It the Second Model, or Just a Fresh Pass?",
-    "What Is the Council Skill?",
-    "How Do You Install the Council Skill?"
+    "In the author's test Claude alone found 173 of 342 planted errors. Adding a second reviewer raised that to about 193.",
+    "A fresh Claude session helped almost as much as a different AI, so you can start with that for free.",
+    "Extra rounds use more tokens. The author made the skill, so treat the numbers with care."
    ],
    "relevant": false,
-   "reviewed": false,
+   "reviewed": true,
    "first_seen": "2026-12-16"
   },
   {
@@ -509,21 +421,6 @@
    "first_seen": "2026-12-12"
   },
   {
-   "id": "new:Phantom-Con-Artist/unparalleled-motion-design",
-   "source": "discover",
-   "group": "New tools",
-   "label": "Phantom-Con-Artist/unparalleled-motion-design",
-   "title": "unparalleled-motion-design",
-   "url": "https://github.com/Phantom-Con-Artist/unparalleled-motion-design",
-   "date": "2026-12-12",
-   "what": "Skills that make coding agents (Claude Code first) direct motion-graphics video, not slideshows: authentic brand kits, 2D/3D blends, joins that carry something, evidence-checked output.",
-   "points": [],
-   "relevant": false,
-   "reviewed": false,
-   "stars": 117,
-   "first_seen": "2026-12-12"
-  },
-  {
    "id": "chrome-blog:https://developer.chrome.com/blog/chrome-devtools-agentic-era-2026?hl=en",
    "source": "chrome-blog",
    "group": "Frameworks and web",
@@ -556,23 +453,6 @@
    "relevant": false,
    "reviewed": true,
    "first_seen": "2026-12-11"
-  },
-  {
-   "id": "rel:microsoft/playwright-cli:v0.1.26",
-   "source": "rel:microsoft/playwright-cli",
-   "group": "Tools",
-   "label": "Playwright CLI",
-   "title": "Playwright CLI v0.1.26",
-   "url": "https://github.com/microsoft/playwright-cli/releases/tag/v0.1.26",
-   "date": "2026-12-10",
-   "what": "Lets Claude drive a browser with short commands: click, type, take a screenshot.",
-   "points": [
-    "🎬 Record MP4 videos without ffmpeg (microsoft/playwright#43999) — `playwright-cli video-start demo.mp4` records AV1 video with Chromium's built-in encoder.…",
-    "📸 See what changed without rereading the page (microsoft/playwright#44563) — action replies name snapshot revisions and show small changes inline, so agents can follow…",
-    "🗂️ Pick the browser profile with your logins — `playwright-cli list --all` shows installed Chrome and Edge profiles by their browser names and prints an attach command…"
-   ],
-   "relevant": false,
-   "first_seen": "2026-12-10"
   },
   {
    "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
@@ -702,39 +582,19 @@
    "first_seen": "2026-12-08"
   },
   {
-   "id": "art:https://vmobify.com/blog/claude-code-mobile-skills-plugins-mcp",
-   "source": "vmobify",
-   "group": "Guides",
-   "label": "Vmobify",
-   "title": "Claude Code Mobile Skills, Plugins & MCP: Verified List",
-   "url": "https://vmobify.com/blog/claude-code-mobile-skills-plugins-mcp",
-   "date": "2026-12-08",
-   "what": "Verified Claude Code skills, plugins and MCP servers for Expo, React Native, Flutter, iOS and Android, plus five corrections and three ready-made stacks.",
-   "points": [
-    "How should you read this directory?",
-    "What is the difference between skills, plugins, MCP and AGENTS.md?",
-    "Which five corrections are worth publishing?",
-    "Why is Expo the strongest option in the category?",
-    "Which React Native skill sets are worth installing?"
-   ],
-   "relevant": false,
-   "reviewed": false,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "id": "new:Justin-sky/experience-engine-skill",
+   "id": "new:VaneAi888/dinggao-ui",
    "source": "discover",
    "group": "New tools",
-   "label": "Justin-sky/experience-engine-skill",
-   "title": "experience-engine-skill",
-   "url": "https://github.com/Justin-sky/experience-engine-skill",
-   "date": "2026-12-07",
-   "what": "The Game Design Constitution for AI Agents in the Post-Game-Dev Era — distilled from Designing Games (《体验引擎》). One-line install for Claude Code, Cursor, Codex, Antigravity & 40+ agents.",
+   "label": "VaneAi888/dinggao-ui",
+   "title": "dinggao-ui",
+   "url": "https://github.com/VaneAi888/dinggao-ui",
+   "date": "2026-12-04",
+   "what": "12 zero-dependency, 60fps WebGL2 liquid glass & Canvas UI motion finals (MIT) built for Gemini, Grok Build (ex-Cursor), and Claude Code.",
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 245,
-   "first_seen": "2026-12-07"
+   "stars": 83,
+   "first_seen": "2026-12-04"
   },
   {
    "id": "art:https://chaseai.io/blog/claude-3d-blender-threejs-workflow",
@@ -744,37 +604,15 @@
    "title": "How to Turn Claude Into a 3D Genius With Blender and Three.js",
    "url": "https://chaseai.io/blog/claude-3d-blender-threejs-workflow",
    "date": "2026-12-04",
-   "what": "A six-step workflow for building complex 3D assets in Blender with Claude Code — multi-agent builders, blind verification agents, and a Three.js web port.",
+   "what": "A six-step way to build a detailed 3D object in Blender and move it to a web page.",
    "points": [
-    "What Is the Claude + Blender + Three.js Workflow?",
-    "How Do You Set the Quality Bar? (Step 1: Inspiration and Gallery)",
-    "How Do You Make a Parts File for Blender? (Step 2)",
-    "How Do You Build in Blender With Multiple Agents? (Step 3)",
-    "Why Do You Need Blind Verification Agents? (Step 4)"
+    "Write the size and position of every part in a file before building anything.",
+    "Let a fresh agent compare the model with the reference picture.",
+    "The example cost about $776 at API prices, so start with something small."
    ],
    "relevant": false,
-   "reviewed": false,
+   "reviewed": true,
    "first_seen": "2026-12-04"
-  },
-  {
-   "id": "art:https://chaseai.io/blog/how-to-build-claude-agentic-os",
-   "source": "chaseai",
-   "group": "Guides",
-   "label": "Chase AI",
-   "title": "How to Build a Claude Agentic OS",
-   "url": "https://chaseai.io/blog/how-to-build-claude-agentic-os",
-   "date": "2026-12-03",
-   "what": "A Claude agentic OS is a three-layer system — a skill library, an Obsidian second brain, and a voice-driven dashboard — that turns Claude Code into a personal assistant you run your whole day through. Here's exactly how to build one.",
-   "points": [
-    "What Is a Claude Agentic OS?",
-    "How Does the Architecture Work?",
-    "How Do You Build the Skill Library?",
-    "How Do You Set Up the Obsidian Second Brain?",
-    "How Do You Build the Dashboard and Voice Interface?"
-   ],
-   "relevant": false,
-   "reviewed": false,
-   "first_seen": "2026-12-03"
   },
   {
    "id": "art:https://chaseai.io/blog/become-top-1-percent-claude-code-user",
@@ -784,16 +622,14 @@
    "title": "How to Become a Top 1% Claude Code User (2027 Guide)",
    "url": "https://chaseai.io/blog/become-top-1-percent-claude-code-user",
    "date": "2026-12-03",
-   "what": "The exact five moves that turn Claude from a chatbot into a system that works for you — install, prompting, skills, automations, outside tools, and multi-agent verification.",
+   "what": "General Claude Code habits. Only a small part is about frontend.",
    "points": [
-    "How Do You Install Claude Code and Which Plan Should You Pick?",
-    "What Makes a Good Claude Prompt?",
-    "Which Claude Model and Effort Level Should You Use?",
-    "What Are Claude Skills and Why Do They Matter?",
-    "How Do You Turn Claude Skills Into Automations?"
+    "Give a goal, context and example screenshots, and ask Claude to question you first.",
+    "Turn instructions you repeat into a skill.",
+    "It promotes a paid course and shows no measurements."
    ],
    "relevant": false,
-   "reviewed": false,
+   "reviewed": true,
    "first_seen": "2026-12-03"
   },
   {
@@ -827,19 +663,6 @@
     "Broad language and document coverage (`engine/trim2/units.go`, `semantic.go`): adds declaration/unit pooling, rare-symbol pinning, and boilerplate template folding…",
     "Reproducible 32-task Direct vs Caveman benchmark (`benchmarks/trim2-bench/`): exercises real `caveman-proxy`, `caveman-mcp`, and `codemode` binaries across 26 coding &…"
    ],
-   "relevant": false,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "id": "rel:JuliusBrussee/caveman:bin-v5.1.0",
-   "source": "rel:JuliusBrussee/caveman",
-   "group": "Tools",
-   "label": "Caveman",
-   "title": "Caveman bin-v5.1.0",
-   "url": "https://github.com/JuliusBrussee/caveman/releases/tag/bin-v5.1.0",
-   "date": "2026-11-30",
-   "what": "Makes Claude answer in very few words to save tokens.",
-   "points": [],
    "relevant": false,
    "first_seen": "2026-11-30"
   },
@@ -912,21 +735,6 @@
    "first_seen": "2026-11-29"
   },
   {
-   "id": "new:hminhphi/kicad-pcb-workflow",
-   "source": "discover",
-   "group": "New tools",
-   "label": "hminhphi/kicad-pcb-workflow",
-   "title": "kicad-pcb-workflow",
-   "url": "https://github.com/hminhphi/kicad-pcb-workflow",
-   "date": "2026-11-28",
-   "what": "Agent skills (Claude Code, Codex, OpenCode, Antigravity) for PCB design with KiCad + the KiCad MCP server: workflow, scripts, self-routing, verification, current check, fab export, lessons learned",
-   "points": [],
-   "relevant": false,
-   "reviewed": false,
-   "stars": 161,
-   "first_seen": "2026-11-28"
-  },
-  {
    "id": "rel:yusufkaraaslan/Skill_Seekers:v3.11.0",
    "source": "rel:yusufkaraaslan/Skill_Seekers",
    "group": "Tools",
@@ -964,26 +772,6 @@
    "first_seen": "2026-11-26"
   },
   {
-   "id": "art:https://agentcraft.dev/en/blog/unslop-skills-claude-tested-2026-11/",
-   "source": "agentcraft",
-   "group": "Guides",
-   "label": "AgentCraft",
-   "title": "Unslop skills for Claude: 6 anti AI writing skills tested on the same 4 drafts, against a one line prompt",
-   "url": "https://agentcraft.dev/en/blog/unslop-skills-claude-tested-2026-11/",
-   "date": "2026-11-26",
-   "what": "We sorted the 55 anti slop skills in our catalog, then ran six English prose skills, including rstack's unslop and blader's humanizer, on four AI sounding drafts with Haiku. A plain one line prompt already removed 89% of the tells and…",
-   "points": [
-    "Summary",
-    "Our picks",
-    "How we tested",
-    "Results",
-    "What to ignore"
-   ],
-   "relevant": false,
-   "reviewed": false,
-   "first_seen": "2026-11-26"
-  },
-  {
    "id": "new:uxpilot-ai/frontend-design-skill",
    "source": "discover",
    "group": "New tools",
@@ -996,6 +784,26 @@
    "relevant": false,
    "reviewed": false,
    "stars": 212,
+   "first_seen": "2026-11-25"
+  },
+  {
+   "id": "art:https://chaseai.io/blog/mcp-2-0-biggest-upgrade-skills-tasks-elicitation",
+   "source": "chaseai",
+   "group": "Guides",
+   "label": "Chase AI",
+   "title": "MCP 2.0: The Biggest MCP Upgrade in Two Years",
+   "url": "https://chaseai.io/blog/mcp-2-0-biggest-upgrade-skills-tasks-elicitation",
+   "date": "2026-11-25",
+   "what": "Anthropic shipped four major MCP upgrades at once — skills over MCP, background tasks, elicitation, and file uploads. Here is what changed and what it means for you.",
+   "points": [
+    "What Was Wrong With MCP 1.0?",
+    "What Is \"Skills Over MCP\"?",
+    "How Do Background Tasks Work in MCP?",
+    "What Is Elicitation in MCP?",
+    "What Are File Uploads in MCP?"
+   ],
+   "relevant": false,
+   "reviewed": false,
    "first_seen": "2026-11-25"
   },
   {
@@ -1014,46 +822,6 @@
    ],
    "relevant": true,
    "first_seen": "2026-11-24"
-  },
-  {
-   "id": "art:https://agentcraft.dev/en/blog/claude-code-modernization-plugin-test-2026-11/",
-   "source": "agentcraft",
-   "group": "Guides",
-   "label": "AgentCraft",
-   "title": "Claude Code's Modernization Plugin, Tested: Business Rules From a Legacy Perl App",
-   "url": "https://agentcraft.dev/en/blog/claude-code-modernization-plugin-test-2026-11/",
-   "date": "2026-11-24",
-   "what": "Anthropic's code-modernization plugin for Claude Code mines business rules out of legacy code with dozens of agents and a referee for every citation. On a 255-line Perl billing app with 16 planted rules, Haiku, it found 15 to 16 and plain…",
-   "points": [
-    "Summary",
-    "How we tested",
-    "Results",
-    "Our picks",
-    "What to ignore"
-   ],
-   "relevant": false,
-   "reviewed": false,
-   "first_seen": "2026-11-24"
-  },
-  {
-   "id": "art:https://agentcraft.dev/en/blog/jane-street-agent-skills-socratic-tutor-test-2026-11/",
-   "source": "agentcraft",
-   "group": "Guides",
-   "label": "AgentCraft",
-   "title": "Agent Skills from Jane Street, Tested: socratic-tutor Turns Claude Code Into a Questioner",
-   "url": "https://agentcraft.dev/en/blog/jane-street-agent-skills-socratic-tutor-test-2026-11/",
-   "date": "2026-11-23",
-   "what": "Agent skills from Jane Street: the janestreet/agent_skills repo on GitHub holds one skill, socratic-tutor. We had Claude Code teach SQL joins to a simulated learner with hidden misconceptions, nine sessions on Haiku. The skill loaded on a…",
-   "points": [
-    "Summary",
-    "How we tested",
-    "Results",
-    "Our picks",
-    "Agent skills from Jane Street: the repo three weeks on"
-   ],
-   "relevant": false,
-   "reviewed": false,
-   "first_seen": "2026-11-23"
   },
   {
    "id": "art:https://agentcraft.dev/en/blog/grill-me-skill-claude-code-test-2026-11/",
@@ -1083,16 +851,15 @@
    "title": "Impeccable, Emil Kowalski and Web Design Guidelines Compared: One Landing Page, Measured",
    "url": "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/",
    "date": "2026-11-21",
-   "what": "Round two of our Claude design skills test. Claude Code built the same landing page with Impeccable, with Emil Kowalski's design skill and as a baseline, then Vercel's Web Design Guidelines reviewed the baseline. Impeccable looked the…",
+   "what": "The same landing page built with three skills you already have, then measured in Chrome.",
    "points": [
-    "Summary",
-    "How we tested",
-    "Results",
-    "Our picks",
-    "What to ignore"
+    "New page with a strong look: Impeccable. It was the only one with no accessibility errors, and took about three times as long.",
+    "A page you already like: Emil's skill, for motion and button feedback. Check text contrast afterwards.",
+    "Before shipping: Web Design Guidelines, plus a separate accessibility checker, because contrast problems stayed.",
+    "One brief, two runs each, on a small model."
    ],
    "relevant": false,
-   "reviewed": false,
+   "reviewed": true,
    "first_seen": "2026-11-21"
   },
   {
@@ -1153,26 +920,6 @@
    "first_seen": "2026-11-18"
   },
   {
-   "id": "art:https://agentcraft.dev/en/blog/claude-trader-skills-paper-test-2026-11/",
-   "source": "agentcraft",
-   "group": "Guides",
-   "label": "AgentCraft",
-   "title": "Claude Trader Skills Tested in Paper Mode: Who Places the Order, and Who Says Wait",
-   "url": "https://agentcraft.dev/en/blog/claude-trader-skills-paper-test-2026-11/",
-   "date": "2026-11-18",
-   "what": "We ran four Claude Code trading skills on Haiku on a machine with zero broker keys: the day-trader pack, its time machine, an A-share paper exchange and a Hyperliquid trading desk. Ten runs cost $0.12. The two that can place real orders…",
-   "points": [
-    "Summary",
-    "How we tested",
-    "Results",
-    "Our picks",
-    "What to ignore"
-   ],
-   "relevant": false,
-   "reviewed": false,
-   "first_seen": "2026-11-18"
-  },
-  {
    "id": "nextjs-blog:https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
    "source": "nextjs-blog",
    "group": "Frameworks and web",
@@ -1203,44 +950,23 @@
    "first_seen": "2026-11-17"
   },
   {
-   "id": "art:https://agentcraft.dev/en/blog/claude-code-game-studios-test-2026-11/",
+   "id": "art:https://agentcraft.dev/en/blog/where-to-find-claude-skills/",
    "source": "agentcraft",
    "group": "Guides",
    "label": "AgentCraft",
-   "title": "Claude Code Game Studios, Tested: 20 Browser Games Built Two Ways",
-   "url": "https://agentcraft.dev/en/blog/claude-code-game-studios-test-2026-11/",
-   "date": "2026-11-16",
-   "what": "We gave Claude Code five game ideas twice each, once as plain Claude Code and once inside the Claude Code Game Studios template with /prototype, then loaded all 20 games in a headless browser. Both built every game. The template added a…",
+   "title": "Where to Find Claude Skills: 5 Directories Compared by Size, Freshness and Install",
+   "url": "https://agentcraft.dev/en/blog/where-to-find-claude-skills/",
+   "date": "2026-11-14",
+   "what": "We counted what skills.sh, SkillsMP, Claude Marketplaces, Anthropic's own repos and AgentCraft list, how often each updates, and how you install from each.",
    "points": [
-    "Summary",
-    "How we tested",
     "Results",
-    "Our picks",
-    "What to ignore"
+    "The Claude skills marketplace inside Claude Code",
+    "What to ignore",
+    "Limitations"
    ],
    "relevant": false,
    "reviewed": false,
-   "first_seen": "2026-11-16"
-  },
-  {
-   "id": "art:https://agentcraft.dev/en/blog/academic-research-skills-claude-code-2026-11/",
-   "source": "agentcraft",
-   "group": "Guides",
-   "label": "AgentCraft",
-   "title": "Academic Research Skills for Claude Code, Tested: 110 Peer Reviews of Flawed Manuscripts",
-   "url": "https://agentcraft.dev/en/blog/academic-research-skills-claude-code-2026-11/",
-   "date": "2026-11-15",
-   "what": "We planted 30 known flaws in 10 short manuscripts and had Claude Code review each one three times as plain Claude Code, with Imbad0202's academic-paper-reviewer and with K-Dense's peer-review. All three found nearly every flaw. The skills…",
-   "points": [
-    "Summary",
-    "How we tested",
-    "Results",
-    "Our picks",
-    "What to ignore"
-   ],
-   "relevant": false,
-   "reviewed": false,
-   "first_seen": "2026-11-15"
+   "first_seen": "2026-11-14"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
@@ -1374,7 +1100,8 @@
    "src": [
     "https://chaseai.io/blog/claude-code-design-github-repos",
     "https://chaseai.io/blog/claude-code-frontend-design-skills",
-    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
    ],
    "match": [
     "impeccable"
@@ -1588,7 +1315,8 @@
     "npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines"
    ],
    "src": [
-    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
    ],
    "match": [
     "web-design-guidelines"
@@ -1656,7 +1384,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 145228,
+   "stars": 145230,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1747,7 +1475,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 211376,
+   "stars": 211377,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1857,7 +1585,8 @@
     "npx skills@latest add emilkowalski/skills"
    ],
    "src": [
-    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
    ],
    "match": [
     "emil-design-eng",
@@ -2005,7 +1734,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64353,
+   "stars": 64355,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2112,7 +1841,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 211376,
+   "stars": 211377,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2162,7 +1891,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36297,
+   "stars": 36298,
    "pushed": "2026-12-11",
    "archived": false,
    "release": {
@@ -2187,7 +1916,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 356376,
+   "stars": 356377,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2240,7 +1969,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 211376,
+   "stars": 211377,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2289,7 +2018,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 211376,
+   "stars": 211377,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2420,7 +2149,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 164422,
+   "stars": 164423,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2591,7 +2320,8 @@
    "cmd": "/code-review",
    "src": [
     "https://code.claude.com/docs/en/commands",
-    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+    "https://chaseai.io/blog/council-ai-models-check-each-others-work"
    ]
   },
   {
@@ -2639,6 +2369,18 @@
    ]
   },
   {
+   "url": "https://chaseai.io/blog/council-ai-models-check-each-others-work",
+   "title": "Stop Using One AI at a Time: The Council Skill",
+   "by": "Chase AI",
+   "date": "2026-12-16",
+   "what": "A free skill that makes Claude, Codex and Gemini review each other's work.",
+   "points": [
+    "In the author's test Claude alone found 173 of 342 planted errors. Adding a second reviewer raised that to about 193.",
+    "A fresh Claude session helped almost as much as a different AI, so you can start with that for free.",
+    "Extra rounds use more tokens. The author made the skill, so treat the numbers with care."
+   ]
+  },
+  {
    "url": "https://chaseai.io/blog/anthropic-new-rules-claude-code-2027",
    "title": "Anthropic's New Rules for Claude Code in 2027",
    "by": "Chase AI",
@@ -2664,6 +2406,30 @@
    ]
   },
   {
+   "url": "https://chaseai.io/blog/claude-3d-blender-threejs-workflow",
+   "title": "How to Turn Claude Into a 3D Genius With Blender and Three.js",
+   "by": "Chase AI",
+   "date": "2026-12-04",
+   "what": "A six-step way to build a detailed 3D object in Blender and move it to a web page.",
+   "points": [
+    "Write the size and position of every part in a file before building anything.",
+    "Let a fresh agent compare the model with the reference picture.",
+    "The example cost about $776 at API prices, so start with something small."
+   ]
+  },
+  {
+   "url": "https://chaseai.io/blog/become-top-1-percent-claude-code-user",
+   "title": "How to Become a Top 1% Claude Code User (2027 Guide)",
+   "by": "Chase AI",
+   "date": "2026-12-03",
+   "what": "General Claude Code habits. Only a small part is about frontend.",
+   "points": [
+    "Give a goal, context and example screenshots, and ask Claude to question you first.",
+    "Turn instructions you repeat into a skill.",
+    "It promotes a paid course and shows no measurements."
+   ]
+  },
+  {
    "url": "https://chaseai.io/blog/claude-code-design-github-repos",
    "title": "10 GitHub Repos That Turn Claude Into a Design God",
    "by": "Chase AI",
@@ -2673,6 +2439,19 @@
     "Impeccable suits a site you already have. Taste Skill and Hallmark suit a new one.",
     "`/jury` can grade a finished site.",
     "The Blender projects need extra setup."
+   ]
+  },
+  {
+   "url": "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/",
+   "title": "Impeccable, Emil Kowalski and Web Design Guidelines Compared: One Landing Page, Measured",
+   "by": "AgentCraft",
+   "date": "2026-11-21",
+   "what": "The same landing page built with three skills you already have, then measured in Chrome.",
+   "points": [
+    "New page with a strong look: Impeccable. It was the only one with no accessibility errors, and took about three times as long.",
+    "A page you already like: Emil's skill, for motion and button feedback. Check text contrast afterwards.",
+    "Before shipping: Web Design Guidelines, plus a separate accessibility checker, because contrast problems stayed.",
+    "One brief, two runs each, on a small model."
    ]
   },
   {
@@ -2862,7 +2641,7 @@
    "label": "AgentCraft",
    "url": "https://agentcraft.dev/rss.xml",
    "status": "ok",
-   "count": 10
+   "count": 5
   },
   {
    "id": "designrevision",
@@ -2876,14 +2655,14 @@
    "label": "Vmobify",
    "url": "https://vmobify.com/sitemap.xml",
    "status": "ok",
-   "count": 2
+   "count": 1
   },
   {
    "id": "discover",
    "label": "New projects on GitHub",
    "url": "https://github.com/search?q=claude+skill+frontend&type=repositories",
    "status": "ok",
-   "count": 10
+   "count": 7
   }
  ]
 }
