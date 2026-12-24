@@ -2,7 +2,7 @@
 // show for the first moment and stay if a model cannot load.
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { loadBody, poseBody } from './bodies.js';
+import { loadBody, poseBody, strideOf } from './bodies.js';
 import { lit, loft, softDot } from './surfaces.js';
 import { DESKS } from './world.js';
 
@@ -85,14 +85,14 @@ export function makePerson(id) {
   });
   const cup = part([['#ece8e0', loft([[-0.045, 0.03, 0.03], [-0.04, 0.034, 0.034], [0.045, 0.04, 0.04], [0.047, 0.036, 0.036], [0.03, 0.034, 0.034]], 20)], ['#3a2216', new T.CylinderGeometry(0.034, 0.034, 0.004, 18).translate(0, 0.034, 0)]]); cup.visible = false; cup.position.set(-0.02, -0.29, 0.066); J.foreR.add(cup); J.cup = cup;
   const shade = new T.Mesh(new T.CircleGeometry(0.46, 24).rotateX(-Math.PI / 2), (makePerson.shade ??= new T.MeshBasicMaterial({ map: softDot(), transparent: true, depthWrite: false }))); shade.position.y = 0.032; root.add(shade);
-  return { id, root, J, phase: 0 };
+  return { id, root, J, phase: 0, v: PACE };
 }
 /** Swaps the simple body for the realistic one once it has loaded. */
 export function dress(p) {
   return loadBody(p.id).then((R) => { p.J.hip.visible = false; p.cup = new T.Mesh(p.J.cup.geometry, p.J.cup.material); p.cup.visible = false; p.root.add(R.scene, p.cup); p.J = { ...p.J, head: R.B.head }; p.R = R; }).catch((e) => console.warn('Using the simple body for ' + p.id + ':', e.message));
 }
 /** Moves the step cycle on by the distance walked, so feet do not slide. */
-export function stepOn(p, metres, amp = 1) { const leg = p.R ? p.R.hip : 0.84; p.phase += metres / (2 * leg * (Math.sin(0.44 * amp) + Math.sin(0.19 * amp))); }
+export function stepOn(p, metres) { p.phase += metres / (p.R ? strideOf(p.R, p.v) : 1.3); }
 
 /** Move the joints towards a pose. t is time in seconds, k is how fast to blend. */
 export function pose(p, name, t, k, amp = 1) {
@@ -118,6 +118,7 @@ const BREAKS = [
   { at: [5.4, -8.4], to: [5.2, -9], face: 3.14, pose: 'stand' }, { at: [10.8, 7.2], to: [10.8, 7.5], face: 0, pose: 'stand' }, { at: [5.8, 8.2], to: [5.8, 7.7], face: 3.14, pose: 'stand' },
 ];
 const taken = new Set();
+export const PACE = 1.2, TOP = 1.8; // walking speeds in metres a second: the agents, and you with the joystick pushed right out
 
 /** Decides what an agent does. Only its state is real; the coffee breaks are there to bring the room to life. */
 export class Worker {
@@ -131,7 +132,7 @@ export class Worker {
   update(dt, near) {
     this.clock += dt; const p = this.root.position; let name;
     if (this.mode === 'walk') {
-      const n = this.way[0], dx = n[0] - p.x, dz = n[1] - p.z, l = Math.hypot(dx, dz), step = 1.35 * dt; name = 'walk';
+      const n = this.way[0], dx = n[0] - p.x, dz = n[1] - p.z, l = Math.hypot(dx, dz), step = PACE * dt; name = 'walk';
       if (near) name = 'stand'; else if (l <= step) { p.x = n[0]; p.z = n[1]; this.way.shift(); if (!this.way.length) { this.mode = this.then; this.left = this.mode === 'desk' ? 35 + Math.random() * 45 : 14 + Math.random() * 14; } } else { p.x += (dx / l) * step; p.z += (dz / l) * step; stepOn(this, step); this.aim(Math.atan2(dx, dz), dt); }
     } else {
       name = this.mode === 'break' ? this.spot.pose : this.state === 'late' ? 'sleep' : this.state === 'failed' ? 'worry' : 'type';
