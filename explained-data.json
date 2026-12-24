@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T11:11+05:30",
+ "generated_at": "2026-12-24T13:03+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 59,
@@ -676,7 +676,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 422,
+   "stars": 424,
    "first_seen": "2026-11-30"
   },
   {
@@ -1096,7 +1096,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160266,
+   "stars": 160275,
    "pushed": "2026-12-24",
    "archived": false,
    "release": {
@@ -1127,7 +1127,7 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 130261,
+   "stars": 130306,
    "pushed": "2026-12-24",
    "archived": false,
    "release": {
@@ -1156,7 +1156,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 72386,
+   "stars": 72407,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1179,7 +1179,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 133003,
+   "stars": 133045,
    "pushed": "2026-12-24",
    "archived": false,
    "release": {
@@ -1210,8 +1210,8 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 168806,
-   "pushed": "2026-12-23",
+   "stars": 168913,
+   "pushed": "2026-12-24",
    "archived": false,
    "release": {
     "tag": "v2.15.0",
@@ -1261,7 +1261,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1192,
+   "stars": 1193,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1301,7 +1301,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 250,
+   "stars": 251,
    "pushed": "2026-09-26",
    "archived": false
   },
@@ -1408,7 +1408,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 145247,
+   "stars": 145329,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1428,7 +1428,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 18863,
+   "stars": 18870,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1499,7 +1499,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 211387,
+   "stars": 211424,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1522,7 +1522,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 131446,
+   "stars": 131457,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1547,7 +1547,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 54949,
+   "stars": 54954,
    "pushed": "2026-12-23",
    "archived": false
   },
@@ -1566,7 +1566,7 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7220,
+   "stars": 7222,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1617,7 +1617,7 @@
     "animate"
    ],
    "installed": true,
-   "stars": 67767,
+   "stars": 67791,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1637,7 +1637,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3411,
+   "stars": 3412,
    "pushed": "2026-12-05",
    "archived": false
   },
@@ -1658,7 +1658,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3103,
+   "stars": 3104,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1697,7 +1697,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 514,
+   "stars": 515,
    "pushed": "2026-12-03",
    "archived": false
   },
@@ -1758,7 +1758,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64362,
+   "stars": 64391,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1783,7 +1783,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16177,
+   "stars": 16179,
    "pushed": "2026-12-21",
    "archived": false,
    "release": {
@@ -1810,7 +1810,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41395,
+   "stars": 41399,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1866,7 +1866,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 211387,
+   "stars": 211424,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1889,7 +1889,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 66886,
+   "stars": 66891,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1916,7 +1916,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36300,
+   "stars": 36306,
    "pushed": "2026-12-11",
    "archived": false,
    "release": {
@@ -1942,7 +1942,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 356391,
+   "stars": 356466,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1967,7 +1967,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28766,
+   "stars": 28765,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1995,7 +1995,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 211387,
+   "stars": 211424,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2044,7 +2044,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 211387,
+   "stars": 211424,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2067,7 +2067,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160266,
+   "stars": 160275,
    "pushed": "2026-12-24",
    "archived": false,
    "release": {
@@ -2093,7 +2093,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 342995,
+   "stars": 343030,
    "pushed": "2026-12-24",
    "archived": false,
    "release": {
@@ -2121,7 +2121,7 @@
     "claude-mem"
    ],
    "installed": false,
-   "stars": 123986,
+   "stars": 123995,
    "pushed": "2026-12-24",
    "archived": false,
    "release": {
@@ -2148,7 +2148,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 128482,
+   "stars": 128508,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2175,7 +2175,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 164430,
+   "stars": 164457,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2198,7 +2198,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 327567,
+   "stars": 327607,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2265,7 +2265,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 4927,
+   "stars": 4928,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -2387,6 +2387,16 @@
    "src": [
     "https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
     "https://code.claude.com/docs/en/commands"
+   ]
+  },
+  {
+   "name": "Connect Claude to Gemini",
+   "what": "Claude Code cannot make photos, watch a video with sound or speak. Google's `gemini-api` tool lets it ask Gemini to do those jobs.",
+   "how": "Follow the Claude + Gemini Guide on this site. Video and voice work on a free key; images need billing.",
+   "cmd": "npx skills add google-gemini/gemini-skills --skill gemini-api-cli --global",
+   "src": [
+    "https://vishalintersmart.github.io/ViZKiD-Cortex/gemini-guide.html",
+    "https://github.com/google-gemini/gemini-api-cli"
    ]
   }
  ],
