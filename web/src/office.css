@@ -1,4 +1,4 @@
-/* Office view. Verdana, sentence case, dark glass panels over a warm room. */
+/* Office view. Verdana, sentence case, dark panels over a daylit room. */
 :root { --ink: #12131e; --panel: rgba(18, 19, 30, .9); --line: #34374d; --text: #f0eef8; --soft: #b5b4c9; --accent: #9db0ff; --ok: #5fe0a0; --late: #ffcf5c; --failed: #ff9a94; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
@@ -47,6 +47,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .no3d #stage canvas, .no3d #tags, .no3d #modes, .no3d #rooms, .no3d #light { display: none; }
 .walk #side, .walk #news, .walk #rooms { display: none; } .walk #eyes { display: flex; } .walk #keys { display: block; }
 @media (pointer: coarse) { .walk #pad, .walk #talk { display: block; } .walk #keys { display: none; } }
+
+@media (min-width: 861px) and (max-width: 1260px) { #side, #news { top: 122px; } #news { max-height: calc(100% - 194px); } }
 
 @media (max-width: 860px) {
   .top { inset: 8px 8px auto; gap: 6px; } .brand { display: none; } .seg > * { padding: 9px 11px; min-height: 40px; font-size: 12px; } #light { padding: 11px 12px; font-size: 12px; } #rooms { order: 9; }

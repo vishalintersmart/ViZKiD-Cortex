@@ -1,48 +1,88 @@
-// The low-poly staff. Each body is a small set of boxes on joints; poses only turn the joints.
+// The staff. Each body is a set of smooth shapes on joints; poses only turn the joints.
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { lit, loft, softDot } from './surfaces.js';
 import { DESKS } from './world.js';
 
 const LOOK = {
-  a1: { skin: '#c98d66', hair: '#2a1d1a', top: '#f0705a', legs: '#2f3a55', cap: '#c94b3b', bag: '#8a5a3a' },
-  a2: { skin: '#e3ae86', hair: '#6b4128', top: '#f2b33d', legs: '#3d4a42', helmet: '#ffd85e', belt: '#7a4b30' },
-  a3: { skin: '#8f5b3f', hair: '#171419', top: '#4aa8f0', legs: '#3a3548', phones: '#f4f1ea', long: true },
-  a4: { skin: '#f0c5a2', hair: '#b9552f', top: '#a77bf3', legs: '#2b2d3b', glasses: '#22232d', tie: '#ffcf5c' },
-  you: { skin: '#c98d66', hair: '#22181a', top: '#f4f1ea', legs: '#34405e', tie: '#e2574c' },
+  a1: { skin: '#b87c58', hair: '#1f1613', top: '#a8523f', legs: '#2c3444', shoe: '#2a211c', beard: true, card: true },
+  a2: { skin: '#dba583', hair: '#5a3823', top: '#b98a35', legs: '#3a3f3c', shoe: '#4a3426', rolled: true, build: 1.06 },
+  a3: { skin: '#87563c', hair: '#120f12', top: '#3f7396', legs: '#26262e', shoe: '#e6e2da', phones: '#d9d7d2', long: true, slim: true },
+  a4: { skin: '#ecc3a4', hair: '#8f4526', top: '#6d5c93', legs: '#2b2d38', shoe: '#1d1b1f', glasses: '#1b1b20', jacket: '#383c48', slim: true, bun: true },
+  you: { skin: '#b87c58', hair: '#17110f', top: '#dfe3e8', legs: '#2d3a52', shoe: '#5a3d2a', rolled: true },
 };
-const mat = new T.MeshLambertMaterial({ vertexColors: true });
-function part(list) { // [color, x, y, z, w, h, d] boxes, or ready geometries with a color
+let skinMat; const mat = () => (skinMat ??= lit(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.72 })));
+const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const dark = (c, k) => '#' + new T.Color(c).multiplyScalar(k).getHexString();
+function part(list) { // [color, geometry, optional function that tints each point]
   const c = new T.Color();
-  return new T.Mesh(mergeGeometries(list.map(([color, a, y, z, w, h, d]) => {
-    let g = typeof a === 'number' ? new T.BoxGeometry(w, h, d).translate(a, y, z) : a; if (g.index) g = g.toNonIndexed(); g.deleteAttribute('uv'); g.computeVertexNormals();
-    c.set(color); const n = g.attributes.position.count, col = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new T.BufferAttribute(col, 3)); return g;
-  })), mat);
+  return new T.Mesh(mergeGeometries(list.map(([color, geo, tint]) => {
+    const g = geo.index ? geo.toNonIndexed() : geo; g.deleteAttribute('uv'); c.set(color); const P = g.attributes.position, col = new Float32Array(P.count * 3);
+    for (let i = 0; i < P.count; i++) { const k = tint ? tint(P.getX(i), P.getY(i), P.getZ(i)) : 1; Array.isArray(k) ? col.set([c.r * k[0], c.g * k[1], c.b * k[2]], i * 3) : col.set([c.r * k, c.g * k, c.b * k], i * 3); } g.setAttribute('color', new T.BufferAttribute(col, 3)); return g;
+  })), mat());
 }
 const joint = (parent, x, y, z) => { const g = new T.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+const oval = (a, b, c, x, y, z, n = 14) => new T.SphereGeometry(1, n, Math.round(n * 0.75)).scale(a, b, c).translate(x, y, z);
+
+/* The head is a ball pushed into shape: narrower jaw, brow, eye hollows, nose and chin. Hair uses the same shape, a little larger, so it always fits. */
+function headShape(grow = 0, keep) {
+  const g = new T.SphereGeometry(1, 40, 32), P = g.attributes.position, v = new T.Vector3(), bump = (x, y, a, b, sx, sy) => Math.exp(-(((x - a) / sx) ** 2) - ((y - b) / sy) ** 2);
+  for (let i = 0; i < P.count; i++) {
+    v.fromBufferAttribute(P, i); const ux = v.x, uy = v.y, uz = v.z, front = smooth(0, 0.75, uz), jaw = smooth(0.05, -0.95, uy);
+    let x = ux * 0.078 * (1 - jaw * 0.36), y = uy * 0.118, z = uz * 0.098 * (1 - jaw * (uz < 0 ? 0.42 : 0.1)) + jaw * 0.012 * front;
+    if (uz < 0) { z *= 1 + smooth(-0.3, 0.5, uy) * 0.1; }
+    const X = x / 0.078, Y = y / 0.118, ax = Math.abs(X);
+    if (uz > 0) z += front * (0.021 * bump(ax, Y, 0, -0.13, 0.15, 0.11) + 0.012 * bump(ax, Y, 0, 0.04, 0.11, 0.2) + 0.005 * bump(ax, Y, 0.36, 0.24, 0.32, 0.08) - 0.0085 * bump(ax, Y, 0.42, 0.06, 0.2, 0.1) + 0.004 * bump(ax, Y, 0.55, -0.17, 0.22, 0.17) + 0.005 * bump(ax, Y, 0, -0.42, 0.28, 0.07) - 0.004 * bump(ax, Y, 0, -0.6, 0.3, 0.05) + 0.007 * bump(ax, Y, 0, -0.84, 0.25, 0.13));
+    if (grow || keep) { const k = keep ? keep(X, Y, uz) : 1, out = -0.006 + (grow + 0.006) * k; const l = Math.hypot(ux, uy, uz) || 1; x += (ux / l) * out; y += (uy / l) * out; z += (uz / l) * out; }
+    P.setXYZ(i, x, y, z);
+  }
+  g.computeVertexNormals(); return g.translate(0, 0.135, 0.012);
+}
+const strands = (x, y, z) => 0.8 + 0.32 * Math.abs(Math.sin(Math.atan2(x, z + 0.02) * 23 + Math.sin(y * 40) * 0.7)) + y * 0.5;
 
 export function makePerson(id) {
-  const L = LOOK[id], root = new T.Group(), hip = joint(root, 0, 0.84, 0), body = joint(hip, 0, 0, 0), head = joint(body, 0, 0.6, 0), J = { hip, body, head };
-  const torso = [[L.top, new T.CylinderGeometry(0.2, 0.17, 0.56, 7).scale(1.12, 1, 0.75).translate(0, 0.3, 0)], [L.legs, 0, 0.02, 0, 0.34, 0.12, 0.23], [L.skin, 0, 0.6, 0, 0.12, 0.1, 0.12]];
-  if (L.tie) torso.push([L.tie, 0, 0.36, 0.155, 0.07, 0.34, 0.02]);
-  if (L.belt) torso.push([L.belt, 0, 0.07, 0, 0.4, 0.09, 0.29], ['#c9d3d8', 0.2, 0, 0.06, 0.05, 0.16, 0.05]);
-  if (L.bag) torso.push([L.bag, -0.25, 0.05, 0, 0.1, 0.24, 0.28], ['#fff4e0', -0.25, 0.2, 0.03, 0.04, 0.1, 0.18]);
+  const L = LOOK[id], w = (L.build || 1) * (L.slim ? 0.9 : 1), coat = L.jacket || L.top, root = new T.Group(), hip = joint(root, 0, 0.84, 0), body = joint(hip, 0, 0, 0), head = joint(body, 0, 0.6, 0), J = { hip, body, head };
+  // clothes: soft folds are only darker lines, which reads well at this size
+  const fold = (x, y, z) => 0.95 + 0.06 * Math.sin(y * 46 + x * 14) * Math.sin(y * 17 - z * 20 + 1), sh = L.slim ? 0.168 : 0.19;
+  const torso = [
+    [coat, loft([[-0.03, 0.155 * w, 0.112], [0.02, 0.16 * w, 0.118], [0.12, (L.slim ? 0.132 : 0.152) * w, 0.106], [0.24, 0.155 * w, 0.118, 0, 0.004], [0.36, 0.172 * w, 0.126, 0, 0.006], [0.45, sh * w, 0.112, 0, 0], [0.5, 0.17 * w, 0.092, 0, -0.006], [0.535, 0.11 * w, 0.074, 0, -0.01], [0.56, 0.066, 0.062, 0, -0.008]], 26, 0.86), fold],
+    [L.legs, loft([[-0.12, 0.13 * w, 0.1], [-0.06, 0.158 * w, 0.116], [0.0, 0.152 * w, 0.11]], 22, 0.9)], ['#241c18', loft([[-0.022, 0.157 * w, 0.1155], [0.006, 0.157 * w, 0.1155]], 22, 0.9)],
+    [L.skin, loft([[0.5, 0.056, 0.058, 0, -0.01], [0.57, 0.05, 0.053, 0, -0.003], [0.66, 0.051, 0.056, 0, 0.004]], 16)],
+  ];
+  if (L.jacket) torso.push([L.top, loft([[0.22, 0.008, 0.03, 0, 0.094], [0.34, 0.034, 0.03, 0, 0.107], [0.44, 0.05, 0.034, 0, 0.092], [0.52, 0.054, 0.034, 0, 0.06]], 12)], ...[-1, 1].map((k) => [dark(L.jacket, 0.72), new T.BoxGeometry(0.03, 0.27, 0.012).rotateZ(k * -0.2).rotateX(-0.12).translate(k * 0.05, 0.38, 0.126)]));
+  else torso.push(...[-1, 1].map((k) => [dark(coat, 1.12), new T.BoxGeometry(0.058, 0.026, 0.014).rotateZ(k * 0.55).rotateX(-0.45).translate(k * 0.036, 0.548, 0.054)]), ...[0.14, 0.24, 0.34, 0.43].map((y) => ['#efe9df', oval(0.006, 0.006, 0.004, 0, y, y > 0.4 ? 0.117 : y > 0.3 ? 0.132 : y > 0.2 ? 0.123 : 0.108, 6)]));
+  if (L.card) torso.push(['#2f5f8f', new T.BoxGeometry(0.008, 0.25, 0.004).rotateZ(0.2).translate(-0.04, 0.42, 0.13)], ['#2f5f8f', new T.BoxGeometry(0.008, 0.25, 0.004).rotateZ(-0.2).translate(0.04, 0.42, 0.13)], ['#f1efe9', new T.BoxGeometry(0.06, 0.085, 0.005).translate(0, 0.25, 0.14)], ['#a8523f', new T.BoxGeometry(0.06, 0.02, 0.006).translate(0, 0.28, 0.14)]);
   body.add(part(torso));
-  const face = [[L.skin, new T.SphereGeometry(0.17, 8, 6).scale(0.94, 1.1, 0.96).translate(0, 0.17, 0)], ['#1d1a22', -0.06, 0.19, 0.155, 0.028, 0.045, 0.02], ['#1d1a22', 0.06, 0.19, 0.155, 0.028, 0.045, 0.02], [L.skin, 0, 0.14, 0.17, 0.035, 0.05, 0.04]];
-  if (!L.helmet && !L.cap) face.push([L.hair, new T.SphereGeometry(0.185, 8, 5, 0, 6.3, 0, 1.5).translate(0, 0.19, -0.015)], [L.hair, 0, 0.15, -0.13, 0.28, 0.22, 0.09]);
-  else face.push([L.hair, 0, 0.13, -0.12, 0.27, 0.16, 0.1]);
-  if (L.long) face.push([L.hair, 0, 0.0, -0.15, 0.27, 0.3, 0.08]);
-  if (L.helmet) face.push([L.helmet, new T.SphereGeometry(0.205, 8, 5, 0, 6.3, 0, 1.5).translate(0, 0.21, 0)], [L.helmet, new T.CylinderGeometry(0.25, 0.25, 0.025, 10).translate(0, 0.225, 0.03)]);
-  if (L.cap) face.push([L.cap, new T.CylinderGeometry(0.17, 0.19, 0.11, 8).translate(0, 0.31, 0)], ['#22232d', 0, 0.265, 0.19, 0.24, 0.02, 0.15]);
-  if (L.phones) face.push([L.phones, -0.185, 0.17, 0, 0.05, 0.13, 0.11], [L.phones, 0.185, 0.17, 0, 0.05, 0.13, 0.11], [L.phones, new T.TorusGeometry(0.195, 0.018, 4, 10, Math.PI).translate(0, 0.19, 0)]);
-  if (L.glasses) face.push([L.glasses, 0, 0.195, 0.168, 0.25, 0.018, 0.02], ['#cfe7f5', -0.065, 0.185, 0.17, 0.085, 0.07, 0.01], ['#cfe7f5', 0.065, 0.185, 0.17, 0.085, 0.07, 0.01], ['#1d1a22', -0.065, 0.185, 0.177, 0.03, 0.04, 0.006], ['#1d1a22', 0.065, 0.185, 0.177, 0.03, 0.04, 0.006]);
-  head.add(part(face));
+
+  // face
+  const lips = (x, y, z) => { const Y = (y - 0.135) / 0.118, X = Math.abs(x) / 0.078, f = z > 0.06 ? 1 : 0, m = f * Math.exp(-((X / 0.27) ** 4) - ((Y + 0.43) / 0.075) ** 2), ch = f * Math.exp(-(((X - 0.6) / 0.25) ** 2) - ((Y + 0.2) / 0.2) ** 2), eye = f * Math.exp(-(((X - 0.42) / 0.2) ** 2) - ((Y - 0.1) / 0.13) ** 2), b = L.beard ? smooth(-0.2, -0.42, Y - X * 0.16) * (1 - m) * smooth(-0.02, 0.03, z) * 0.62 : 0; return [1 - m * 0.2 - eye * 0.16 - b, 1 - m * 0.55 - ch * 0.08 - eye * 0.2 - b, 1 - m * 0.48 - ch * 0.07 - eye * 0.18 - b]; };
+  const face = [[L.skin, headShape(), lips]];
+  for (const k of [-1, 1]) {
+    face.push(['#f3efea', oval(0.0135, 0.0088, 0.009, k * 0.033, 0.1465, 0.0935, 14)], [id === 'a4' ? '#4a7a6a' : '#3a2418', oval(0.0066, 0.0068, 0.004, k * 0.0325, 0.1465, 0.1003, 12)], ['#0b0909', oval(0.0032, 0.0034, 0.0025, k * 0.0325, 0.1465, 0.1028, 8)], [L.skin, oval(0.0155, 0.0062, 0.0095, k * 0.033, 0.1545, 0.0945, 12), () => 0.8], ['#1a1210', oval(0.0145, 0.0014, 0.003, k * 0.033, 0.1518, 0.1025, 8)],
+      [dark(L.hair, 0.8), new T.CapsuleGeometry(0.0033, 0.024, 3, 6).rotateZ(1.5708 - k * 0.12).rotateY(k * 0.28).translate(k * 0.034, 0.1685, 0.104)], [L.skin, oval(0.009, 0.027, 0.016, k * 0.079, 0.138, 0.008, 12).rotateY(0), () => [0.96, 0.88, 0.86]], ['#3a1f18', oval(0.0032, 0.0022, 0.002, k * 0.0075, 0.1085, 0.1205, 6)]);
+  }
+  // hair: grows out above the hairline and hides under the skin below it
+  const line = (X, Y, uz) => { const f = smooth(-0.15, 0.55, uz), low = L.long || L.bun ? -0.45 : -0.32, edge = low * (1 - f) + (0.55 - Math.abs(X) * 0.16 + (L.slim ? Math.abs(X - 0.25) * 0.12 : Math.sin(X * 5) * 0.03)) * f; return smooth(edge - 0.05, edge + 0.14, Y) * (0.72 + 0.28 * smooth(0.1, 0.9, Y)); };
+  face.push([L.hair, headShape(L.slim ? 0.021 : 0.018, line), strands]);
+  if (L.long) face.push([L.hair, loft([[-0.14, 0.05, 0.016, 0, -0.082], [-0.1, 0.082, 0.028, 0, -0.082], [0, 0.092, 0.036, 0, -0.074], [0.1, 0.09, 0.05, 0, -0.054], [0.17, 0.082, 0.05, 0, -0.04]], 20), strands], ...[-1, 1].map((k) => [L.hair, loft([[-0.09, 0.012, 0.018, k * 0.082, -0.01], [0, 0.02, 0.032, k * 0.088, -0.018], [0.1, 0.018, 0.036, k * 0.082, -0.012], [0.19, 0.01, 0.03, k * 0.07, 0]], 12), strands]));
+  if (L.bun) face.push([L.hair, oval(0.042, 0.04, 0.036, 0, 0.215, -0.105, 18), strands]);
+  if (L.phones) face.push(...[-1, 1].flatMap((k) => [[L.phones, oval(0.017, 0.042, 0.036, k * 0.103, 0.138, 0.004, 16)], ['#2a2a2e', oval(0.013, 0.036, 0.031, k * 0.093, 0.138, 0.004, 14)]]), [L.phones, new T.TorusGeometry(0.106, 0.0085, 8, 28, Math.PI).scale(1, 1.22, 1.5).translate(0, 0.15, 0.0)]);
+  if (L.glasses) for (const k of [-1, 1]) face.push([L.glasses, new T.TorusGeometry(0.021, 0.0021, 6, 24).scale(1.08, 0.9, 1).translate(k * 0.034, 0.146, 0.112)], [L.glasses, new T.BoxGeometry(0.003, 0.004, 0.105).rotateY(k * 0.2).translate(k * 0.069, 0.15, 0.06)], [L.glasses, new T.BoxGeometry(0.012, 0.003, 0.003).translate(k * 0.006, 0.15, 0.114)]);
+  head.add(part(face)); head.scale.setScalar(1.05);
+
   [-1, 1].forEach((s) => {
-    const k = s < 0 ? 'L' : 'R', th = (J['leg' + k] = joint(hip, s * 0.095, 0, 0)), sh = (J['shin' + k] = joint(th, 0, -0.42, 0)), up = (J['arm' + k] = joint(body, s * 0.25, 0.5, 0)), lo = (J['fore' + k] = joint(up, 0, -0.27, 0));
-    th.add(part([[L.legs, 0, -0.2, 0, 0.145, 0.44, 0.17]])); sh.add(part([[L.legs, 0, -0.17, 0, 0.13, 0.36, 0.15], ['#23202a', 0, -0.38, 0.035, 0.14, 0.08, 0.25]]));
-    up.add(part([[L.top, 0, -0.12, 0, 0.115, 0.3, 0.13]])); lo.add(part([[L.skin, 0, -0.12, 0, 0.09, 0.26, 0.1], [L.skin, 0, -0.27, 0, 0.1, 0.09, 0.11]]));
+    const k = s < 0 ? 'L' : 'R', th = (J['leg' + k] = joint(hip, s * 0.085 * w, 0, 0)), shin = (J['shin' + k] = joint(th, 0, -0.42, 0)), up = (J['arm' + k] = joint(body, s * (L.slim ? 0.176 : 0.2) * w, 0.47, 0)), lo = (J['fore' + k] = joint(up, 0, -0.27, 0));
+    th.add(part([[L.legs, loft([[0.05, 0.06, 0.09], [0.0, 0.082 * w, 0.102], [-0.14, 0.08 * w, 0.092], [-0.32, 0.062, 0.068, 0, 0.002], [-0.42, 0.057, 0.063, 0, 0.004], [-0.465, 0.045, 0.05, 0, 0.002]], 18), fold]]));
+    shin.add(part([[L.legs, loft([[0.05, 0.045, 0.048, 0, 0.004], [0, 0.057, 0.062, 0, 0.003], [-0.12, 0.057, 0.063, 0, -0.008], [-0.28, 0.049, 0.053, 0, -0.004], [-0.372, 0.052, 0.06, 0, 0]], 18), fold],
+      [L.shoe, loft([[-0.335, 0.036, 0.045, 0, 0], [-0.365, 0.043, 0.075, 0, 0.024], [-0.39, 0.046, 0.118, 0, 0.05], [-0.408, 0.047, 0.127, 0, 0.055]], 20, 0.85)], ['#1a1715', loft([[-0.405, 0.049, 0.13, 0, 0.055], [-0.42, 0.049, 0.13, 0, 0.055]], 20, 0.85)]]));
+    up.add(part([[coat, loft([[0.052, 0.03, 0.034, -s * 0.024, 0], [0.03, 0.054, 0.055, -s * 0.012, 0], [-0.02, 0.058, 0.06], [-0.13, 0.05, 0.053], [-0.25, 0.043, 0.046], [-0.3, 0.036, 0.038]], 16), fold]]));
+    const skin = L.skin, arm = L.rolled ? [[coat, loft([[0.035, 0.036, 0.038], [0, 0.044, 0.046], [-0.05, 0.047, 0.048], [-0.058, 0.044, 0.045]], 16), fold], [skin, loft([[-0.04, 0.038, 0.04], [-0.12, 0.034, 0.036], [-0.225, 0.025, 0.029]], 14)]] : [[coat, loft([[0.035, 0.036, 0.038], [0, 0.043, 0.046], [-0.12, 0.039, 0.041], [-0.21, 0.034, 0.037], [-0.222, 0.031, 0.034]], 16), fold], [skin, loft([[-0.2, 0.024, 0.028], [-0.235, 0.024, 0.029]], 12)]];
+    arm.push([skin, loft([[-0.222, 0.021, 0.027], [-0.25, 0.019, 0.038], [-0.29, 0.017, 0.042], [-0.312, 0.014, 0.039]], 14, 0.85)], [skin, new T.CapsuleGeometry(0.0098, 0.042, 3, 8).rotateX(-0.55).translate(-s * 0.004, -0.272, 0.047)]);
+    for (let f = 0; f < 4; f++) arm.push([skin, new T.CapsuleGeometry(0.0088 - (f === 3 ? 0.0012 : 0), [0.05, 0.057, 0.053, 0.04][f], 3, 8).rotateZ(-s * 0.2).translate(-s * 0.007, -0.335 - (f === 1 ? 0.004 : f === 3 ? -0.007 : 0), 0.029 - f * 0.0192), () => [0.98, 0.94, 0.93]]);
+    lo.add(part(arm));
   });
-  const cup = part([['#f4f1ea', new T.CylinderGeometry(0.045, 0.035, 0.1, 7).translate(0, -0.28, 0.08)]]); cup.visible = false; J.foreR.add(cup); J.cup = cup;
-  const shade = new T.Mesh(new T.CircleGeometry(0.3, 14).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.28, depthWrite: false })); shade.position.y = 0.035; root.add(shade);
+  const cup = part([['#ece8e0', loft([[-0.045, 0.03, 0.03], [-0.04, 0.034, 0.034], [0.045, 0.04, 0.04], [0.047, 0.036, 0.036], [0.03, 0.034, 0.034]], 20)], ['#3a2216', new T.CylinderGeometry(0.034, 0.034, 0.004, 18).translate(0, 0.034, 0)]]); cup.visible = false; cup.position.set(-0.02, -0.29, 0.066); J.foreR.add(cup); J.cup = cup;
+  const shade = new T.Mesh(new T.CircleGeometry(0.46, 24).rotateX(-Math.PI / 2), (makePerson.shade ??= new T.MeshBasicMaterial({ map: softDot(), transparent: true, depthWrite: false }))); shade.position.y = 0.032; root.add(shade);
   return { id, root, J };
 }
 
@@ -59,7 +99,7 @@ export function pose(p, name, t, k) {
   const to = (o, a, x) => { o[a] += (x - o[a]) * k; };
   to(J.hip.position, 'y', v.hip); to(J.body.rotation, 'x', v.body); to(J.head.rotation, 'x', v.head); to(J.head.rotation, 'y', v.turn);
   for (const s of ['L', 'R']) { to(J['leg' + s].rotation, 'x', v['leg' + s]); to(J['shin' + s].rotation, 'x', v['shin' + s]); to(J['arm' + s].rotation, 'x', v['arm' + s]); to(J['fore' + s].rotation, 'x', v['fore' + s]); to(J['arm' + s].rotation, 'z', s === 'L' ? -v.out : v.out); }
-  J.cup.visible = name === 'drink';
+  J.cup.visible = name === 'drink'; J.cup.rotation.x = -(J.armR.rotation.x + J.foreR.rotation.x + J.body.rotation.x); // the cup stays level
 }
 
 // places to take a break: [stand here first, final place, facing, pose]

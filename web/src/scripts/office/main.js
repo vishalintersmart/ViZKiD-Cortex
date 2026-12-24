@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { load, ago, when, STATE, QUESTIONS } from './data.js';
 import { buildWorld, ROOMS, TINT } from './world.js';
 import { Worker, makePerson, pose } from './people.js';
@@ -42,9 +43,9 @@ const stage = $('#stage'); let R, scene, cam, orbit, world, me, glide = null, vi
 const keys = new Set(), stick = { x: 0, y: 0 }, look = { yaw: Math.PI, pitch: -0.08 };
 function start3D() {
   R = new T.WebGLRenderer({ antialias: !touch, powerPreference: 'high-performance' });
-  R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
+  R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
   stage.prepend(R.domElement); R.domElement.setAttribute('aria-hidden', 'true');
-  scene = new T.Scene(); cam = new T.PerspectiveCamera(42, 1, 0.08, 140); world = buildWorld(scene);
+  scene = new T.Scene(); cam = new T.PerspectiveCamera(42, 1, 0.08, 170); { const p = new T.PMREMGenerator(R), room = new RoomEnvironment(); scene.environment = p.fromScene(room, 0.04).texture; room.dispose(); p.dispose(); } world = buildWorld(scene, !touch);
   orbit = new OrbitControls(cam, R.domElement); Object.assign(orbit, { enableDamping: !calm, dampingFactor: 0.08, minDistance: 4, maxDistance: 48, maxPolarAngle: 1.38, minPolarAngle: 0.15, zoomSpeed: 0.8 });
   orbit.addEventListener('start', () => { glide = null; });
   me = makePerson('you'); me.root.position.set(-3.9, 0, 8.6); me.root.visible = false; scene.add(me.root);
@@ -52,7 +53,7 @@ function start3D() {
   size(); addEventListener('resize', size); goRoom('all', true); listenWalk(); world.tick(); setInterval(world.tick, 10000);
   R.domElement.addEventListener('webglcontextlost', () => { document.body.classList.add('no3d'); $('#fail').hidden = false; });
 }
-function setNight(n) { world.light(n); store.set('agent-office-light', n ? 'night' : 'day'); const b = $('#light'); b.textContent = n ? 'Switch to day' : 'Switch to night'; b.onclick = () => setNight(!n); }
+function setNight(n) { world.light(n); R.shadowMap.needsUpdate = true; store.set('agent-office-light', n ? 'night' : 'day'); const b = $('#light'); b.textContent = n ? 'Switch to day' : 'Switch to night'; b.onclick = () => setNight(!n); }
 let dpr = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
 function size() {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; R.setPixelRatio(dpr); R.setSize(w, h); cam.aspect = w / h;
@@ -69,7 +70,7 @@ function visit(id) { const w = workers.find((x) => x.id === id); if (!w || mode 
 /* ---------- walking ---------- */
 function setMode(m) {
   mode = m; const walk = m === 'walk'; document.body.classList.toggle('walk', walk); $('#mLook').setAttribute('aria-pressed', !walk); $('#mWalk').setAttribute('aria-pressed', walk);
-  if (!R) return; orbit.enabled = !walk; world.ceiling(walk); keys.clear(); stick.x = stick.y = 0;
+  if (!R) return; orbit.enabled = !walk; world.ceiling(walk); R.shadowMap.needsUpdate = true; keys.clear(); stick.x = stick.y = 0;
   if (walk) { hush(); me.root.position.set(-3.9, 0, 8.6); look.yaw = Math.PI; look.pitch = -0.08; if (document.activeElement) document.activeElement.blur(); } else { me.root.visible = false; if (view) fly(ROOMS[view].at, ROOMS[view].from, true); else goRoom('all', true); }
   size();
 }
@@ -144,6 +145,6 @@ if (small.matches) fold.click();
 (async () => {
   let ok = true; try { start3D(); } catch (e) { ok = false; console.warn('3D is not available:', e.message); document.body.classList.add('no3d'); $('#fail').hidden = false; $('#fail').querySelector('p').textContent = 'This browser cannot show 3D. Everything the agents did is still listed here.'; }
   try { await refresh(); } catch (e) { $('#load').textContent = 'Could not load the agent data (' + e.message + '). Check your connection and reload.'; return; }
-  $('#load').hidden = true; if (ok) { R.setAnimationLoop(frame); document.addEventListener('visibilitychange', () => { last = performance.now(); R.setAnimationLoop(document.hidden ? null : frame); }); window.__office = { get workers() { return workers; }, setMode, goRoom, me, cam, look, R, setNight }; }
+  $('#load').hidden = true; if (ok) { R.setAnimationLoop(frame); document.addEventListener('visibilitychange', () => { last = performance.now(); R.setAnimationLoop(document.hidden ? null : frame); }); window.__office = { look, get workers() { return workers; }, setMode, goRoom, me, cam, look, R, setNight }; }
   setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 3e5);
 })();
