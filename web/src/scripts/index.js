@@ -83,7 +83,7 @@ import { qFeedback } from './find.js';
   }
 
   /* ---------- sidebar ---------- */
-  var NAV = [["Overview", "top"], ["Topology", "network"], ["Toolkit health", "health-head"], ["Workers", "workers-head"], ["Daily brief", "brief-head"], ["Toolkit guide", "toolkit-guide.html"], ["Frontend news", "frontend-news.html"], ["Git & deploy guide", "git-guide.html"], ["Claude + Gemini guide", "gemini-guide.html"]];
+  var NAV = [["Overview", "top"], ["Office view", "office.html"], ["Topology", "network"], ["Toolkit health", "health-head"], ["Workers", "workers-head"], ["Daily brief", "brief-head"], ["Toolkit guide", "toolkit-guide.html"], ["Frontend news", "frontend-news.html"], ["Git & deploy guide", "git-guide.html"], ["Claude + Gemini guide", "gemini-guide.html"]];
   function buildNav() {
     var nav = el("nav"); clear(nav);
     NAV.forEach(function (n, i) {

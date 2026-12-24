@@ -331,3 +331,10 @@
   .qb { background: none; border: 1px solid rgba(0,240,255,.5); color: #7cf6ff; width: 24px; height: 24px; padding: 0; cursor: pointer; font-size: 10px; line-height: 1; }
   .qb:hover { background: rgba(0,240,255,.15); }
   .qcur { outline: 2px solid #fcee0a; outline-offset: -2px; }
+
+/* Dashboard / Office switch */
+.tools { flex-wrap: wrap; }
+.views { display: flex; border: 1px solid rgba(0,240,255,.45); }
+.views a { font: 12px var(--mono); letter-spacing: .06em; padding: 10px 14px; min-height: 40px; color: #7cf6ff; text-decoration: none; }
+.views a:hover { background: rgba(0,240,255,.12); }
+.views [aria-current] { background: #7cf6ff; color: #0b0716; font-weight: 700; }

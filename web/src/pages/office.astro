@@ -1,0 +1,56 @@
+---
+import '../office.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12131e">
+<title>Office · Agent Web</title>
+<link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml">
+<link rel="manifest" href={`${base}/manifest.webmanifest`}>
+</head>
+<body>
+  <main>
+    <div id="stage"><div id="tags" aria-hidden="true"></div></div>
+    <header class="top">
+      <div class="brand pane"><h1>ViZKiD Cortex</h1></div>
+      <nav class="seg pane" aria-label="View"><a id="toDash" href="index.html">Dashboard</a><a href="office.html" aria-current="page">Office</a></nav>
+      <div class="seg pane" id="modes" role="group" aria-label="How to look around"><button type="button" id="mLook" aria-pressed="true">Look around</button><button type="button" id="mWalk" aria-pressed="false">Walk in</button></div>
+      <div class="seg pane" id="eyes" role="group" aria-label="Camera"><button type="button" id="v3">Behind you</button><button type="button" id="v1">Your eyes</button></div>
+      <div class="seg pane" id="rooms" role="group" aria-label="Rooms"></div>
+      <button type="button" id="light" class="pane">Switch to day</button>
+    </header>
+
+    <section id="side" class="pane" data-tab="team" aria-label="Agents">
+      <dl id="facts"></dl>
+      <button type="button" id="fold" aria-expanded="true">Hide details</button>
+      <div class="seg" id="tabs" role="group" aria-label="Details"><button type="button" data-t="team" aria-pressed="true">Agents</button><button type="button" data-t="log" aria-pressed="false">Latest work</button></div>
+      <div id="teamBox"><h2>Agents</h2><ul id="team"></ul></div>
+      <section id="news" class="pane" tabindex="0" aria-label="Latest work"><h2>Latest work</h2><ul id="log"></ul></section>
+      <div id="foot">
+        <p class="fine">Status, times and messages are real. Coffee breaks are only there for fun. An agent asleep at its desk has not run for over 30 hours.</p>
+        <nav id="more" aria-label="Other pages"><a href="toolkit-guide.html">Toolkit Guide</a><a href="frontend-news.html">Frontend News</a><a href="git-guide.html">Git Guide</a><a href="gemini-guide.html">Gemini Guide</a></nav>
+      </div>
+    </section>
+
+    <section id="chat" class="pane" role="dialog" aria-labelledby="chatName" hidden>
+      <div class="chead"><span class="av" id="chatAv"></span><div><b id="chatName"></b><small id="chatRole"></small></div><span id="chatState"></span><button type="button" id="chatX" aria-label="Close">×</button></div>
+      <div id="chatLog" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+      <div id="asks"></div>
+      <div class="cfoot"><a id="chatGo" href="index.html"></a><small>Answers come from this agent's run log.</small></div>
+    </section>
+
+    <div id="keys" class="pane"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk &nbsp; <kbd>Shift</kbd> run &nbsp; drag to look &nbsp; <kbd>E</kbd> talk &nbsp; <kbd>V</kbd> change camera &nbsp; <kbd>Esc</kbd> leave</div>
+    <div id="hint" class="pane" hidden></div>
+    <div id="pad" aria-hidden="true"><div id="nub"></div></div>
+    <button type="button" id="talk" hidden>Talk</button>
+    <p id="load" class="pane" role="status">Opening the office…</p>
+    <div id="fail" class="pane" role="alert" hidden><p>The 3D view stopped. Reload the page to start it again.</p></div>
+  </main>
+  <script>import '../scripts/office/main.js';</script>
+</body>
+</html>

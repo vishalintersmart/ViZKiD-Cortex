@@ -7,6 +7,7 @@ A small set of daily agents and one website that shows what they found.
 | Page | What it answers |
 |---|---|
 | Agent Fleet | Did every agent run on time, and what changed? |
+| Office | The same facts as a 3D office you can walk through. |
 | Toolkit Guide | What is installed, what is it for, and how do I set it up? |
 | Frontend AI News | What is new for frontend work with Claude Code, explained in plain words? |
 | Git & Deploy Guide | Which Git and server commands do I need? |
