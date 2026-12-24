@@ -139,7 +139,7 @@ const nav: [string, string][] = [["Overview", "top"], ["Is the post right?", "fa
 
     <section id="together">
       <div class="sec-head"><div class="st"><em>08</em>Use them together</div>
-        <div class="cap">One request, three jobs. It stops for your approval before anything costs money.</div></div>
+        <div class="cap">One request, three jobs. It stops for your approval before the images, which cost money.</div></div>
       <CopyBlock code={"I want a 30-second promo for <product>. Use the gemini-api-cli skill.\n1. Study this reference video with -m gemini-helium and list its structure: <link>\n2. Write a script with the same structure and my own message. Stop and show me.\n3. After I approve, make the voice-over with tts.\n4. Write prompts for 4 images, 16:9, 1K. Tell me the total cost. Stop and wait.\n5. After I approve, generate them in assets/promo/ and give me a list of all files."} />
       <h3>Always ask before images, never for video and voice</h3>
       <p>Add this to <code>.claude/settings.json</code> in your project. Claude Code then asks you before every image command, because images cost money, and runs video and voice without asking. The PowerShell lines are for Windows.</p>
@@ -198,4 +198,12 @@ const nav: [string, string][] = [["Overview", "top"], ["Is the post right?", "fa
 
 <style is:global>
   .pts{margin:.6rem 0 0;padding-left:1.1rem}.pts li{margin:.35rem 0}.pts a{display:inline-block;min-height:24px;line-height:24px}
+  main td{white-space:normal;overflow-wrap:anywhere}
+  @media (max-width:640px){
+    main thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    main table,main tbody,main tr,main td{display:block;width:auto;min-width:0}
+    main tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+    main td,main td:first-child{padding:2px 0;border:0;white-space:normal}
+    main #cost td:nth-child(3)::before{content:"Free tier: "}main #cost td:nth-child(4)::before{content:"Paid: "}
+  }
 </style>
