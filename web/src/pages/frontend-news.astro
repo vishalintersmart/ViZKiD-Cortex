@@ -1,29 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const nav: [string, string][] = [["Overview","top"],["Advice","advice"],["One prompt","prompt"],["Use AIs together","team"],["Advice history","history"],["Latest updates","news"],["Official catalogs","catalogs"],["Sources","sources"]];
+const nav: [string, string][] = [["Overview","top"],["What's new","news"],["Skills and plugins","tools"],["Techniques","techniques"],["Guides","guides"],["Your toolkit","advice"],["Sources","sources"]];
 ---
 <Layout
   title="Frontend AI News"
   crumb="frontend-news"
   heading="Frontend AI News"
-  lead="Official updates on AI tools for frontend work, and what they mean for the Toolkit Guide."
+  lead="What is new for building frontends with Claude Code, what each thing is, and when to use it."
   nav={nav}
 >
   <div slot="foot" class="foot-card" id="foot"><b>agent-03</b> frontend news<br>loading…</div>
-  <label slot="top-extra" class="search"><span>$</span><input id="q" type="search" placeholder="search updates…" autocomplete="off" aria-label="Filter updates"></label>
+  <label slot="top-extra" class="search"><span>$</span><input id="q" type="search" placeholder="search news and tools…" autocomplete="off" aria-label="Search news, tools and techniques"></label>
 
     <section class="kpis" id="kpis" aria-label="Summary"></section>
+    <p class="note" id="stale" hidden></p>
 
-    <section id="advice"><div class="sec-head"><div class="st"><em>01</em>Advice for the Toolkit Guide</div>
-      <div class="cap">Agent 03 compares the news with what Agent 02 recorded. These are prompts to check, not changes made for you.</div></div>
-      <ul class="list" id="adv"></ul><p class="empty" id="advE">nothing to act on today</p></section>
+    <section id="news"><div class="sec-head"><div class="st"><em>01</em>What's new</div>
+      <div class="cap">Newest day first, refreshed every day. Each entry says what the thing is, then what changed or what the article covers.</div></div>
+      <div class="flt" id="flt" role="group" aria-label="Filter updates"></div><ul class="list" id="items"></ul><p class="empty" id="itemsE">no updates match</p>
+      <button type="button" class="cp" id="more" hidden>Show more</button></section>
 
-    <section id="prompt"><div class="sec-head"><div class="st"><em>02</em>One prompt to apply the advice</div>
-      <div class="cap">Open Claude Code in the ViZKiD-Cortex folder, paste this, and it applies the advice below on this PC. It is rebuilt from today's advice on every visit.</div></div>
-      <div class="cmd"><pre id="pr" style="white-space:pre-wrap">loading…</pre><button type="button" id="prc">Copy</button></div></section>
+    <section id="tools"><div class="sec-head"><div class="st"><em>02</em>Skills and plugins, explained</div>
+      <div class="cap">Sorted by the job you need done. "Start here" is a good first choice, "Optional" suits some projects, "Test first" had mixed results. Open a group to see its tools.</div></div>
+      <div id="tl"></div><p class="empty" id="tlE">no tools match</p></section>
 
-    <section id="team"><div class="sec-head"><div class="st"><em>03</em>Use your AIs together</div>
-      <div class="cap">Hand-written tips, checked against official pages on 2026-12-21. Give each tool one job, and let one check another. Astro is the framework this site is built with, not an AI: any of these can write it.</div></div>
+    <section id="techniques"><div class="sec-head"><div class="st"><em>03</em>Techniques that improve results</div>
+      <div class="cap">Habits that help more than another plugin.</div></div>
+      <div class="xg" id="tech"></div>
+      <details class="cat"><summary>Use Claude with other AIs <small>Codex and Gemini as a second opinion</small></summary>
       <ul class="pts">
         <li><b>Plan and build in the repo:</b> Claude Code. Your skills, plugins and project rules already live here.
         </li>
@@ -45,28 +49,28 @@ const nav: [string, string][] = [["Overview","top"],["Advice","advice"],["One pr
       <p>For Gemini, use Antigravity CLI (<code>agy</code>). Google <a href="https://github.com/google-gemini/gemini-cli">moved free and Google AI Pro and Ultra users to it from Gemini CLI</a> (<a href="https://antigravity.google/download">download</a>).</p>
       <h3>What to improve first</h3>
       <ul class="pts"><li>Every listed skill costs context on every turn. Run <code>/skill-doctor</code> and turn off the ones you never use.</li><li>Run <code>/context</code> to see what fills the window, and <code>/compact</code> when a session gets long.</li><li>Keep one tool per job: see <a href="toolkit-guide">Toolkit Guide</a> for where yours overlap.</li><li><code>/model opusplan</code> plans with Opus and builds with Sonnet (<a href="https://code.claude.com/docs/en/model-config">docs</a>).</li></ul>
-      <h3>Plugins added on 2026-12-21</h3>
-      <p><code>claude-md-management</code> audits your CLAUDE.md files. <code>typescript-lsp</code> gives code intelligence, but only once its language server is installed:</p>
-      <div class="cmd"><pre>npm install -g typescript-language-server typescript</pre><button type="button" data-copy>Copy</button></div>
-    </section>
+      </details></section>
 
-    <section id="history"><div class="sec-head"><div class="st"><em>04</em>Advice history</div>
-      <div class="cap">Everything Agent 03 has told you, and how it ended. Applied: you marked it handled. Resolved: it stopped applying on its own, for example you updated.</div></div>
-      <div class="card tw"><table><thead><tr><th>First seen</th><th>Advice</th><th>Status</th><th>Closed</th><th>Days</th></tr></thead><tbody id="hist"></tbody></table></div>
-      <p class="empty" id="histE">no history yet</p></section>
+    <section id="guides"><div class="sec-head"><div class="st"><em>04</em>Guides behind this page</div>
+      <div class="cap">The articles these explanations draw on, with the main points of each.</div></div>
+      <ul class="list" id="gd"></ul></section>
 
-    <section id="news"><div class="sec-head"><div class="st"><em>05</em>Latest updates</div>
-      <div class="cap">Grouped by day, newest first. "My toolkit" shows only items about Claude Code or something you have installed; the small label under each title says why. The chips show your installed dev tools against their newest stable release (checked live on this PC; a tool that is behind becomes advice and clears itself once you update). Triage with the keyboard: j and k move, x dismisses, p pins, u marks unread, o opens (kept in this browser). Official sources only. Repo commits are filtered to real changes (merges, README, image and version-bump commits are hidden), and general web blogs appear only when the title is about AI.</div></div>
+    <section id="advice"><div class="sec-head"><div class="st"><em>05</em>Your toolkit</div>
+      <div class="cap">Agent 03 compares this news with what is installed on your PC. This part refreshes only when your PC runs its daily job.</div></div>
       <div class="stk" id="stk"></div>
-      <div class="flt" id="flt"></div><ul class="list" id="items"></ul><p class="empty" id="itemsE">no updates match</p></section>
+      <ul class="list" id="adv"></ul><p class="empty" id="advE">nothing to act on</p>
+      <details class="cat" id="prompt"><summary>One prompt to apply the advice</summary>
+      <p>Open Claude Code in the ViZKiD-Cortex folder and paste this.</p>
+      <div class="cmd"><pre id="pr" style="white-space:pre-wrap">loading…</pre><button type="button" id="prc">Copy</button></div></details>
+      <details class="cat" id="history"><summary>Advice history</summary>
+      <div class="card tw"><table><thead><tr><th>First seen</th><th>Advice</th><th>Status</th><th>Closed</th><th>Days</th></tr></thead><tbody id="hist"></tbody></table></div>
+      <p class="empty" id="histE">no history yet</p></details>
+      <div id="cats"></div></section>
 
-    <section id="catalogs"><div class="sec-head"><div class="st"><em>06</em>Official catalogs</div>
-      <div class="cap">What exists upstream compared with what you have installed.</div></div><div id="cats"></div></section>
+    <section id="sources"><div class="sec-head"><div class="st"><em>06</em>Sources checked daily</div></div>
+      <div class="card tw"><table><thead><tr><th>Source</th><th>Status</th><th>Items</th></tr></thead><tbody id="src"></tbody></table></div></section>
 
-    <section id="sources"><div class="sec-head"><div class="st"><em>07</em>Sources checked</div></div>
-      <div class="card tw"><table><thead><tr><th>Source</th><th>Group</th><th>Status</th><th>Items</th></tr></thead><tbody id="src"></tbody></table></div></section>
-
-    <footer>Maintained by Agent 03. Sources are listed in agent-03/sources.json. Advice is generated from news-data.json and toolkit-data.json; run <code>/agent-03</code> in Claude Code for a reviewed version.</footer>
+    <footer>Maintained by Agent 03. Explanations are hand-written in agent-03/explained.json; releases and articles are collected daily by GitHub Actions. Star counts show popularity, not quality.</footer>
 </Layout>
 <style is:global>
   .item.read{opacity:.62}
@@ -80,6 +84,19 @@ const nav: [string, string][] = [["Overview","top"],["Advice","advice"],["One pr
   .chip.old{color:var(--yellow);border-color:var(--yellow)}
   .chip:hover{border-color:var(--cyan)}
   .item, .item li, .item p { overflow-wrap: anywhere; }
+  .item .what,.item .chgd{font-size:13px;color:var(--text)}
+  .lb{display:block;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ff9bf0;margin-top:8px}
+  .xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:12px;margin-top:12px}
+  .xg .card{padding:14px 16px;min-width:0;overflow-wrap:anywhere}
+  .xg h3{margin:0 0 4px;text-transform:none;letter-spacing:0;font:600 15px var(--sans);color:var(--text)}
+  .xg h3 a{color:inherit}
+  .xg p{margin:2px 0 0;font-size:13px;color:var(--text)}
+  .xg .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font:12px var(--mono);color:var(--faint)}
+  .xg .cmd{margin:10px 0 0}.xg .cmd pre{white-space:pre-wrap;font-size:12px;padding-right:72px}
+  .ev{line-height:1.9}
+  #more{margin-top:12px;font:12px var(--mono);padding:8px 14px;border:1px solid var(--yellow);background:rgba(252,238,10,.08);color:var(--yellow);cursor:pointer}
+  @media (max-width:560px){#kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#kpis .kpi{padding:10px 12px}}
+  @media (max-width:640px){.tb,.flt button{padding:8px 12px}}
   /* second style block of the original page: list, item and filter styles */
   .item{padding:12px 16px}.item a{font:600 14px var(--sans);color:var(--text);text-decoration:none}.item a:hover{color:var(--cyan);text-decoration:underline}
   .item .m{font:12px var(--mono);color:var(--faint);margin-bottom:3px}.item p{margin:.3rem 0 0;font-size:13px;max-width:none}

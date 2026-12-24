@@ -14,4 +14,6 @@ Run Agent 03 and report what matters for the Toolkit Guide.
 
 6. After the guide is updated for an entry (or the user says to drop it), add its exact `title` to `agent-03/handled.json` as `{"title": "YYYY-MM-DD"}` so it is never shown again. Agent 03 already hides advice the PC has satisfied: Claude Code already on the newest version, skill sources refreshed since the newest change, catalog skills already installed.
 
+7. Explain new articles: list `updates` in `explained-data.json` with `group` "Guides" and `reviewed` false. For the ones about frontend work, read the article and add an entry to `guides` in `agent-03/explained.json` (own words, short points, whose claim it is). If it covers a tool worth having, add it to `tools` after checking the install command in its README. Pushing that file refreshes the page.
+
 End with what you could not verify.

@@ -1,0 +1,1949 @@
+{
+ "generated_at": "2026-12-24T10:36+05:30",
+ "reviewed": "2026-12-24",
+ "counts": {
+  "updates": 37,
+  "new_today": 1,
+  "tools": 51
+ },
+ "updates": [
+  {
+   "id": "art:https://chaseai.io/blog/build-3d-websites-claude-3d-builds",
+   "source": "chaseai",
+   "group": "Guides",
+   "label": "Chase AI",
+   "title": "How to Build 3D Websites with Claude 3D Builds and Opus 5.6",
+   "url": "https://chaseai.io/blog/build-3d-websites-claude-3d-builds",
+   "date": "2026-12-23",
+   "what": "A walk-through for a page where a 3D product comes apart as you scroll.",
+   "points": [
+    "Start from reference images and a measured parts list, then let Claude model the object.",
+    "Going straight to Three.js took the author about 6.5 hours and $135. Going through Blender took about 12.5 hours and $358, and looked nearly the same.",
+    "Use a click-to-play video, not a looping background, so phones stay fast."
+   ],
+   "relevant": false,
+   "reviewed": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/v8.4.5",
+   "source": "vite",
+   "group": "Frameworks and web",
+   "label": "Vite releases",
+   "title": "Vite v8.4.5",
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.5",
+   "date": "2026-12-21",
+   "what": "The dev server and build tool behind Astro and many React projects.",
+   "points": [
+    "css: support es2026 build target for lightningcss",
+    "build: close result on watch errors",
+    "build: skip directories when locating license files (fix #24526 )"
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-21"
+  },
+  {
+   "id": "webkit:https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/",
+   "source": "webkit",
+   "group": "Frameworks and web",
+   "label": "WebKit blog",
+   "title": "Introducing ❮img controls❯ for Spatial Photos and Panoramas",
+   "url": "https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/",
+   "date": "2026-12-18",
+   "what": "What is new in Safari's engine, so you know what works on iPhone.",
+   "points": [
+    "Displaying spatial photos and immersive panoramas on the web is a lot easier in visionOS 27."
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "Claude Code v2.1.353",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+   "date": "2026-12-18",
+   "what": "The coding tool all these skills run in. Update with `claude update`.",
+   "points": [
+    "Skills from MCP servers are now generally available",
+    "Added earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn",
+    "Added ctrl+x d to deny a blocked site or command and go on to the next prompt"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "art:https://chaseai.io/blog/ambitious-prompting-technique",
+   "source": "chaseai",
+   "group": "Guides",
+   "label": "Chase AI",
+   "title": "Ambitious Prompting: The AI Technique Most People Skip",
+   "url": "https://chaseai.io/blog/ambitious-prompting-technique",
+   "date": "2026-12-18",
+   "what": "Ask for a very large improvement instead of a small one.",
+   "points": [],
+   "relevant": false,
+   "reviewed": false,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "webkit:https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
+   "source": "webkit",
+   "group": "Frameworks and web",
+   "label": "WebKit blog",
+   "title": "Threaded Animations in Safari 27.3",
+   "url": "https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
+   "date": "2026-12-17",
+   "what": "What is new in Safari's engine, so you know what works on iPhone.",
+   "points": [
+    "Safari 27.3 changes how WebKit runs CSS Animations, CSS Transitions and the Web Animations API."
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.88",
+   "source": "playwright-mcp",
+   "group": "Tools",
+   "label": "Playwright MCP releases",
+   "title": "Playwright MCP v0.0.88",
+   "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.88",
+   "date": "2026-12-17",
+   "what": "Lets Claude click through and test your page in a browser.",
+   "points": [
+    "fix(mcp): preserve isolated context during crash recovery — after a tab crashes, its replacement stays in the same named isolated context rather…",
+    "fix(mcp): separate HTTP client output directories — HTTP and SSE sessions save automatically generated snapshots, screenshots and session logs in…",
+    "fix(mcp): resolve dangling symlinks before checking file access — tools saving files, such as browser_evaluate with filename , reject dangling…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/0ed19ee18646d65b66dc69314c17a3cc40606b2d",
+   "source": "emil-skills",
+   "group": "Tools",
+   "label": "emilkowalski/skills",
+   "title": "Add /ui-research skill",
+   "url": "https://github.com/emilkowalski/skills/commit/0ed19ee18646d65b66dc69314c17a3cc40606b2d",
+   "date": "2026-12-17",
+   "what": "Emil Kowalski's skills for animation and interface polish.",
+   "points": [
+    "Researches how the best products solve a UI problem before you build it: 4 to 6 references used directly, every finding sourced, one recommendation, or a handoff prompt for another agent. Co-Authored-By: Claude Opus 5.5…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "Claude Code v2.1.352",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+   "date": "2026-12-17",
+   "what": "The coding tool all these skills run in. Update with `claude update`.",
+   "points": [
+    "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding…",
+    "Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*)",
+    "Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+   "source": "chrome-devtools-mcp",
+   "group": "Tools",
+   "label": "Chrome DevTools MCP releases",
+   "title": "Chrome DevTools MCP v1.17.0",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+   "date": "2026-12-17",
+   "what": "Lets Claude use Chrome's developer tools on your page.",
+   "points": [
+    "add performance_analyze_custom_track tool",
+    "support recording the browser window in screencast_start",
+    "forward MCP abort signal to WebMCP tool execution"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "Claude Code v2.1.349",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+   "date": "2026-12-16",
+   "what": "The coding tool all these skills run in. Update with `claude update`.",
+   "points": [
+    "Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at…",
+    "Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions;…",
+    "Added a sign-in prompt when an MCP server or a claude.ai connector asks for authentication during a tool call"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "art:https://chaseai.io/blog/council-ai-models-check-each-others-work",
+   "source": "chaseai",
+   "group": "Guides",
+   "label": "Chase AI",
+   "title": "Stop Using One AI at a Time: The Council Skill",
+   "url": "https://chaseai.io/blog/council-ai-models-check-each-others-work",
+   "date": "2026-12-16",
+   "what": "A free skill that lets Claude, Codex and Gemini check each other.",
+   "points": [],
+   "relevant": false,
+   "reviewed": false,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "vite:https://github.com/vitejs/vite/releases/tag/v8.4.4",
+   "source": "vite",
+   "group": "Frameworks and web",
+   "label": "Vite releases",
+   "title": "Vite v8.4.4",
+   "url": "https://github.com/vitejs/vite/releases/tag/v8.4.4",
+   "date": "2026-12-15",
+   "what": "The dev server and build tool behind Astro and many React projects.",
+   "points": [
+    "point worker options and /public import errors at the source position",
+    "asset: watch imported assets in bundled mode",
+    "bundled-dev: fallback page races"
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "Claude Code v2.1.348",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+   "date": "2026-12-15",
+   "what": "The coding tool all these skills run in. Update with `claude update`.",
+   "points": [
+    "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image",
+    "Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link…",
+    "Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP : with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "chrome-blog:https://developer.chrome.com/blog/debug-extensions-puppeteer-devtools-agents?hl=en",
+   "source": "chrome-blog",
+   "group": "Frameworks and web",
+   "label": "Chrome for Developers",
+   "title": "Debug Chrome extensions end to end with Puppeteer and Chrome DevTools for agents",
+   "url": "https://developer.chrome.com/blog/debug-extensions-puppeteer-devtools-agents?hl=en",
+   "date": "2026-12-15",
+   "what": "Chrome's news for web developers, filtered to AI topics.",
+   "points": [
+    "Use the latest Puppeteer and Chrome DevTools for agents capabilities to trigger extension actions and debug Chrome extensions end to end."
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "webkit:https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+   "source": "webkit",
+   "group": "Frameworks and web",
+   "label": "WebKit blog",
+   "title": "WebKit Features for Safari 27.3",
+   "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+   "date": "2026-12-14",
+   "what": "What is new in Safari's engine, so you know what works on iPhone.",
+   "points": [
+    "Safari 27.3 arrives today with support for Temporal in JavaScript; @function, if(), attr(), random-item(), and corner-shape in CSS; and popover=\"hint\", closedby, and interactive-widget in HTML — and much more, 90 new features and 435 bug fixes in all."
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "Claude Code v2.1.347",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+   "date": "2026-12-14",
+   "what": "The coding tool all these skills run in. Update with `claude update`.",
+   "points": [
+    "Added /eval-builder (beta on paid Claude plans) to test /code-review on your past pull requests and see if a REVIEW.md change helps",
+    "Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press ctrl+x y to…",
+    "Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "Claude Code v2.1.346",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+   "date": "2026-12-11",
+   "what": "The coding tool all these skills run in. Update with `claude update`.",
+   "points": [
+    "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project",
+    "Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next",
+    "Added OTEL_LOG_SYSTEM_PROMPTS , which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "chrome-blog:https://developer.chrome.com/blog/chrome-devtools-agentic-era-2026?hl=en",
+   "source": "chrome-blog",
+   "group": "Frameworks and web",
+   "label": "Chrome for Developers",
+   "title": "Chrome DevTools' first year in the agentic era: How it all fits together",
+   "url": "https://developer.chrome.com/blog/chrome-devtools-agentic-era-2026?hl=en",
+   "date": "2026-12-11",
+   "what": "Chrome's news for web developers, filtered to AI topics.",
+   "points": [
+    "See how Chrome DevTools for agents (MCP and CLI), agent context comments, and rebuilt AI assistance fit together in your workflow."
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "art:https://chaseai.io/blog/anthropic-new-rules-claude-code-2027",
+   "source": "chaseai",
+   "group": "Guides",
+   "label": "Chase AI",
+   "title": "Anthropic's New Rules for Claude Code in 2027",
+   "url": "https://chaseai.io/blog/anthropic-new-rules-claude-code-2027",
+   "date": "2026-12-11",
+   "what": "Why old prompting habits now hold Claude Code back, and what to do instead.",
+   "points": [
+    "Describe the goal and how to check it, not each step.",
+    "Remove outdated CLAUDE.md rules with `/doctor prompt-audit`.",
+    "Raise the effort level for hard work instead of writing \"think step by step\".",
+    "It credits an Anthropic article but does not link to it, so treat its figures as the author's."
+   ],
+   "relevant": false,
+   "reviewed": true,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
+   "source": "playwright-mcp",
+   "group": "Tools",
+   "label": "Playwright MCP releases",
+   "title": "Playwright MCP v0.0.87",
+   "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
+   "date": "2026-12-10",
+   "what": "Lets Claude click through and test your page in a browser.",
+   "points": [
+    "🔎 See what changed after an action — whole-page snapshots in text replies now have revision names such as Snapshot r1 . Action responses also report…",
+    "🌐 Mock, block and redirect network requests — browser_route adds resourceType filtering, abort error codes, bodyFile responses read afresh for each…",
+    "♻️ Resume a named extension session automatically — with --extension , a token and an explicit --session-name , enable --resume-session (config…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "Claude Code v2.1.345",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+   "date": "2026-12-10",
+   "what": "The coding tool all these skills run in. Update with `claude update`.",
+   "points": [
+    "Added a way to resume workflows that failed or that you stopped: press p in /workflows . Agents that had finished don't run again",
+    "Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass…",
+    "Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in /fast"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "astro:https://astro.build/blog/astro-750/",
+   "source": "astro",
+   "group": "Frameworks and web",
+   "label": "Astro blog",
+   "title": "Astro 7.5",
+   "url": "https://astro.build/blog/astro-750/",
+   "date": "2026-12-10",
+   "what": "News about Astro, the framework this site is built with.",
+   "points": [
+    "makes build output portable and adds a new @astrojs/image-napi image service, a configurable server islands route prefix, and experimental collection storage drivers and collection metadata."
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+   "source": "claude-code",
+   "group": "Claude Code",
+   "label": "Claude Code releases",
+   "title": "Claude Code v2.1.341",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+   "date": "2026-12-09",
+   "what": "The coding tool all these skills run in. Update with `claude update`.",
+   "points": [
+    "Added customHeadersHelper , a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token",
+    "Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode",
+    "Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.16.0",
+   "source": "chrome-devtools-mcp",
+   "group": "Tools",
+   "label": "Chrome DevTools MCP releases",
+   "title": "Chrome DevTools MCP v1.16.0",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.16.0",
+   "date": "2026-12-09",
+   "what": "Lets Claude use Chrome's developer tools on your page.",
+   "points": [
+    "enable DevTools comments tools by default",
+    "support element-scoped accessibility snapshots",
+    "cli: add --rpc-timeout; tool --timeout no longer extends the CLI wait"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "chrome-blog:https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+   "source": "chrome-blog",
+   "group": "Frameworks and web",
+   "label": "Chrome for Developers",
+   "title": "Steer your coding agent from Chrome DevTools with agent context comments",
+   "url": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+   "date": "2026-12-08",
+   "what": "Chrome's news for web developers, filtered to AI topics.",
+   "points": [
+    "Comment on elements and network requests in Chrome DevTools, send your feedback to your coding agent, and track when the task is resolved without leaving the browser."
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "id": "art:https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+   "source": "vmobify",
+   "group": "Guides",
+   "label": "Vmobify",
+   "title": "Claude Code UI/UX Plugins and Skills: The 2026 Guide",
+   "url": "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+   "date": "2026-12-08",
+   "what": "Reviews 18 design tools with install steps and how much context each one uses.",
+   "points": [
+    "Pair one taste skill with one strict checklist.",
+    "Browser and Figma servers use the most context, so check pages in a separate session.",
+    "Includes a free design-review command to copy."
+   ],
+   "relevant": false,
+   "reviewed": true,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
+   "source": "chrome-devtools-mcp",
+   "group": "Tools",
+   "label": "Chrome DevTools MCP releases",
+   "title": "Chrome DevTools MCP v1.15.0",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
+   "date": "2026-12-02",
+   "what": "Lets Claude use Chrome's developer tools on your page.",
+   "points": [
+    "add agents plugin marketplace",
+    "add Codex plugin manifest",
+    "cli: document --sessionId and add CHROME_DEVTOOLS_SESSION_ID"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "id": "astro:https://astro.build/blog/whats-new-november-2026/",
+   "source": "astro",
+   "group": "Frameworks and web",
+   "label": "Astro blog",
+   "title": "What's new in Astro - November 2026",
+   "url": "https://astro.build/blog/whats-new-november-2026/",
+   "date": "2026-11-30",
+   "what": "News about Astro, the framework this site is built with.",
+   "points": [
+    "November 2026 - Starlight 0.43, conference videos, and more!"
+   ],
+   "relevant": false,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "art:https://chaseai.io/blog/claude-code-design-github-repos",
+   "source": "chaseai",
+   "group": "Guides",
+   "label": "Chase AI",
+   "title": "10 GitHub Repos That Turn Claude Into a Design God",
+   "url": "https://chaseai.io/blog/claude-code-design-github-repos",
+   "date": "2026-11-29",
+   "what": "A tour of design repos, from page styling to 3D.",
+   "points": [
+    "Impeccable suits a site you already have. Taste Skill and Hallmark suit a new one.",
+    "`/jury` can grade a finished site.",
+    "The Blender projects need extra setup."
+   ],
+   "relevant": false,
+   "reviewed": true,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0",
+   "source": "chrome-devtools-mcp",
+   "group": "Tools",
+   "label": "Chrome DevTools MCP releases",
+   "title": "Chrome DevTools MCP v1.14.0",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0",
+   "date": "2026-11-24",
+   "what": "Lets Claude use Chrome's developer tools on your page.",
+   "points": [
+    "add --backgroundNewPages to keep new_page tabs in the background",
+    "add abort and allow-origin network mocks",
+    "add inspect-in-devtools skill and claude plugin command"
+   ],
+   "relevant": true,
+   "first_seen": "2026-11-24"
+  },
+  {
+   "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.86",
+   "source": "playwright-mcp",
+   "group": "Tools",
+   "label": "Playwright MCP releases",
+   "title": "Playwright MCP v0.0.86",
+   "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.86",
+   "date": "2026-11-18",
+   "what": "Lets Claude click through and test your page in a browser.",
+   "points": [
+    "🗂️ Resume extension tab groups — the connection page now lets you select a whole tab group or several individual tabs, rather than one tab at a…",
+    "🎨 Name and color extension sessions — distinguish clients working in the same browser with --session-name <name> (config sessionName , env…",
+    "🐧 Install stable Chrome on Linux ARM64 — Playwright's Chrome installer now supports Linux ARM64 instead of rejecting that architecture. Install…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-11-18"
+  },
+  {
+   "id": "nextjs-blog:https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
+   "source": "nextjs-blog",
+   "group": "Frameworks and web",
+   "label": "Next.js blog",
+   "title": "How we're using AI to make Next.js more secure",
+   "url": "https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
+   "date": "2026-11-17",
+   "what": "News from the team behind Next.js.",
+   "points": [
+    "Why you're seeing more Next.js security advisories, and what we're doing about it."
+   ],
+   "relevant": false,
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "chrome-blog:https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
+   "source": "chrome-blog",
+   "group": "Frameworks and web",
+   "label": "Chrome for Developers",
+   "title": "Build and import agent skills in Gemini in Chrome",
+   "url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
+   "date": "2026-11-17",
+   "what": "Chrome's news for web developers, filtered to AI topics.",
+   "points": [
+    "Learn how to build and import agent skills in Gemini in Chrome."
+   ],
+   "relevant": true,
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "art:https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
+   "source": "chaseai",
+   "group": "Guides",
+   "label": "Chase AI",
+   "title": "Claude Code plugins that slow you down",
+   "url": "https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
+   "date": "2026-11-17",
+   "what": "A side-by-side test of five popular plugins against plain Claude Code.",
+   "points": [
+    "All five cost more, ran slower, or gave no clear gain.",
+    "Ask Claude to list tools you have not used for three months, then remove them.",
+    "It is one author's test, so repeat it on your own work."
+   ],
+   "relevant": false,
+   "reviewed": true,
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
+   "source": "chrome-devtools-mcp",
+   "group": "Tools",
+   "label": "Chrome DevTools MCP releases",
+   "title": "Chrome DevTools MCP v1.13.0",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
+   "date": "2026-11-11",
+   "what": "Lets Claude use Chrome's developer tools on your page.",
+   "points": [
+    "add logpoints built on the DevTools BreakpointManager",
+    "add page-scoped network mocks",
+    "support upstream network mock responses"
+   ],
+   "relevant": true,
+   "first_seen": "2026-11-11"
+  },
+  {
+   "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.85",
+   "source": "playwright-mcp",
+   "group": "Tools",
+   "label": "Playwright MCP releases",
+   "title": "Playwright MCP v0.0.85",
+   "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.85",
+   "date": "2026-11-09",
+   "what": "Lets Claude click through and test your page in a browser.",
+   "points": [
+    "🌙 Keep the browser in the background ( microsoft/playwright#42973 ) — connecting through the extension activated the tab and focused the browser…",
+    "🗂️ Leave tabs out of the Playwright tab group ( microsoft/playwright#43038 ) — the extension always moved the tabs a client controls into its own…",
+    "👁️ Match only visible elements ( microsoft/playwright#43855 ) — a locator could resolve to a hidden element, or fail because a hidden duplicate…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-11-09"
+  }
+ ],
+ "groups": [
+  {
+   "id": "look",
+   "name": "Make the design look good",
+   "cap": "These teach Claude taste, so pages stop looking AI-made. Pick one as your main; two at once give conflicting rules."
+  },
+  {
+   "id": "rules",
+   "name": "Check UX and accessibility",
+   "cap": "Checklists and reviewers that catch what a pretty design can hide: contrast, focus, forms, mobile."
+  },
+  {
+   "id": "system",
+   "name": "Start from a reference or design system",
+   "cap": "Give Claude colors, fonts and spacing to follow, instead of letting it guess."
+  },
+  {
+   "id": "parts",
+   "name": "Components and Figma",
+   "cap": "Ready-made parts, so Claude does not rebuild dialogs and menus from zero."
+  },
+  {
+   "id": "motion",
+   "name": "Animation and 3D",
+   "cap": "Add only when the page needs it. The 3D tools take real setup time."
+  },
+  {
+   "id": "test",
+   "name": "Test in a real browser",
+   "cap": "Claude cannot see your page unless one of these shows it."
+  },
+  {
+   "id": "code",
+   "name": "Correct, up-to-date code",
+   "cap": "Stops Claude using old APIs or slow React patterns."
+  },
+  {
+   "id": "flow",
+   "name": "Plan, extend and protect",
+   "cap": "Not design tools, but they make longer frontend work go smoother."
+  },
+  {
+   "id": "care",
+   "name": "Measure before you keep",
+   "cap": "Popular, but one side-by-side test found little or no gain on current models. Try your own task with and without."
+  },
+  {
+   "id": "lists",
+   "name": "Lists to browse",
+   "cap": "Places to look for more. Nothing to install."
+  }
+ ],
+ "tools": [
+  {
+   "name": "Frontend Design",
+   "repo": "anthropics/claude-code",
+   "group": "look",
+   "level": "start",
+   "what": "Anthropic's own design skill. Claude settles the purpose, audience and look of the page before it writes any code.",
+   "use": "You are building a new page and want a safe default.",
+   "watch": "It sets a style; it does not check accessibility or enforce your color tokens.",
+   "install": [
+    "/plugin install frontend-design@claude-plugins-official"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills",
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+   ],
+   "match": [
+    "frontend-design"
+   ],
+   "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
+   "installed": true
+  },
+  {
+   "name": "Impeccable",
+   "repo": "pbakaus/impeccable",
+   "group": "look",
+   "level": "start",
+   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
+   "use": "You already have a page and want it cleaned up.",
+   "watch": "Run `/impeccable init` once per project so it learns your context.",
+   "install": [
+    "npx impeccable install"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos",
+    "https://chaseai.io/blog/claude-code-frontend-design-skills",
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+   ],
+   "match": [
+    "impeccable"
+   ],
+   "installed": true
+  },
+  {
+   "name": "Hallmark",
+   "repo": "Nutlope/hallmark",
+   "group": "look",
+   "level": "start",
+   "what": "A design skill with fifty themes. It builds the page around what the visitor came to do, then checks it in a real browser.",
+   "use": "You want to choose a direction instead of describing one.",
+   "watch": "In the AgentCraft test it made the most original pages and also cost the most.",
+   "install": [
+    "npx skills add nutlope/hallmark -g"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos",
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+   ],
+   "match": [
+    "hallmark"
+   ],
+   "installed": true
+  },
+  {
+   "name": "Taste Skill",
+   "repo": "Leonxlnx/taste-skill",
+   "group": "look",
+   "level": "option",
+   "what": "Pushes Claude towards bold layouts and big images, then checks the result in a browser.",
+   "use": "Landing pages and portfolios that must stand out.",
+   "watch": "Leans artistic, so it can be too much for dashboards and admin screens.",
+   "install": [
+    "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos",
+    "https://chaseai.io/blog/claude-code-frontend-design-skills",
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "UI/UX Pro Max",
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "group": "look",
+   "level": "option",
+   "what": "A searchable database of styles, color palettes, font pairs and UX rules that Claude looks things up in.",
+   "use": "You start from nothing and have no reference site.",
+   "watch": "It can override a design system you already have. It needs Python for its search.",
+   "install": [
+    "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill",
+    "/plugin install ui-ux-pro-max@ui-ux-pro-max-skill"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-frontend-design-skills",
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+   ],
+   "match": [
+    "ui-ux-pro-max"
+   ],
+   "installed": true
+  },
+  {
+   "name": "StyleSeed",
+   "repo": "bitjaru/styleseed",
+   "group": "look",
+   "level": "option",
+   "what": "Proposes a look for your product, saves it to a file, and scores new screens against it.",
+   "use": "A long project where screens slowly stop matching.",
+   "watch": "Many commands to learn. A good score still needs your own eye.",
+   "install": [
+    "npx -y skills add bitjaru/styleseed -a claude-code -y --copy"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Superdesign",
+   "repo": "superdesigndev/superdesign-skill",
+   "group": "look",
+   "level": "option",
+   "what": "Draws several versions of a design on a canvas, so you compare before any real code is written.",
+   "use": "A redesign where you want to see options side by side.",
+   "watch": "Needs its own command-line tool and an account.",
+   "install": [
+    "/plugin marketplace add superdesigndev/superdesign-skill",
+    "/plugin install superdesign@superdesign"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Awwwards and Jury",
+   "repo": "juliobsz/skills",
+   "group": "look",
+   "level": "option",
+   "what": "`/awwwards` builds a showpiece site from one line. `/jury` scores any site the way an awards panel would.",
+   "use": "Creative or campaign sites. `/jury` also works alone on a site you already have.",
+   "watch": "A low score sends the work back for another round, which uses more tokens.",
+   "install": [
+    "npx skills add juliobsz/skills -g"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Frontend Design (8 anchors)",
+   "repo": "Ilm-Alan/frontend-design",
+   "group": "look",
+   "level": "option",
+   "what": "Makes Claude pick one of eight fixed visual styles, each tied to exact CSS values.",
+   "use": "You want one style held firmly across a page.",
+   "watch": "Same folder name as Anthropic's skill, so do not install both.",
+   "install": [
+    "git clone https://github.com/Ilm-Alan/frontend-design.git ~/.claude/skills/frontend-design"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Frontend Design Pro",
+   "repo": "claudekit/frontend-design-pro-demo",
+   "group": "look",
+   "level": "option",
+   "what": "Eleven named styles, such as Swiss, glass and brutalism, each with a prompt and working HTML and CSS.",
+   "use": "You want to learn how a style is built, then copy the idea.",
+   "watch": "Examples are plain HTML, so you adapt them to React or Astro.",
+   "install": [
+    "/plugin marketplace add claudekit/frontend-design-pro-demo",
+    "/plugin install frontend-design-pro"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Web Design Guidelines",
+   "repo": "vercel-labs/web-interface-guidelines",
+   "group": "rules",
+   "level": "start",
+   "what": "Vercel's checklist for interfaces: keyboard use, forms, focus, loading and performance. Claude reviews your files against it.",
+   "use": "Before you ship any page. It pairs well with one design skill.",
+   "watch": "It finds faults; it does not give you a style.",
+   "install": [
+    "npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [
+    "web-design-guidelines"
+   ],
+   "installed": true
+  },
+  {
+   "name": "UX Designer",
+   "repo": "szilu/ux-designer-skill",
+   "group": "rules",
+   "level": "option",
+   "what": "A UX reference covering accessibility, forms and layout rules. Claude opens only the chapter it needs.",
+   "use": "Flows with many steps or forms, where usability matters more than looks.",
+   "watch": "It overlaps with Web Design Guidelines; one may be enough.",
+   "install": [
+    "git clone https://github.com/szilu/ux-designer-skill.git ~/.claude/skills/ux-designer"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Design Review",
+   "repo": "OneRedOak/claude-code-workflows",
+   "group": "rules",
+   "level": "option",
+   "what": "A separate reviewer agent that opens your running app in a browser and reports design and accessibility problems.",
+   "use": "On each pull request that touches the interface.",
+   "watch": "Needs Playwright MCP. You copy the `design-review` folder by hand.",
+   "install": [],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Awesome DESIGN.md",
+   "repo": "VoltAgent/awesome-design-md",
+   "group": "system",
+   "level": "start",
+   "what": "Ready-made `DESIGN.md` files describing the colors, fonts and spacing of well-known sites.",
+   "use": "You can say \"I want it to feel like that site\".",
+   "watch": "Use it for direction, not to copy a brand. Put the file in your project and mention it in CLAUDE.md.",
+   "install": [],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos",
+    "https://chaseai.io/blog/claude-code-frontend-design-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Google Stitch skills",
+   "repo": "google-labs-code/stitch-skills",
+   "group": "system",
+   "level": "option",
+   "what": "Google's design tool. It draws screens from a prompt and can export a `DESIGN.md` for Claude to follow.",
+   "use": "You want to settle the layout visually before writing code.",
+   "watch": "You work in a separate Google tool first, then bring the result over.",
+   "install": [
+    "npx skills add google-labs-code/stitch-skills"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-frontend-design-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "SkillUI",
+   "repo": "amaancoderx/npxskillui",
+   "group": "system",
+   "level": "option",
+   "what": "Reads a live website and turns its design system into a Claude skill.",
+   "use": "\"Build me a page in the style of this site.\"",
+   "watch": "Gives you a base, not an exact copy. Hover and scroll capture needs `--mode ultra`.",
+   "install": [
+    "npm install -g skillui",
+    "skillui --url https://example.com"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-frontend-design-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Site Clone",
+   "repo": "cth9191/site-clone",
+   "group": "system",
+   "level": "option",
+   "what": "Measures a live page, explains how each effect works, and rebuilds it as a template you can restyle.",
+   "use": "You want to learn from a layout, or rebuild your own old site.",
+   "watch": "Do not publish someone else's design. Use it to learn or on sites you own.",
+   "install": [
+    "git clone https://github.com/cth9191/site-clone.git",
+    "cp -r site-clone/skills/* ~/.claude/skills/"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Theme Factory",
+   "repo": "anthropics/skills",
+   "group": "system",
+   "level": "option",
+   "what": "Anthropic's skill for applying one set of colors and fonts across a page or document.",
+   "use": "Quick, consistent styling for demos, docs and dashboards.",
+   "watch": "Copy the folder into `~/.claude/skills/` by hand, or install Anthropic's example skills.",
+   "install": [
+    "/plugin marketplace add anthropics/skills",
+    "/plugin install example-skills@anthropic-agent-skills"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [
+    "theme-factory"
+   ],
+   "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+   "installed": false
+  },
+  {
+   "name": "shadcn MCP",
+   "repo": "shadcn-ui/ui",
+   "group": "parts",
+   "level": "start",
+   "what": "Lets Claude search component libraries and add accessible parts such as dialogs and menus.",
+   "use": "React projects that use, or could use, shadcn/ui.",
+   "watch": "Uses some context while connected.",
+   "install": [
+    "npx shadcn@latest mcp init --client claude"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [
+    "shadcn"
+   ],
+   "url": "https://ui.shadcn.com/docs/mcp",
+   "installed": true
+  },
+  {
+   "name": "React Bits",
+   "repo": "DavidHDev/react-bits",
+   "group": "parts",
+   "level": "option",
+   "what": "A free library of animated React text, backgrounds, cards and small interactions.",
+   "use": "A page needs one or two memorable details.",
+   "watch": "Add a few. Many effects on one page get slow and noisy.",
+   "install": [
+    "npx shadcn@latest add @react-bits/SplitText-TS-TW"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "21st.dev",
+   "repo": "21st-dev/magic-mcp",
+   "group": "parts",
+   "level": "option",
+   "what": "A component gallery where each item has a prompt you can copy into Claude Code.",
+   "use": "Small parts: buttons, cards, borders.",
+   "watch": "Its hero sections are often too strongly styled for an existing site.",
+   "install": [],
+   "src": [
+    "https://chaseai.io/blog/claude-code-frontend-design-skills"
+   ],
+   "match": [],
+   "url": "https://21st.dev",
+   "installed": false
+  },
+  {
+   "name": "Figma MCP",
+   "repo": "figma/mcp-server-guide",
+   "group": "parts",
+   "level": "start",
+   "what": "Lets Claude read your real Figma file (sizes, colors, layout) and turn it into code.",
+   "use": "A designer hands you a Figma link.",
+   "watch": "Uses a lot of context. Set up Code Connect so Claude reuses your own components.",
+   "install": [
+    "claude plugin install figma@claude-plugins-official"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [
+    "figma"
+   ],
+   "installed": true
+  },
+  {
+   "name": "Emil Kowalski's skills",
+   "repo": "emilkowalski/skills",
+   "group": "motion",
+   "level": "start",
+   "what": "Small skills for animation and polish: choosing the right motion, timing and gestures, and reviewing them.",
+   "use": "Making an interface feel smooth. Begin with `ask-emil`, which picks the right one.",
+   "watch": "There are over twenty. Turn off the ones you never use.",
+   "install": [
+    "npx skills@latest add emilkowalski/skills"
+   ],
+   "src": [
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+   ],
+   "match": [
+    "emil-design-eng",
+    "animate"
+   ],
+   "installed": true
+  },
+  {
+   "name": "Oil Motion",
+   "repo": "oil-oil/oil-motion",
+   "group": "motion",
+   "level": "option",
+   "what": "Turns a video or image set into an animation that follows scroll, mouse or touch.",
+   "use": "Apple-style scroll scenes on a product page.",
+   "watch": "You supply the video or images. The main README is in Chinese, with an English version.",
+   "install": [
+    "npx skills add oil-oil/oil-motion"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Animate",
+   "repo": "cth9191/animate",
+   "group": "motion",
+   "level": "option",
+   "what": "Claude writes code that draws each frame, then joins the frames into a video.",
+   "use": "Short motion clips without an AI video service.",
+   "watch": "Needs FFmpeg and Playwright installed.",
+   "install": [
+    "/plugin marketplace add cth9191/animate",
+    "/plugin install animate@animate"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "WebGPU Three.js",
+   "repo": "dgreenheck/webgpu-claude-skill",
+   "group": "motion",
+   "level": "option",
+   "what": "Teaches Claude modern Three.js graphics: shaders, materials and effects that run on the graphics card.",
+   "use": "Custom 3D scenes in the browser.",
+   "watch": "More than a normal business site needs. See the README for setup.",
+   "install": [],
+   "src": [
+    "https://chaseai.io/blog/claude-code-frontend-design-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Blender to Web",
+   "repo": "cth9191/blender-to-web",
+   "group": "motion",
+   "level": "option",
+   "what": "Builds a detailed 3D object in Blender, then moves it to an interactive web page.",
+   "use": "A product people can rotate or pull apart on the page.",
+   "watch": "Needs Blender and Python. Renders can take hours on a weak PC.",
+   "install": [
+    "git clone https://github.com/cth9191/blender-to-web.git"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos",
+    "https://chaseai.io/blog/build-3d-websites-claude-3d-builds"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "AnyMachine",
+   "repo": "apekshik/anymachine",
+   "group": "motion",
+   "level": "option",
+   "what": "A step-by-step process for building moving machines in Blender from a prompt or picture.",
+   "use": "You need a mechanical 3D model with working parts.",
+   "watch": "Needs Blender, and a person approving each stage.",
+   "install": [],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Blueprint",
+   "repo": "Nyxera0x/blueprint",
+   "group": "motion",
+   "level": "option",
+   "what": "Turns a floor plan into a house you can walk through in Blender.",
+   "use": "Property or architecture demos.",
+   "watch": "Very niche.",
+   "install": [
+    "npx skills add Nyxera0x/blueprint -g -a claude-code"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-design-github-repos"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Chrome DevTools MCP",
+   "repo": "ChromeDevTools/chrome-devtools-mcp",
+   "group": "test",
+   "level": "start",
+   "what": "Gives Claude Chrome's developer tools: console errors, network calls, screenshots and speed traces.",
+   "use": "A page is slow or broken and you need to know why.",
+   "watch": "Uses a lot of context. Check pages in a separate session.",
+   "install": [
+    "/plugin marketplace add ChromeDevTools/chrome-devtools-mcp",
+    "/plugin install chrome-devtools-mcp@chrome-devtools-plugins"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [
+    "chrome-devtools"
+   ],
+   "installed": true
+  },
+  {
+   "name": "Playwright CLI",
+   "repo": "microsoft/playwright-cli",
+   "group": "test",
+   "level": "start",
+   "what": "Lets Claude drive a browser with short commands: click, type, take a screenshot.",
+   "use": "Testing forms and flows. Chase AI prefers it to Playwright MCP for this.",
+   "watch": "Install the browser too, if Playwright asks for it.",
+   "install": [
+    "npm install -g @playwright/cli@latest"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-frontend-design-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Playwright MCP",
+   "repo": "microsoft/playwright-mcp",
+   "group": "test",
+   "level": "option",
+   "what": "The same browser control as a connected tool. It reads the page structure instead of pictures.",
+   "use": "Longer test sessions, or tools that only support MCP.",
+   "watch": "Uses more context than the CLI. You need one of the two, not both.",
+   "install": [
+    "claude mcp add playwright npx @playwright/mcp@latest"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [
+    "playwright"
+   ],
+   "installed": true
+  },
+  {
+   "name": "Playwright Skill",
+   "repo": "lackeyjb/playwright-skill",
+   "group": "test",
+   "level": "option",
+   "what": "A community skill. Claude writes and runs small browser scripts for your page.",
+   "use": "You want one-off checks without connecting a server.",
+   "watch": "Overlaps with both Playwright tools above.",
+   "install": [
+    "/plugin marketplace add lackeyjb/playwright-skill",
+    "/plugin install playwright-skill@playwright-skill"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Webapp Testing",
+   "repo": "anthropics/skills",
+   "group": "test",
+   "level": "option",
+   "what": "Anthropic's skill for opening a local web app and checking that a feature works.",
+   "use": "Right after Claude finishes a feature.",
+   "watch": "Copy the folder into `~/.claude/skills/` by hand, or install Anthropic's example skills.",
+   "install": [
+    "/plugin marketplace add anthropics/skills",
+    "/plugin install example-skills@anthropic-agent-skills"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [
+    "webapp-testing"
+   ],
+   "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+   "installed": false
+  },
+  {
+   "name": "Context7",
+   "repo": "upstash/context7",
+   "group": "code",
+   "level": "start",
+   "what": "Fetches the current documentation for the library version you use.",
+   "use": "Next.js, Tailwind or any library that changes often.",
+   "watch": "Its setup command needs Node.js 22.13 or newer.",
+   "install": [
+    "npx ctx7 setup"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills",
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [
+    "context7"
+   ],
+   "installed": true
+  },
+  {
+   "name": "Vercel React Best Practices",
+   "repo": "vercel-labs/agent-skills",
+   "group": "code",
+   "level": "start",
+   "what": "Vercel's rules for fast React and Next.js code, applied while Claude writes or reviews.",
+   "use": "Any React or Next.js project.",
+   "watch": "No use outside React.",
+   "install": [
+    "npx skills add vercel-labs/agent-skills"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [
+    "vercel-react-best-practices"
+   ],
+   "installed": true
+  },
+  {
+   "name": "Grill Me",
+   "repo": "mattpocock/skills",
+   "group": "flow",
+   "level": "option",
+   "what": "Claude asks you one question at a time until your plan has no gaps.",
+   "use": "Before a big feature, when the idea is still vague.",
+   "watch": "It installs with a whole collection of skills. Turn off the rest if you do not need them.",
+   "install": [
+    "claude plugin install mattpocock-skills@claude-plugins-official"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Planning with Files",
+   "repo": "OthmanAdi/planning-with-files",
+   "group": "flow",
+   "level": "option",
+   "what": "Writes the plan and progress to files, so work survives a cleared or crashed session.",
+   "use": "Jobs that take more than one session.",
+   "watch": "It adds extra files to your project.",
+   "install": [
+    "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Skill Creator",
+   "repo": "anthropics/skills",
+   "group": "flow",
+   "level": "start",
+   "what": "Anthropic's helper that turns something you often ask for into your own skill.",
+   "use": "You have pasted the same long prompt three times.",
+   "watch": "Test the new skill on a real task before you rely on it.",
+   "install": [
+    "/plugin install skill-creator@claude-plugins-official"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [
+    "skill-creator"
+   ],
+   "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+   "installed": false
+  },
+  {
+   "name": "Skill Seekers",
+   "repo": "yusufkaraaslan/Skill_Seekers",
+   "group": "flow",
+   "level": "option",
+   "what": "Turns a documentation site, repo or PDF into a skill.",
+   "use": "A library that Context7 does not cover.",
+   "watch": "Needs Python.",
+   "install": [
+    "python -m pip install skill-seekers"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "MCP Builder",
+   "repo": "anthropics/skills",
+   "group": "flow",
+   "level": "option",
+   "what": "Guides Claude through building a server that connects it to your own tool or API.",
+   "use": "Your team has an internal system Claude should reach.",
+   "watch": "A coding project of its own, not a quick install.",
+   "install": [
+    "/plugin marketplace add anthropics/skills",
+    "/plugin install example-skills@anthropic-agent-skills"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [
+    "mcp-builder"
+   ],
+   "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+   "installed": false
+  },
+  {
+   "name": "Security Guidance",
+   "repo": "anthropics/claude-code",
+   "group": "flow",
+   "level": "start",
+   "what": "Anthropic's plugin that looks for common security holes in the code Claude writes.",
+   "use": "Forms, logins, or anything that takes user input.",
+   "watch": "It may already be on. Check in `/plugin`.",
+   "install": [
+    "/plugin install security-guidance@claude-plugins-official"
+   ],
+   "src": [
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [
+    "security-guidance"
+   ],
+   "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
+   "installed": false
+  },
+  {
+   "name": "Superpowers",
+   "repo": "obra/superpowers",
+   "group": "care",
+   "level": "care",
+   "what": "A full working method: brainstorm, write a spec, then build with tests.",
+   "use": "You want strict steps and approvals before code.",
+   "watch": "In Chase AI's test it cost about 3 times more on one job, for nearly the same result.",
+   "install": [
+    "/plugin install superpowers@claude-plugins-official"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Claude Mem",
+   "repo": "thedotmack/claude-mem",
+   "group": "care",
+   "level": "care",
+   "what": "Saves notes from each session and brings them back later.",
+   "use": "Long projects, if the built-in memory is not enough.",
+   "watch": "Claude Code already has memory of its own (`/memory`), and the test found similar recall.",
+   "install": [
+    "npx claude-mem install"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [
+    "claude-mem"
+   ],
+   "installed": false
+  },
+  {
+   "name": "Caveman",
+   "repo": "JuliusBrussee/caveman",
+   "group": "care",
+   "level": "care",
+   "what": "Makes Claude answer in very few words to save tokens.",
+   "use": "You like very short replies.",
+   "watch": "The test found it about 8% more expensive overall. One line in CLAUDE.md, such as \"answer concisely\", did better.",
+   "install": [
+    "/plugin marketplace add JuliusBrussee/caveman",
+    "/plugin install caveman@caveman"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
+    "https://designrevision.com/blog/best-claude-code-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Graphify",
+   "repo": "safishamsi/graphify",
+   "group": "care",
+   "level": "care",
+   "what": "Builds a map of your code so Claude can find things faster.",
+   "use": "Very large codebases, if your own test shows a gain.",
+   "watch": "On a 1,500-file project the test found it 24% more expensive and 30% slower.",
+   "install": [
+    "uv tool install graphifyy"
+   ],
+   "src": [
+    "https://chaseai.io/blog/claude-code-plugins-slowing-you-down"
+   ],
+   "match": [
+    "graphify"
+   ],
+   "installed": true
+  },
+  {
+   "name": "ECC",
+   "repo": "affaan-m/everything-claude-code",
+   "group": "care",
+   "level": "care",
+   "what": "A huge bundle of agents and skills that adds a full system on top of Claude Code.",
+   "use": "Picking out one or two ideas to reuse.",
+   "watch": "The test measured about 53,000 tokens used at startup, against about 24,000 without it.",
+   "install": [],
+   "src": [
+    "https://chaseai.io/blog/claude-code-plugins-slowing-you-down"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "LibreUIUX",
+   "repo": "HermeticOrmus/LibreUIUX-Claude-Code",
+   "group": "care",
+   "level": "care",
+   "what": "A very large design bundle, useful mostly for its precise design vocabulary.",
+   "use": "You want one of its parts, such as `design-mastery`.",
+   "watch": "Installing everything slows your sessions. Take single plugins only.",
+   "install": [
+    "/plugin marketplace add HermeticOrmus/LibreUIUX-Claude-Code",
+    "/plugin install design-mastery@libreuiux"
+   ],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Frontend Design Toolkit",
+   "repo": "wilwaldon/Claude-Code-Frontend-Design-Toolkit",
+   "group": "lists",
+   "level": "option",
+   "what": "A list of design tools for Claude Code in the order you would use them, with token costs.",
+   "use": "Choosing a small set of tools for a new project.",
+   "watch": "",
+   "install": [],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Awesome Claude Design",
+   "repo": "VoltAgent/awesome-claude-design",
+   "group": "lists",
+   "level": "option",
+   "what": "A collection of `DESIGN.md` files based on real brands, with previews.",
+   "use": "Looking for a visual starting point.",
+   "watch": "A community format, not an official standard.",
+   "install": [],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  },
+  {
+   "name": "Awesome Claude Plugins",
+   "repo": "composio-community/awesome-claude-plugins",
+   "group": "lists",
+   "level": "option",
+   "what": "A broad list of plugins, not only for design.",
+   "use": "You need a plugin for another job.",
+   "watch": "Being listed does not mean it was reviewed.",
+   "install": [],
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ],
+   "match": [],
+   "installed": false
+  }
+ ],
+ "techniques": [
+  {
+   "name": "Use one design skill at a time",
+   "what": "Each design skill brings its own rules. Two together pull Claude in different directions.",
+   "how": "Keep one from \"Make the design look good\" and one checklist such as Web Design Guidelines. Switch the others off in `/skills`.",
+   "cmd": "/skills",
+   "src": [
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+    "https://chaseai.io/blog/claude-code-plugins-slowing-you-down"
+   ]
+  },
+  {
+   "name": "Show a reference, not adjectives",
+   "what": "\"Modern and clean\" gives an average page. A screenshot, a link or a `DESIGN.md` gives Claude something exact to follow.",
+   "how": "Add a `DESIGN.md` to the project and point to it from CLAUDE.md. Name the font too, or Claude may fall back to Inter.",
+   "cmd": "Follow DESIGN.md for colors, type and spacing. Use the font it names, not Inter.",
+   "src": [
+    "https://chaseai.io/blog/claude-code-frontend-design-skills",
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ]
+  },
+  {
+   "name": "Give the goal and a way to check it",
+   "what": "Newer models work better with the goal and the reason than with a long list of steps.",
+   "how": "Say what done looks like. `/goal` keeps Claude working until that is true.",
+   "cmd": "/goal the page has no console errors and no sideways scroll at 390px",
+   "src": [
+    "https://chaseai.io/blog/anthropic-new-rules-claude-code-2027",
+    "https://code.claude.com/docs/en/commands"
+   ]
+  },
+  {
+   "name": "Design before code",
+   "what": "Changing a picture is faster than changing code.",
+   "how": "Use `/design` to draft screens on a canvas, choose one, then ask Claude to build it.",
+   "cmd": "/design a landing page for my agency, three directions",
+   "src": [
+    "https://code.claude.com/docs/en/commands",
+    "https://chaseai.io/blog/claude-code-frontend-design-skills"
+   ]
+  },
+  {
+   "name": "Make Claude look at the page",
+   "what": "Code can pass every test and still look broken.",
+   "how": "`/verify` runs your app and checks the change. Ask for desktop and phone widths.",
+   "cmd": "/verify at 1440px and 390px, and list any console errors",
+   "src": [
+    "https://code.claude.com/docs/en/commands",
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ]
+  },
+  {
+   "name": "Review in a fresh session",
+   "what": "A session that wrote the code tends to defend it. A fresh one sees more.",
+   "how": "Start a new session and run `/code-review`. Browser tools also fill up context, so this keeps your build session light.",
+   "cmd": "/code-review",
+   "src": [
+    "https://code.claude.com/docs/en/commands",
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+   ]
+  },
+  {
+   "name": "Remove skills you do not use",
+   "what": "Every active skill takes space in each session, used or not.",
+   "how": "`/skill-doctor` shows what each skill costs and how often you use it. `/context` shows what fills the session.",
+   "cmd": "/skill-doctor",
+   "src": [
+    "https://code.claude.com/docs/en/commands",
+    "https://chaseai.io/blog/claude-code-plugins-slowing-you-down"
+   ]
+  },
+  {
+   "name": "Clean up old rules",
+   "what": "Rules written for older models can slow newer ones down.",
+   "how": "`/doctor prompt-audit` reviews your CLAUDE.md and skills and suggests cuts. Drop lines such as \"think step by step\".",
+   "cmd": "/doctor prompt-audit",
+   "src": [
+    "https://code.claude.com/docs/en/commands",
+    "https://chaseai.io/blog/anthropic-new-rules-claude-code-2027"
+   ]
+  },
+  {
+   "name": "Test a plugin before trusting it",
+   "what": "Stars show popularity, not that it helps you.",
+   "how": "Do the same small task with and without the plugin, then compare the result, the time and the cost in `/usage`.",
+   "cmd": "/usage",
+   "src": [
+    "https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
+    "https://code.claude.com/docs/en/commands"
+   ]
+  }
+ ],
+ "guides": [
+  {
+   "url": "https://chaseai.io/blog/build-3d-websites-claude-3d-builds",
+   "title": "How to Build 3D Websites with Claude 3D Builds and Opus 5.6",
+   "by": "Chase AI",
+   "date": "2026-12-23",
+   "what": "A walk-through for a page where a 3D product comes apart as you scroll.",
+   "points": [
+    "Start from reference images and a measured parts list, then let Claude model the object.",
+    "Going straight to Three.js took the author about 6.5 hours and $135. Going through Blender took about 12.5 hours and $358, and looked nearly the same.",
+    "Use a click-to-play video, not a looping background, so phones stay fast."
+   ]
+  },
+  {
+   "url": "https://chaseai.io/blog/anthropic-new-rules-claude-code-2027",
+   "title": "Anthropic's New Rules for Claude Code in 2027",
+   "by": "Chase AI",
+   "date": "2026-12-10",
+   "what": "Why old prompting habits now hold Claude Code back, and what to do instead.",
+   "points": [
+    "Describe the goal and how to check it, not each step.",
+    "Remove outdated CLAUDE.md rules with `/doctor prompt-audit`.",
+    "Raise the effort level for hard work instead of writing \"think step by step\".",
+    "It credits an Anthropic article but does not link to it, so treat its figures as the author's."
+   ]
+  },
+  {
+   "url": "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+   "title": "Claude Code UI/UX Plugins and Skills: The 2026 Guide",
+   "by": "Vmobify",
+   "date": "2026-12-08",
+   "what": "Reviews 18 design tools with install steps and how much context each one uses.",
+   "points": [
+    "Pair one taste skill with one strict checklist.",
+    "Browser and Figma servers use the most context, so check pages in a separate session.",
+    "Includes a free design-review command to copy."
+   ]
+  },
+  {
+   "url": "https://chaseai.io/blog/claude-code-design-github-repos",
+   "title": "10 GitHub Repos That Turn Claude Into a Design God",
+   "by": "Chase AI",
+   "date": "2026-11-29",
+   "what": "A tour of design repos, from page styling to 3D.",
+   "points": [
+    "Impeccable suits a site you already have. Taste Skill and Hallmark suit a new one.",
+    "`/jury` can grade a finished site.",
+    "The Blender projects need extra setup."
+   ]
+  },
+  {
+   "url": "https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
+   "title": "Claude Code plugins that slow you down",
+   "by": "Chase AI",
+   "date": "2026-11-17",
+   "what": "A side-by-side test of five popular plugins against plain Claude Code.",
+   "points": [
+    "All five cost more, ran slower, or gave no clear gain.",
+    "Ask Claude to list tools you have not used for three months, then remove them.",
+    "It is one author's test, so repeat it on your own work."
+   ]
+  },
+  {
+   "url": "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+   "title": "Best Claude Skills for UI/UX and Frontend Design: 8 Tested",
+   "by": "AgentCraft",
+   "date": "2026-10-30",
+   "what": "The same two pages built with eight different design skills, so you can compare them.",
+   "points": [
+    "Frontend Design was the steady default; Hallmark the most original and most expensive.",
+    "UI/UX Pro Max changed little in the first run, when its Python search was blocked.",
+    "Each skill ran once per page on a small model, so luck plays a part."
+   ]
+  },
+  {
+   "url": "https://designrevision.com/blog/best-claude-code-skills",
+   "title": "Best Claude Code Skills (2026): 15 Tested and Ranked",
+   "by": "DesignRevision",
+   "date": "2026-07-07",
+   "what": "A ranked list for general coding, with Frontend Design at the top.",
+   "points": [
+    "Covers planning, documentation and testing tools as well as design.",
+    "Older than the others: two of its picks did poorly in Chase AI's later test."
+   ]
+  },
+  {
+   "url": "https://chaseai.io/blog/claude-code-frontend-design-skills",
+   "title": "10 Claude Code Frontend Design Skills That Kill AI Slop",
+   "by": "Chase AI",
+   "date": "2026-04-15",
+   "what": "The first round-up in this set, useful for choosing by situation.",
+   "points": [
+    "No reference: UI/UX Pro Max. A site you like: SkillUI or a `DESIGN.md`.",
+    "Settle the look in a visual tool before coding.",
+    "From April, so some tools have changed since."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "claude-code",
+   "label": "Claude Code releases",
+   "status": "ok",
+   "count": 10,
+   "url": "https://github.com/anthropics/claude-code/releases.atom"
+  },
+  {
+   "id": "chrome-devtools-mcp",
+   "label": "Chrome DevTools MCP releases",
+   "status": "ok",
+   "count": 10,
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases.atom"
+  },
+  {
+   "id": "playwright-mcp",
+   "label": "Playwright MCP releases",
+   "status": "ok",
+   "count": 10,
+   "url": "https://github.com/microsoft/playwright-mcp/releases.atom"
+  },
+  {
+   "id": "figma-mcp",
+   "label": "Figma MCP guide",
+   "status": "ok",
+   "count": 15,
+   "url": "https://github.com/figma/mcp-server-guide/commits/main.atom"
+  },
+  {
+   "id": "anthropic-skills",
+   "label": "anthropics/skills",
+   "status": "ok",
+   "count": 20,
+   "url": "https://github.com/anthropics/skills/commits/main.atom"
+  },
+  {
+   "id": "vercel-skills",
+   "label": "vercel-labs/agent-skills",
+   "status": "ok",
+   "count": 14,
+   "url": "https://github.com/vercel-labs/agent-skills/commits/main.atom"
+  },
+  {
+   "id": "emil-skills",
+   "label": "emilkowalski/skills",
+   "status": "ok",
+   "count": 8,
+   "url": "https://github.com/emilkowalski/skills/commits/main.atom"
+  },
+  {
+   "id": "chrome-blog",
+   "label": "Chrome for Developers",
+   "status": "ok",
+   "count": 4,
+   "url": "https://developer.chrome.com/static/blog/feed.xml"
+  },
+  {
+   "id": "webdev",
+   "label": "web.dev",
+   "status": "ok",
+   "count": 1,
+   "url": "https://web.dev/static/blog/feed.xml"
+  },
+  {
+   "id": "mdn-blog",
+   "label": "MDN blog",
+   "status": "ok",
+   "count": 4,
+   "url": "https://developer.mozilla.org/en-US/blog/rss.xml"
+  },
+  {
+   "id": "react-blog",
+   "label": "React blog",
+   "status": "ok",
+   "count": 0,
+   "url": "https://react.dev/rss.xml"
+  },
+  {
+   "id": "nextjs-blog",
+   "label": "Next.js blog",
+   "status": "ok",
+   "count": 5,
+   "url": "https://nextjs.org/feed.xml"
+  },
+  {
+   "id": "tailwind-blog",
+   "label": "Tailwind CSS",
+   "status": "ok",
+   "count": 0,
+   "url": "https://tailwindcss.com/feeds/feed.xml"
+  },
+  {
+   "id": "shadcn",
+   "label": "shadcn/ui releases",
+   "status": "ok",
+   "count": 0,
+   "url": "https://github.com/shadcn-ui/ui/releases.atom"
+  },
+  {
+   "id": "vite",
+   "label": "Vite releases",
+   "status": "ok",
+   "count": 10,
+   "url": "https://github.com/vitejs/vite/releases.atom"
+  },
+  {
+   "id": "astro",
+   "label": "Astro blog",
+   "status": "ok",
+   "count": 193,
+   "url": "https://astro.build/rss.xml"
+  },
+  {
+   "id": "webkit",
+   "label": "WebKit blog",
+   "status": "ok",
+   "count": 10,
+   "url": "https://webkit.org/feed/"
+  },
+  {
+   "id": "tools",
+   "label": "GitHub releases of the tools below",
+   "url": "https://github.com",
+   "status": "unreachable",
+   "count": 0
+  },
+  {
+   "id": "chaseai",
+   "label": "Chase AI",
+   "url": "https://chaseai.io/blog/rss.xml",
+   "status": "ok",
+   "count": 6
+  },
+  {
+   "id": "agentcraft",
+   "label": "AgentCraft",
+   "url": "https://agentcraft.dev/rss.xml",
+   "status": "unreachable",
+   "count": null
+  },
+  {
+   "id": "designrevision",
+   "label": "DesignRevision",
+   "url": "https://designrevision.com/sitemap.xml",
+   "status": "unreachable",
+   "count": null
+  },
+  {
+   "id": "vmobify",
+   "label": "Vmobify",
+   "url": "https://vmobify.com/sitemap.xml",
+   "status": "ok",
+   "count": 1
+  },
+  {
+   "id": "discover",
+   "label": "New projects on GitHub",
+   "url": "https://github.com/search",
+   "status": "unreachable",
+   "count": null
+  }
+ ]
+}

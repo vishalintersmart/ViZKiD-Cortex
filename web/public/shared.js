@@ -8,7 +8,9 @@
   var getJSON = function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
   var data = null;
   var load = function () {
-    return data || (data = Promise.all([getJSON("toolkit-data.json"), getJSON("news-data.json"), getJSON("agents.json")]).then(function (a) { return { tk: a[0] || {}, news: a[1] || {}, ag: a[2] || {} }; }));
+    return data || (data = Promise.all([getJSON("toolkit-data.json"), getJSON("news-data.json"), getJSON("agents.json"), getJSON("explained-data.json")]).then(function (a) {
+      var news = a[1] || {}; if (a[3]) news.items = a[3].updates;  // the news page shows the explained updates
+      return { tk: a[0] || {}, news: news, ag: a[2] || {} }; }));
   };
 
   var css = document.createElement("style");
