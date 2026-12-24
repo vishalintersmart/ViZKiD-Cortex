@@ -1,6 +1,8 @@
 /* Shared by index.html, toolkit-guide.html, frontend-news.html, git-guide.html and gemini-guide.html: Ctrl+K palette, "since your last visit" banner, ?q= deep links. No dependencies. */
 (function () {
   "use strict";
+  // forget keys saved by the voice assistant, removed on 24 Dec 2026
+  try { [localStorage, sessionStorage].forEach(function (b) { Object.keys(b).forEach(function (k) { if (k.indexOf("cortex-voice-") === 0) b.removeItem(k); }); }); } catch (e) { /* storage blocked */ }
   var PAGES = [["Agent Web", "index.html"], ["Office view", "office.html"], ["Toolkit Guide", "toolkit-guide.html"], ["Frontend AI News", "frontend-news.html"], ["Git & Deploy Guide", "git-guide.html"], ["Claude + Gemini Guide", "gemini-guide.html"]];
   var here = (location.pathname.split("/").pop() || "index.html");
   var $ = function (id) { return document.getElementById(id); };

@@ -39,7 +39,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </main>
 </div>
 <script src="../scripts/guide.ts"></script>
-<script>import '../scripts/voice/panel.js';</script>
 <script is:inline src={`${base}/shared.js`}></script>
 <script is:inline define:vars={{ base }}>
   if ('serviceWorker' in navigator) navigator.serviceWorker.register(base + '/sw.js').catch(function () {});
