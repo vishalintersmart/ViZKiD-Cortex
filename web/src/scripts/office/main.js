@@ -87,17 +87,22 @@ function listenWalk() {
   }, true);
   addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
   const c = R.domElement; let drag = null, moved = 0;
-  c.addEventListener('pointerdown', (e) => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; moved = 0; if (mode === 'walk') c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointerdown', (e) => { dragging = true; drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; moved = 0; if (mode === 'walk') c.setPointerCapture(e.pointerId); });
   c.addEventListener('pointermove', (e) => { if (!drag || drag.id !== e.pointerId) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; if (mode === 'walk') { look.yaw -= dx * 0.0052; look.pitch = Math.max(-1.1, Math.min(0.9, look.pitch - dy * 0.0042)); } });
-  c.addEventListener('pointerup', (e) => { if (drag && moved < 8) { const r = c.getBoundingClientRect(); let hit = null, d = 44; workers.forEach((w) => { if (!w.at2 || w.at2.z > 1) return; const l = Math.hypot(w.at2.x - (e.clientX - r.left), w.at2.y + 26 - (e.clientY - r.top)); if (l < d) { d = l; hit = w; } }); if (hit) { visit(hit.id); talk(hit.id); } } drag = null; }); c.addEventListener('pointercancel', () => { drag = null; });
+  c.addEventListener('pointerup', (e) => { if (drag && moved < 8) { const r = c.getBoundingClientRect(); let hit = null, d = 44; workers.forEach((w) => { if (!w.at2 || w.at2.z > 1) return; const l = Math.hypot(w.at2.x - (e.clientX - r.left), w.at2.y + 26 - (e.clientY - r.top)); if (l < d) { d = l; hit = w; } }); if (hit) { visit(hit.id); talk(hit.id); } } drag = null; dragging = false; }); c.addEventListener('pointercancel', () => { drag = null; dragging = false; });
   const pad = $('#pad'), nub = $('#nub'); let pid = null; const mv = (e) => { if (e.pointerId !== pid) return; const r = pad.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, l = Math.max(1, Math.hypot(x, y) / 42); stick.x = x / l / 42; stick.y = y / l / 42; nub.style.transform = `translate(${stick.x * 42}px,${stick.y * 42}px)`; }, end = (e) => { if (e.pointerId === pid) { pid = null; stick.x = stick.y = 0; nub.style.transform = ''; } };
   pad.addEventListener('pointerdown', (e) => { pid = e.pointerId; pad.setPointerCapture(pid); mv(e); }); pad.addEventListener('pointermove', mv); pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
   $('#talk').onclick = () => { const w = nearest(); if (w) talk(w.id); };
 }
-let stride = 0;
+let stride = 0, turn = 0, dragging = false;
 function walkStep(dt) {
   const on = (...k) => k.some((x) => keys.has(x)); const p = me.root.position; let f = 0, s = 0;
   if (!talking) { f = (on('KeyW', 'ArrowUp') ? 1 : 0) - (on('KeyS', 'ArrowDown') ? 1 : 0) - stick.y; s = (on('KeyD') ? 1 : 0) - (on('KeyA') ? 1 : 0) + stick.x; look.yaw += ((on('ArrowLeft') ? 1 : 0) - (on('ArrowRight') ? 1 : 0)) * dt * 2; }
+  // on the joystick you walk into a turn instead of sideways; pulling it straight down still walks towards the camera
+  const pull = Math.hypot(stick.x, stick.y); if (!talking && pull > 0.08) { const a = Math.atan2(stick.x, -stick.y), k = 0.35 + 0.65 * Math.max(0, Math.min(1, (Math.abs(a) - 2) / 0.7)); s = Math.sin(a * k) * pull; f = Math.cos(a * k) * pull; }
+  // the joystick steers the view too: it swings round to stay behind you, unless your other thumb is dragging it
+  const steer = talking || dragging ? 0 : stick.x * Math.abs(stick.x) * 0.9 + stick.x * 1.2; turn += (steer - turn) * Math.min(1, dt * 7); look.yaw -= turn * dt;
+  if (!talking && !dragging && stick.y < -0.3) look.pitch += (-0.08 - look.pitch) * Math.min(1, dt * 0.9);
   const l = Math.hypot(f, s), sin = Math.sin(look.yaw), cos = Math.cos(look.yaw);
   if (l > 0.08) { const v = (on('ShiftLeft', 'ShiftRight') ? 5 : 2.7) * Math.min(1, l) * dt / l, dx = (sin * f - cos * s) * v, dz = (cos * f + sin * s) * v; p.x += dx; p.z += dz; world.push(p); workers.forEach((w) => { const a = p.x - w.root.position.x, b = p.z - w.root.position.z, n = Math.hypot(a, b); if (n < 0.5 && n > 0.01) { p.x += (a / n) * (0.5 - n); p.z += (b / n) * (0.5 - n); } }); world.push(p); let d = Math.atan2(dx, dz) - me.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); me.root.rotation.y += d * Math.min(1, dt * 10); stride += dt * (on('ShiftLeft', 'ShiftRight') ? 1.6 : 1); pose(me, 'walk', stride, Math.min(1, dt * 12)); } else pose(me, 'stand', performance.now() / 1000, Math.min(1, dt * 9));
   me.root.visible = !firstPerson; const cp = Math.cos(look.pitch), fx = sin * cp, fy = Math.sin(look.pitch), fz = cos * cp;
