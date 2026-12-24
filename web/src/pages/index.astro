@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="navlbl">Contents</div>
       <nav id="nav"></nav>
     </div>
-    <div class="foot-card"><b>agent-web</b> v0.1<br>6 agents · 2 roles defined</div>
+    <div class="foot-card"><b>agent-web</b><br>daily jobs and what they found</div>
   </aside>
 
   <main id="top">
@@ -30,7 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="top">
       <div>
         <h1>Agent Fleet</h1>
-        <div class="lead">Coordinate autonomous workers across your operation.</div>
+        <div class="lead">Your daily agents: what each one does, and whether it ran on time.</div>
       </div>
       <div class="tools">
       <label class="search">
@@ -47,13 +47,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="sec-head first" id="network">
       <div>
         <div class="st"><em>§01</em>Agent topology</div>
-        <div class="cap" id="netSub">Fig. 1 — Orchestrator and six agents.</div>
+        <div class="cap" id="netSub">Fig. 1 — the daily schedule and its agents.</div>
       </div>
       <div class="legend">
-        <span><i style="background:var(--st-active)"></i>running</span>
-        <span><i style="background:var(--st-working)"></i>working</span>
-        <span><i style="background:var(--off)"></i>idle</span>
-        <span class="chip"><b></b><span id="liveTxt">live · 30s</span></span>
+        <span><i style="background:var(--st-active)"></i>on time</span>
+        <span><i style="background:#fcee0a"></i>late</span>
+        <span><i style="background:var(--off)"></i>free slot</span>
+        <span class="chip"><b></b><span id="liveTxt">checking…</span></span>
       </div>
     </div>
     <div class="frame" id="frame">
@@ -83,7 +83,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="sec-head" id="workers-head">
       <div>
         <div class="st"><em>§03</em>Workers</div>
-        <div class="cap">Autonomous AI agents working across your operation.</div>
+        <div class="cap">One card per agent, with its last runs.</div>
       </div>
     </div>
     <section class="workers" id="workers"></section>

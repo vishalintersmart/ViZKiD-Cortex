@@ -1,4 +1,5 @@
 """Agent 04: write one plain-English line about what changed since the last run. Standard library only.
+Runs in GitHub Actions after the news refresh, and on the PC after Agents 02 and 03; a second run on one day rewrites that day's line.
 Reads the files Agents 02 and 03 generate, compares them with agent-04/snapshot.json (what it saw last time),
 and writes agent-04/summaries.json (newest first), agent-04/runs.json and its own entry in agents.json."""
 import json, sys, traceback
@@ -8,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-TOOLKIT, NEWS, HIST = ROOT / "toolkit-data.json", ROOT / "news-data.json", ROOT / "agent-03" / "advice-history.json"
+TOOLKIT, NEWS, HIST = ROOT / "toolkit-data.json", ROOT / "explained-data.json", ROOT / "agent-03" / "advice-history.json"
 SNAP, SUMS, RUNS, AGENTS = HERE / "snapshot.json", HERE / "summaries.json", HERE / "runs.json", ROOT / "agents.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -31,7 +32,7 @@ def snapshot(tk, nw):
             "mcp": names(m["name"] for m in tk.get("mcp", [])),
             "claude": fr.get("claude_local"), "claude_latest": fr.get("claude_latest"),
             "broken": names(c["label"] for c in fr.get("checks", []) if c["status"] == "changed"),
-            "items": [i["id"] for i in nw.get("items", [])][:400]}
+            "items": [i["id"] for i in nw.get("updates", [])][:400], "news": "explained"}
 
 
 def listed(xs, n=3):
@@ -50,7 +51,8 @@ def describe(old, new, nw, hist, today):
         parts.append(f"Claude Code {old['claude']} → {new['claude']}")
     elif new.get("claude") and new.get("claude_latest") and new["claude"] != new["claude_latest"]:
         parts.append(f"Claude Code is behind ({new['claude']} vs {new['claude_latest']})")
-    fresh = [i for i in nw.get("items", []) if i["id"] not in set(old.get("items", []))]
+    seen = set(old.get("items", []))  # an older snapshot listed another news file, so it cannot be compared
+    fresh = [i for i in nw.get("updates", []) if i["id"] not in seen] if old.get("news") == "explained" else []
     if fresh:
         mine = sum(1 for i in fresh if i.get("relevant"))
         parts.append(f"{len(fresh)} new update{'s' if len(fresh) > 1 else ''} ({mine} for your toolkit)")
@@ -69,7 +71,7 @@ def main():
     today = now.strftime("%Y-%m-%d")
     tk, nw = load(TOOLKIT, {}) or {}, load(NEWS, {}) or {}
     if not tk or not nw:
-        raise RuntimeError("toolkit-data.json or news-data.json missing")
+        raise RuntimeError("toolkit-data.json or explained-data.json missing")
     new, store = snapshot(tk, nw), load(SNAP)
     # compare with the start of today, so a second run on the same day keeps the same story
     old = None if not store else (store["prev"] if store["date"] == today else store["cur"])
@@ -80,6 +82,9 @@ def main():
         parts = []
     else:
         parts = describe(old, new, nw, hist, today)
+        days = (now - datetime.fromisoformat(tk["generated_at"])).days
+        if days >= 2:
+            parts.append(f"toolkit scan is {days} days old, the PC jobs have not run since")
         line = f"{now.strftime('%d %b')}: " + (" · ".join(parts) if parts else "nothing changed in the toolkit or the news.")
     SNAP.write_text(json.dumps({"date": today, "cur": new, "prev": prev_for_store}, indent=1) + "\n", encoding="utf-8")
     sums = [s for s in (load(SUMS, []) or []) if s["date"] != today]
@@ -101,7 +106,7 @@ def record(now, status, line=None, error=None):
         if x.get("id") == "a4":
             x.update({"name": "Agent 04", "role": "Daily change summary", "source": "summary",
                       "status": "idle" if status == "success" else "error", "task": None if status == "success" else "Last run failed: " + (error or "")[:80],
-                      "tags": ["summary", "diff", "10:00 IST"], "last_active": utc,
+                      "tags": ["summary", "diff", "cloud"], "last_active": utc,
                       "tasks_done": sum(1 for r in runs if r["status"] == "success"), "tasks_total": len(runs)})
             if line:
                 x["summary"] = line

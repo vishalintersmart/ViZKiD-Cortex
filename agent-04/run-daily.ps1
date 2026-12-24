@@ -1,22 +1,12 @@
-# Agent 04 daily run: write the one-line summary of what changed, then publish it.
-# Scheduled for 10:00 IST (after Agents 02 and 03) by the "ViZKiD Agent 04 - Change Summary" task.
+# Agent 04 daily run: write the one-line summary of what changed. GitHub Actions runs it too, so this is optional.
+# Scheduled for 10:00 IST by the "ViZKiD Agent 04 - Change Summary" task. The shared steps are in scripts/run-agent.ps1.
 $ErrorActionPreference = 'Stop'
-$repo = Split-Path -Parent $PSScriptRoot
-$log  = Join-Path $PSScriptRoot 'last-run.log'
-Start-Transcript -Path $log -Force | Out-Null
+Start-Transcript -Path (Join-Path $PSScriptRoot 'last-run.log') -Force | Out-Null
 try {
-    Set-Location $repo
-    git pull --rebase --autostash origin main
-    python -I (Join-Path $PSScriptRoot 'summarize.py')
-    $generatorFailed = ($LASTEXITCODE -ne 0)
-    git add agents.json agent-04/summaries.json agent-04/snapshot.json agent-04/runs.json
-    if (git status --porcelain) {
-        $stamp = (Get-Date).ToString('yyyy-MM-dd')
-        git commit -m "Agent 04: change summary ($stamp)"
-        git push origin main
-        if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash origin main; git push origin main; if ($LASTEXITCODE -ne 0) { $generatorFailed = $true } }
-    }
-    if ($generatorFailed) { exit 1 }
+    Set-Location (Split-Path -Parent $PSScriptRoot)
+    & ./scripts/run-agent.ps1 -Name 'Agent 04' -Script 'agent-04/summarize.py' -Message 'Agent 04: change summary' -Files 'agents.json', 'agent-04/summaries.json', 'agent-04/snapshot.json', 'agent-04/runs.json'
+    $failed = ($LASTEXITCODE -ne 0)
+    if ($failed) { exit 1 }
 }
 finally {
     Stop-Transcript | Out-Null

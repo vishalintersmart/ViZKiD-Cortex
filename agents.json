@@ -4,9 +4,9 @@
     "updated_at": "2026-12-21T11:59:46Z"
   },
   "hub": {
-    "name": "Orchestrator",
-    "status": "idle",
-    "queue": 0
+    "name": "Daily schedule",
+    "note": "Starts each job at its time",
+    "meta": "cloud + your PC"
   },
   "agents": [
     {

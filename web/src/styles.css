@@ -157,6 +157,7 @@ details[open] > summary::before { content: "- "; }
 details.cat > summary small { color: var(--muted); font: 12px var(--sans); text-transform: none; letter-spacing: 0; margin-left: 8px; }
 .blurb { margin: 0 0 8px; color: var(--muted); }
 .steps { margin: 8px 0 12px; padding-left: 22px; display: grid; gap: 4px; }
+#verif td a { display: inline-block; min-height: 24px; line-height: 24px; }
 .src-line { color: var(--muted); font-size: 12.5px; }
 .fresh { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--line2); color: var(--muted); font-size: 12.5px; }
 .fresh:empty { display: none; }

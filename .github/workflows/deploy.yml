@@ -10,11 +10,18 @@ permissions:
   pages: write
   id-token: write
 
+# one deploy at a time: agents often push within seconds of each other, and parallel deploys fail
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check the data files (valid JSON, expected fields, nothing private)
+        run: python3 scripts/check_data.py
       - name: Build the Astro site (web/), which copies the agents' JSON from the repo root
         uses: withastro/action@v6
         with:

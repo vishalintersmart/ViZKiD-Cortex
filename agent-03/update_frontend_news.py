@@ -293,7 +293,7 @@ def update_agent(now, status, new=0, adv=0, error=None):
             x.update({"name": "Agent 03", "role": "Frontend AI news and advisor", "source": "news",
                       "status": "idle" if status == "success" else "error",
                       "task": None if status == "success" else "Last run failed: " + (error or "")[:80],
-                      "tags": ["frontend-news", "advice", "9:45 IST"], "last_active": utc,
+                      "tags": ["frontend-news", "advice", "cloud + PC"], "last_active": utc,
                       "tasks_done": sum(1 for r in runs if r["status"] == "success"), "tasks_total": len(runs)})
     ag.setdefault("system", {})["updated_at"] = utc
     AGENTS.write_text(json.dumps(ag, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

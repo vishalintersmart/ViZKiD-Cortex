@@ -22,6 +22,7 @@ const nav: [string, string][] = [["Overview","top"],["What's new","news"],["Skil
 
     <section id="tools"><div class="sec-head"><div class="st"><em>02</em>Skills and plugins, explained</div>
       <div class="cap">Sorted by the job you need done. "Start here" is a good first choice, "Optional" suits some projects, "Test first" had mixed results. Open a group to see its tools.</div></div>
+      <div class="card start" id="start" hidden><h3>A good starter set</h3><p>One tool for each step is enough for most pages.</p><ol id="startl"></ol></div>
       <div id="tl"></div><p class="empty" id="tlE">no tools match</p></section>
 
     <section id="techniques"><div class="sec-head"><div class="st"><em>03</em>Techniques that improve results</div>
@@ -93,7 +94,8 @@ const nav: [string, string][] = [["Overview","top"],["What's new","news"],["Skil
   .xg p{margin:2px 0 0;font-size:13px;color:var(--text)}
   .xg .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font:12px var(--mono);color:var(--faint)}
   .xg .cmd{margin:10px 0 0}.xg .cmd pre{white-space:pre-wrap;font-size:12px;padding-right:72px}
-  .ev{line-height:1.9}
+  .ev{line-height:1.9}.ev a,.src-line a{display:inline-block;min-height:24px;line-height:24px}
+  .start{padding:14px 16px;margin-top:12px}.start h3{margin:0}.start ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:13px}.start b{color:var(--cyan)}
   #more{margin-top:12px;font:12px var(--mono);padding:8px 14px;border:1px solid var(--yellow);background:rgba(252,238,10,.08);color:var(--yellow);cursor:pointer}
   @media (max-width:560px){#kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#kpis .kpi{padding:10px 12px}}
   @media (max-width:640px){.tb,.flt button{padding:8px 12px}}

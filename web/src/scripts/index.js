@@ -1,3 +1,4 @@
+import { qFeedback } from './find.js';
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var TZ = "Asia/Kolkata";
@@ -6,7 +7,7 @@
   var DEF_POS = [[385, 40], [385, 214], [385, 388], [745, 40], [745, 214], [745, 388]];
   function st(a, b, c, d, e) {
     return { active: { label: "Running", rgb: a }, working: { label: "Working", rgb: b },
-             idle: { label: "Idle", rgb: c }, error: { label: "Error", rgb: d }, offline: { label: "Offline", rgb: e } };
+             idle: { label: "On time", rgb: a }, late: { label: "Late", rgb: "252,238,10" }, open: { label: "Free slot", rgb: c }, error: { label: "Error", rgb: d }, offline: { label: "Offline", rgb: e } };
   }
   var PALS = {
     y2k: {
@@ -31,7 +32,7 @@
   };
   var FALLBACK = {
     system: { name: "Agent Web", updated_at: null },
-    hub: { name: "Orchestrator", status: "idle", queue: 0 },
+    hub: { name: "Daily schedule" },
     agents: [1,2,3,4,5,6].map(function (n) {
       return { id: "a" + n, name: "Agent 0" + n, role: "Role to be defined", status: "idle",
                task: null, tags: [], last_active: null, tasks_done: 0, tasks_total: 0 };
@@ -59,6 +60,15 @@
     return svg;
   }
   function stat(a) { var k = a && a.status; return STATUS[k] ? k : "idle"; }
+  // Jobs run for seconds, so "running" is almost never visible. What matters is whether each one ran when it should have.
+  var LATE_H = 30;
+  function applySchedule() {
+    data.agents.forEach(function (a) {
+      if (a.status === "error" || a.status === "working" || a.status === "active") return;
+      a.status = !a.source ? "open" : !a.last_active || Date.now() - Date.parse(a.last_active) > LATE_H * 3600e3 ? "late" : "idle";
+    });
+  }
+  function assigned() { return data.agents.slice(0, 6).filter(function (a) { return a.source; }); }
   function fmt(iso) {
     if (!iso) return "–";
     var d = new Date(iso);
@@ -119,16 +129,16 @@
   }
   function drawKpis() {
     var box = el("kpis"); clear(box);
-    var ag = data.agents.slice(0, 6);
-    var active = ag.filter(function (a) { var k = stat(a); return k === "active" || k === "working"; }).length;
-    var done = ag.reduce(function (t, a) { return t + (Number(a.tasks_done) || 0); }, 0);
+    var ag = assigned(), late = ag.filter(function (a) { return stat(a) === "late" || stat(a) === "error"; });
+    var runs = 0, good = 0;
+    Object.keys(RUNS).forEach(function (k) { runs += RUNS[k].length; good += RUNS[k].filter(function (x) { return x === "success"; }).length; });
     var hist = (brief && brief.history) || [];
     var ok = hist.filter(function (r) { return r.status === "success"; }).length;
     var rate = hist.length ? Math.round(ok / hist.length * 100) + "%" : "–";
     var flags = hist.slice(0, 14).reverse().map(function (r) { return r.status === "success" ? 1 : 0; });
     var next = brief && brief.next_run ? fmt(brief.next_run) : "–";
-    box.appendChild(kpiCard(KPI[0], "users", "active_agents", active, "of " + ag.length + " provisioned", spark(null, KPI[0])));
-    box.appendChild(kpiCard(KPI[1], "layers", "tasks_completed", done, "across all agents", spark(null, KPI[1])));
+    box.appendChild(kpiCard(KPI[0], "users", "on_schedule", (ag.length - late.length) + "/" + ag.length, late.length ? "late: " + late.map(function (a) { return a.name.replace("Agent ", ""); }).join(", ") : "every agent ran on time", spark(null, KPI[0])));
+    box.appendChild(kpiCard(KPI[1], "layers", "runs_ok", runs ? Math.round(good / runs * 100) + "%" : "–", runs ? good + " of the last " + runs + " runs" : "no runs yet", spark(null, KPI[1])));
     box.appendChild(kpiCard(KPI[2], "target", "brief_success", rate, hist.length ? "last " + hist.length + " runs" : "no runs yet", spark(flags, KPI[2])));
     box.appendChild(kpiCard(KPI[3], "clock", "next_brief", next, "daily at 9:30 AM IST", spark(null, KPI[3])));
   }
@@ -169,8 +179,8 @@
     var ag = data.agents.slice(0, 6);
     var hub = data.hub || {};
     var hubPos = Array.isArray(hub.pos) ? hub.pos : HUB_POS;
-    nodes.appendChild(nodeEl("hub", hubPos, HUB, "hub", hub.name || "Orchestrator",
-      "Dispatches tasks to agents", "queue: " + (hub.queue || 0), null, true, -1));
+    nodes.appendChild(nodeEl("hub", hubPos, HUB, "hub", hub.name || "Daily schedule",
+      hub.note || "Starts each job at its time", hub.meta || "every day", null, true, -1));
     ag.forEach(function (a, i) {
       var pos = Array.isArray(a.pos) ? a.pos : DEF_POS[i];
       var k = stat(a);
@@ -205,10 +215,8 @@
       }
     });
 
-    var act = ag.filter(function (a) { var k = stat(a); return k === "active" || k === "working"; }).length;
-    var run = ag.filter(function (a) { return a.task; }).length;
-    el("netSub").textContent = "Fig. 1 — " + ag.length + " agents · " + act + " active · " + run +
-      " tasks running. Lines are real hand-offs; a label names the file and when it was last written. Agents with no line are not connected yet.";
+    el("netSub").textContent = "Fig. 1 — " + assigned().length + " agents with a job, " + (ag.length - assigned().length) +
+      " free slots. A line shows what starts a job, or the file it reads and when that file was last written. Late means no run for over " + LATE_H + " hours.";
   }
   function fit() {
     var frame = el("frame");
@@ -228,27 +236,6 @@
     var hay = [a.name, a.role, a.task].concat(a.tags || []).join(" ").toLowerCase();
     return hay.indexOf(query) > -1;
   }
-var qi=-1,ql=[];
-function qGo(d){if(!ql.length)return;if(ql[qi])ql[qi].classList.remove("qcur");qi=(qi+d+ql.length)%ql.length;var e=ql[qi];e.classList.add("qcur");e.scrollIntoView({block:"center",behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")});qShow()}
-function qShow(){document.getElementById("qn").firstChild.textContent=ql.length?(qi+1)+"/"+ql.length:"no matches"}
-function qPin(on){var q=document.getElementById("q"),l=q.closest("label"),ph=document.getElementById("qph");
-  if(on&&!l.classList.contains("pin")){ph.style.cssText="display:block;flex:none;width:"+l.offsetWidth+"px;height:"+l.offsetHeight+"px";l.classList.add("pin")}
-  if(!on){l.classList.remove("pin");ph.style.cssText="display:none"}}
-(function(){var q=document.getElementById("q"),l=q.closest("label"),s=document.createElement("span"),ph=document.createElement("span");
-  ph.id="qph";ph.style.display="none";l.before(ph);
-  s.id="qn";s.style.cssText="display:none;align-items:center;gap:4px;font:12px var(--mono);color:#7cf6ff;white-space:nowrap;margin-left:8px";
-  s.innerHTML='<span aria-live="polite"></span><button type="button" class="qb" aria-label="Previous match">&#9650;</button><button type="button" class="qb" aria-label="Next match">&#9660;</button>';
-  var b=s.querySelectorAll("button");b[0].onclick=function(){qGo(-1)};b[1].onclick=function(){qGo(1)};l.appendChild(s);
-  q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();qGo(e.shiftKey?-1:1)}else if(e.key==="Escape"){q.value="";q.dispatchEvent(new Event("input",{bubbles:true}));q.blur()}});
-  q.addEventListener("blur",function(){if(!q.value)qPin(false)});
-  document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==="f"||e.key==="F")){e.preventDefault();qPin(true);q.focus();q.select()}})})();
-function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getElementById("qn");
-  if(ql[qi])ql[qi].classList.remove("qcur");
-  ql=on?Array.prototype.slice.call(list):[];qi=-1;
-  qPin(on||document.activeElement===q);
-  s.style.display=on?"flex":"none";
-  if(on&&ql.length){qi=0;ql[0].classList.add("qcur");var r=ql[0].getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)ql[0].scrollIntoView({block:"center",behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth")})}
-  if(on)qShow()}
   function drawWorkers() {
     var box = el("workers"); clear(box);
     var shown = 0;
@@ -272,7 +259,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
       var total = Number(a.tasks_total) || 0, done = Number(a.tasks_done) || 0;
       var pct = total > 0 ? Math.min(100, Math.round(done / total * 100)) : 0;
       var pr = h("div", null, "prog");
-      pr.appendChild(h("span", total > 0 ? done + "/" + total + " tasks" : "no tasks assigned"));
+      pr.appendChild(h("span", total > 0 ? done + " of the last " + total + " runs ok" : a.source ? "no runs yet" : "no job assigned"));
       pr.appendChild(h("span", total > 0 ? pct + "%" : "–"));
       c.appendChild(pr);
       var segs = h("div", null, "segs"), filled = Math.round(pct / 5);
@@ -288,7 +275,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
       }
 
       var tg = h("div", null, "tags");
-      var tags = (a.tags && a.tags.length) ? a.tags : ["role_pending"];
+      var tags = (a.tags && a.tags.length) ? a.tags : ["free_slot"];
       tags.slice(0, 4).forEach(function (t) { tg.appendChild(h("span", "#" + t, "tg")); });
       c.appendChild(tg);
       if (a.summary) c.appendChild(h("div", a.summary, "wk-sum"));
@@ -313,7 +300,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
       a.tasks_total = hist.length;
     });
   }
-  function renderAgents() { applyBrief(); drawKpis(); drawFlow(); drawWorkers(); drawTicker(); fit(); }
+  function renderAgents() { applyBrief(); applySchedule(); drawKpis(); drawFlow(); drawWorkers(); drawTicker(); fit(); }
 
   /* ---------- daily brief ---------- */
   var MARK = { done: "[ok]", running: "[..]", failed: "[!!]", pending: "[  ]", skipped: "[--]" };
@@ -342,7 +329,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
     var latest = el("stLatest"); clear(latest);
     if (lr) {
       latest.className = "";
-      latest.appendChild(statGrid([[lr.threads_reviewed, "threads_reviewed"], [lr.unread, "unread"], [lr.delivered_to || "–", "delivered_to"]]));
+      latest.appendChild(statGrid([[lr.threads_reviewed, "threads_reviewed"], [lr.unread, "unread"], [lr.delivered_to, "delivered_to"]].filter(function (p) { return p[0] != null; })));
       if (lr.steps && lr.steps.length) {
         var ol = h("ol", null, "st-steps");
         lr.steps.forEach(function (step) {
@@ -370,13 +357,14 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
     if (b.history && b.history.length) {
       hist.className = "";
       var t = h("table", null, "st-table"), hr = h("tr");
-      ["Date", "Status", "Threads", "Action"].forEach(function (x) { hr.appendChild(h("th", x)); });
+      var threads = b.history.some(function (r) { return r.threads_reviewed != null; });  // only show the column when the agent reports it
+      (threads ? ["Date", "Status", "Threads", "Action"] : ["Date", "Status", "Action"]).forEach(function (x) { hr.appendChild(h("th", x)); });
       t.appendChild(hr);
       b.history.slice(0, 14).forEach(function (r) {
         var tr = h("tr");
         tr.appendChild(h("td", r.date));
         tr.appendChild(h("td", BL[r.status] ? BL[r.status][0] : r.status));
-        tr.appendChild(h("td", r.threads_reviewed == null ? "–" : r.threads_reviewed));
+        if (threads) tr.appendChild(h("td", r.threads_reviewed == null ? "–" : r.threads_reviewed));
         tr.appendChild(h("td", r.needs_action == null ? "–" : r.needs_action));
         t.appendChild(tr);
       });
@@ -389,7 +377,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
 
   /* ---------- live bits ---------- */
   var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var nextRefresh = Date.now() + 30000;
+  var REFRESH = 5 * 60000, checked = Date.now();  // the files only change when a job publishes, a few times a day
   function addPackets(parent, d, ks) {
     if (REDUCED) return;
     var on = ks.indexOf("active") > -1, work = !on && ks.indexOf("working") > -1;
@@ -405,19 +393,17 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
     var c = el("clock"); clear(c);
     c.appendChild(document.createTextNode("IST "));
     c.appendChild(h("b", t));
-    var left = Math.max(0, Math.round((nextRefresh - Date.now()) / 1000));
-    el("liveTxt").textContent = "live · refresh in " + left + "s";
+    el("liveTxt").textContent = "checked " + ago(new Date(checked).toISOString());
   }
   function drawTicker() {
     var ag = data.agents.slice(0, 6);
-    var act = ag.filter(function (a) { var k = stat(a); return k === "active" || k === "working"; }).length;
-    var run = ag.filter(function (a) { return a.task; }).length;
+    var has = assigned(), late = has.filter(function (a) { return stat(a) === "late" || stat(a) === "error"; });
     var lr = brief && brief.last_run;
-    var items = [["system", "online"], ["agents", ag.length], ["active", act], ["tasks running", run],
-                 ["queue", (data.hub && data.hub.queue) || 0],
+    var items = [["agents on time", (has.length - late.length) + "/" + has.length],
                  ["last brief", lr ? fmt(lr.finished_at || lr.started_at) : "–"],
                  ["next brief", brief && brief.next_run ? fmt(brief.next_run) : "–"]];
     var sm = ag.filter(function (a) { return a.summary; })[0];
+    late.forEach(function (a) { items.push([a.name + " last ran", a.last_active ? ago(a.last_active) : "never"]); });
     if (sm) items.push(["latest change", sm.summary.replace(/^\d+ \w+: /, "")]);
     var tr = el("tkTrack"); clear(tr);
     for (var r = 0; r < 6; r++) items.forEach(function (it) {
@@ -430,7 +416,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
 
   /* ---------- loading ---------- */
   function getJson(url) {
-    return fetch(url + "?t=" + Date.now(), { cache: "no-store" })
+    return fetch(url, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   /* ---------- toolkit health: 100 minus weighted deductions, all computed in the browser from the generated JSON ---------- */
@@ -438,7 +424,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   var HL_RULES = ["Claude Code behind the newest release: 5", "Guide claim no longer on the official page: 8 each (page unreachable: 2)",
     "Judgment call over 30 days old: 5 each", "Skill with no curated purpose: 2 each (max 16)", "winget ID not found: 4 each",
     "Required tool not installed: 8 each (optional tools are not counted)", "Open advice: 3 each (max 15); 'check' items: 1 each (max 5)",
-    "Toolkit data older than 36 h: 10", "Last Agent 02 or Agent 03 run failed: 5 each"];
+    "Toolkit data older than 36 h: 10", "Last run of Agent 02, 03 or 04 failed: 5 each"];
   function scoreHealth(tk, nw) {
     var it = [], add = function (pen, label, why, href) { if (pen > 0) it.push({ pen: pen, label: label, why: why || "", href: href || "" }); };
     var fr = tk.freshness || {};
@@ -455,7 +441,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
     add(Math.min(15, act.length * 3), act.length + " open piece" + (act.length > 1 ? "s" : "") + " of advice", act.slice(0, 2).map(function (a) { return a.title; }).join("; "), "frontend-news.html#advice");
     add(Math.min(5, rv), rv + " item" + (rv > 1 ? "s" : "") + " to check", "", "frontend-news.html#advice");
     if (tk.generated_at && Date.now() - Date.parse(tk.generated_at) > 36 * 3600e3) add(10, "Toolkit data is stale", "Agent 02 has not refreshed it for over 36 hours.", "");
-    ["a2", "a3"].forEach(function (id) { var r = RUNS[id]; if (r && r.length && r[r.length - 1] !== "success") add(5, "Last " + (id === "a2" ? "Agent 02" : "Agent 03") + " run failed", "", ""); });
+    ["a2", "a3", "a4"].forEach(function (id) { var r = RUNS[id]; if (r && r.length && r[r.length - 1] !== "success") add(5, "Last Agent 0" + id.slice(1) + " run failed", "", ""); });
     var total = it.reduce(function (t, x) { return t + x.pen; }, 0);
     it.sort(function (a, b) { return b.pen - a.pen; });
     return { score: Math.max(0, 100 - total), items: it };
@@ -489,10 +475,9 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   var RUNS = {};
   function loadRuns() {  // newest-first logs -> oldest-first strips of the last 20 runs
     var put = function (id, list) { RUNS[id] = list.slice(0, 20).reverse().map(function (r) { return r.status; }); };
-    getJson("agent-02/runs.json").then(function (l) { put("a2", l); }).catch(function () {})
-      .then(function () { return getJson("agent-03/runs.json").then(function (l) { put("a3", l); }).catch(function () {}); })
+    Promise.all(["2", "3", "4"].map(function (n) { return getJson("agent-0" + n + "/runs.json").then(function (l) { put("a" + n, l); }).catch(function () {}); }))
       .then(function () { return getJson("status.json").then(function (b) { if (b && b.history) put("a1", b.history); }).catch(function () {}); })
-      .then(function () { if (data) drawWorkers(); drawHealth(); });
+      .then(function () { if (data) { drawWorkers(); drawKpis(); } drawHealth(); });
   }
   function loadAgents() {
     getJson("agents.json").then(function (d) {
@@ -516,5 +501,7 @@ function qFeedback(n,list,on){var q=document.getElementById("q"),s=document.getE
   loadBrief();
   loadRuns();
   loadHealth();
-  setInterval(function () { nextRefresh = Date.now() + 30000; loadAgents(); loadBrief(); loadRuns(); loadHealth(); }, 30000);
+  var reload = function () { checked = Date.now(); loadAgents(); loadBrief(); loadRuns(); loadHealth(); };
+  setInterval(function () { if (!document.hidden) reload(); }, REFRESH);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - checked > REFRESH) reload(); });
 })();

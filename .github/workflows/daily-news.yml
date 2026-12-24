@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['agent-03/explained.json', 'agent-03/update_explained.py', '.github/workflows/daily-news.yml']
+    paths: ['agent-03/explained.json', 'agent-03/update_explained.py', 'agent-04/summarize.py', '.github/workflows/daily-news.yml']
 
 permissions:
   contents: write
@@ -27,13 +27,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 agent-03/update_explained.py
+      - name: Summarise what changed
+        if: always()
+        run: python3 agent-04/summarize.py
+      - name: Check the data files
+        run: python3 scripts/check_data.py
       - name: Publish
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add explained-data.json
+          python3 scripts/check_data.py
+          git add explained-data.json agents.json agent-03/runs.json agent-04/runs.json agent-04/summaries.json agent-04/snapshot.json
           git diff --cached --quiet && exit 0
           git commit -m "Agent 03: explained news ($(TZ=Asia/Kolkata date +%F))"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; [ "$i" = 3 ] && exit 1; sleep 5; done

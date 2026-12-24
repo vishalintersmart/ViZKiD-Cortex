@@ -1,6 +1,29 @@
 {
  "_about": "Hand-written explanations for the Frontend AI News page. Edit this, never explained-data.json. tools: level is start, option or care; match lists names in toolkit-data.json that mean it is installed. guides also explain an article in the daily list when the url matches. feeds: which sources.json feeds the page shows, as [group, what it is]. articles: blogs followed daily.",
  "reviewed": "2026-12-24",
+ "starter": [
+  {
+   "step": "1. Design",
+   "tools": [
+    "Impeccable"
+   ],
+   "why": "Gives the page a clear look and removes AI-looking patterns. You already have it."
+  },
+  {
+   "step": "2. Check",
+   "tools": [
+    "Web Design Guidelines"
+   ],
+   "why": "Finds problems with forms, focus and phone layout. Use a contrast checker as well: one test found it missed contrast."
+  },
+  {
+   "step": "3. Look",
+   "tools": [
+    "Playwright CLI"
+   ],
+   "why": "Lets Claude open the page and see it. Playwright MCP, which you have, does the same job."
+  }
+ ],
  "groups": [
   {
    "id": "look",
@@ -68,7 +91,8 @@
    "src": [
     "https://designrevision.com/blog/best-claude-code-skills",
     "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
-    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+    "https://pasqualepillitteri.it/en/news/576/claude-code-skills-design-uiux-guide"
    ],
    "match": [
     "frontend-design"
@@ -90,7 +114,8 @@
     "https://chaseai.io/blog/claude-code-design-github-repos",
     "https://chaseai.io/blog/claude-code-frontend-design-skills",
     "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
-    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
+    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/",
+    "https://pasqualepillitteri.it/en/news/576/claude-code-skills-design-uiux-guide"
    ],
    "match": [
     "impeccable"
@@ -109,7 +134,8 @@
    ],
    "src": [
     "https://chaseai.io/blog/claude-code-design-github-repos",
-    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+    "https://pasqualepillitteri.it/en/news/576/claude-code-skills-design-uiux-guide"
    ],
    "match": [
     "hallmark"
@@ -129,7 +155,8 @@
    "src": [
     "https://chaseai.io/blog/claude-code-design-github-repos",
     "https://chaseai.io/blog/claude-code-frontend-design-skills",
-    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+    "https://pasqualepillitteri.it/en/news/576/claude-code-skills-design-uiux-guide"
    ],
    "match": []
   },
@@ -148,7 +175,8 @@
    "src": [
     "https://chaseai.io/blog/claude-code-frontend-design-skills",
     "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
-    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+    "https://pasqualepillitteri.it/en/news/576/claude-code-skills-design-uiux-guide"
    ],
    "match": [
     "ui-ux-pro-max"
@@ -249,7 +277,8 @@
    ],
    "src": [
     "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
-    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
+    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/",
+    "https://firecrawl.dev/blog/best-claude-code-skills"
    ],
    "match": [
     "web-design-guidelines"
@@ -635,7 +664,8 @@
     "/plugin install example-skills@anthropic-agent-skills"
    ],
    "src": [
-    "https://designrevision.com/blog/best-claude-code-skills"
+    "https://designrevision.com/blog/best-claude-code-skills",
+    "https://firecrawl.dev/blog/best-claude-code-skills"
    ],
    "match": [
     "webapp-testing"
@@ -691,7 +721,8 @@
     "claude plugin install mattpocock-skills@claude-plugins-official"
    ],
    "src": [
-    "https://designrevision.com/blog/best-claude-code-skills"
+    "https://designrevision.com/blog/best-claude-code-skills",
+    "https://agentcraft.dev/en/blog/grill-me-skill-claude-code-test-2026-11/"
    ],
    "match": []
   },
@@ -933,6 +964,15 @@
  ],
  "techniques": [
   {
+   "name": "Name the skill you want",
+   "what": "Installed does not mean used. In one test Claude ignored every skill until the prompt named it.",
+   "how": "Type the skill's name in your request, or add a line to CLAUDE.md saying when to use each one.",
+   "cmd": "Use the impeccable skill to audit this page, then fix what it finds.",
+   "src": [
+    "https://agentcraft.dev/en/blog/addy-osmani-agent-skills-test-2026-11/"
+   ]
+  },
+  {
    "name": "Use one design skill at a time",
    "what": "Each design skill brings its own rules. Two together pull Claude in different directions.",
    "how": "Keep one from \"Make the design look good\" and one checklist such as Web Design Guidelines. Switch the others off in `/skills`.",
@@ -1059,6 +1099,31 @@
     "In the author's test Claude alone found 173 of 342 planted errors. Adding a second reviewer raised that to about 193.",
     "A fresh Claude session helped almost as much as a different AI, so you can start with that for free.",
     "Extra rounds use more tokens. The author made the skill, so treat the numbers with care."
+   ]
+  },
+  {
+   "url": "https://firecrawl.dev/blog/best-claude-code-skills",
+   "title": "Best Claude Skills in 2026: 20 Tested Picks for Claude Code",
+   "by": "Firecrawl",
+   "date": "2026-12-14",
+   "what": "Twenty skills whose install commands the author ran and checked.",
+   "points": [
+    "Its advice for UI work: Frontend Design to build, Web Design Guidelines to check, and Webapp Testing before you call it done.",
+    "Read every file in a skill folder before you install it.",
+    "The author works for Firecrawl, which makes two of the picks."
+   ]
+  },
+  {
+   "url": "https://pasqualepillitteri.it/en/news/576/claude-code-skills-design-uiux-guide",
+   "title": "Claude Code UI/UX Design Skills 20 Best Tools (Dec 2026)",
+   "by": "Pasquale Pillitteri",
+   "date": "2026-12-11",
+   "what": "One landing page built six ways: without a skill, then with five design skills.",
+   "points": [
+    "The author ranked Impeccable first and Frontend Design second, which cost about the same as using no skill.",
+    "Hallmark cut the page to under half its words, and Taste Skill took about 30 minutes, so check content and cost.",
+    "Choose fonts and colors yourself, and give Claude real text and a screenshot.",
+    "One attempt per skill, judged by the author's taste."
    ]
   },
   {
@@ -1196,6 +1261,19 @@
     "Frontend Design was the steady default; Hallmark the most original and most expensive.",
     "UI/UX Pro Max changed little in the first run, when its Python search was blocked.",
     "Each skill ran once per page on a small model, so luck plays a part."
+   ]
+  },
+  {
+   "url": "https://dev.to/skillgild/claude-code-frontend-design-skills-taste-skill-and-logo-design-295b",
+   "title": "Top 10 Claude Code frontend and design skills (2026), tested",
+   "by": "SkillGild on DEV",
+   "date": "2026-10-06",
+   "what": "The same landing page built with four top design skills and with none.",
+   "points": [
+    "Skills changed the direction of the design more than its quality.",
+    "Four of the five pages made up product claims, so check every fact.",
+    "Each skill cost between 1.6 and 7.6 times more than using none.",
+    "SkillGild sells skills, and each was run once."
    ]
   },
   {

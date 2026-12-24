@@ -202,10 +202,16 @@ def main():
     updates = sorted(merged.values(), key=lambda u: (u["date"], u["first_seen"], u["id"]), reverse=True)[:MAX_UPDATES]
     out = {"generated_at": now.isoformat(timespec="minutes"), "reviewed": cur["reviewed"],
            "counts": {"updates": len(updates), "new_today": sum(u["first_seen"] == today for u in updates), "tools": len(tl)},
-           "updates": updates, "groups": cur["groups"], "tools": tl, "techniques": cur["techniques"], "guides": cur["guides"], "sources": status}
+           "updates": updates, "starter": cur.get("starter", []), "groups": cur["groups"], "tools": tl, "techniques": cur["techniques"], "guides": cur["guides"], "sources": status}
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    N.update_agent(now, "success", out["counts"]["new_today"], len((N.load(N.DATA, {}) or {}).get("advice", [])))
     print(f"ok: updates={len(updates)} new_today={out['counts']['new_today']} tools={len(tl)} unreachable={sorted(bad)}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BaseException as e:  # log the failure on the dashboard, then fail the job
+        if not isinstance(e, KeyboardInterrupt):
+            N.update_agent(datetime.now(N.IST), "failed", error=str(e))
+        raise
