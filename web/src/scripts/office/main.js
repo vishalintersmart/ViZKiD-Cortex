@@ -94,12 +94,17 @@ function listenWalk() {
   pad.addEventListener('pointerdown', (e) => { pid = e.pointerId; pad.setPointerCapture(pid); mv(e); }); pad.addEventListener('pointermove', mv); pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
   $('#talk').onclick = () => { const w = nearest(); if (w) talk(w.id); };
 }
-const was = new T.Vector3(); let turn = 0, dragging = false;
+const was = new T.Vector3(); let turn = 0, dragging = false, auto = null; // auto: the way to a room you asked for by voice
 function walkStep(dt) {
   const on = (...k) => k.some((x) => keys.has(x)); const p = me.root.position; let f = 0, s = 0;
   if (!talking) { f = (on('KeyW', 'ArrowUp') ? 1 : 0) - (on('KeyS', 'ArrowDown') ? 1 : 0) - stick.y; s = (on('KeyD') ? 1 : 0) - (on('KeyA') ? 1 : 0) + stick.x; look.yaw += ((on('ArrowLeft') ? 1 : 0) - (on('ArrowRight') ? 1 : 0)) * dt * 2; }
   // on the joystick you walk into a turn instead of sideways; pulling it straight down still walks towards the camera
   const pull = Math.hypot(stick.x, stick.y); if (!talking && pull > 0.08) { const a = Math.atan2(stick.x, -stick.y), k = 0.35 + 0.65 * Math.max(0, Math.min(1, (Math.abs(a) - 2) / 0.7)); s = Math.sin(a * k) * pull; f = Math.cos(a * k) * pull; }
+  if (auto) {
+    const to = auto[0], ax = to[0] - p.x, az = to[1] - p.z, far = Math.hypot(ax, az);
+    if (f || s || talking || performance.now() > auto.until) auto = null; // any touch of the controls takes over
+    else if (far < 0.25) { auto.shift(); if (!auto.length) auto = null; } else { let d = Math.atan2(ax, az) - look.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); look.yaw += Math.max(-1.5 * dt, Math.min(1.5 * dt, d)); const sn = Math.sin(look.yaw), cs = Math.cos(look.yaw), k = Math.abs(d) > 0.9 ? 0.45 : 0.8; f = ((sn * ax + cs * az) / far) * k; s = ((-cs * ax + sn * az) / far) * k; }
+  }
   // the joystick steers the view too: it swings round to stay behind you, unless your other thumb is dragging it
   const steer = talking || dragging ? 0 : stick.x * Math.abs(stick.x) * 0.55 + stick.x * 0.45; turn += (steer - turn) * Math.min(1, dt * 5); look.yaw -= turn * dt;
   if (!talking && !dragging && stick.y < -0.3) look.pitch += (-0.08 - look.pitch) * Math.min(1, dt * 0.9);
@@ -110,6 +115,11 @@ function walkStep(dt) {
   else { const d = world.reach(p.x, p.z, -sin, -cos, 2.9), y = Math.max(0.4, Math.min(2.55, 1.85 - fy * d)); cam.position.set(p.x - sin * d - cos * 0.35 * (d / 2.9), y, p.z - cos * d + sin * 0.35 * (d / 2.9)); cam.lookAt(p.x + sin * 1.2, 1.45 + fy * 1.4, p.z + cos * 1.2); }
   const w = nearest(), hint = $('#hint'), tb = $('#talk'), show = w && !talking; hint.hidden = !show || touch; tb.hidden = !show; if (show) { const n = D.by[w.id].name; if (hint._n !== n) { hint._n = n; hint.replaceChildren(make('kbd', '', 'E'), ' Talk to ' + n); tb.textContent = 'Talk to ' + n; } }
 }
+
+/* ---------- what the voice assistant can do here ---------- */
+const SPOT = { work: [-9.2, -5.4], meet: [6, -2.4], boss: [12, -2.8], lounge: [2.3, 7], kitchen: [-8.4, 4.2], server: [12, 3.4] };
+function walkTo(id) { if (!R || !SPOT[id]) return; hush(); if (mode !== 'walk') setMode('walk'); const p = me.root.position; auto = world.path(p.x, p.z, ...SPOT[id]); if (auto) auto.until = performance.now() + 60000; }
+const api = { goRoom: (id) => { if (!R) throw new Error('This browser cannot show the 3D office.'); auto = null; goRoom(id); }, walkTo: (id) => { if (!R) throw new Error('This browser cannot show the 3D office.'); walkTo(id); }, talkTo: (id) => { auto = null; if (R && mode === 'walk') setMode('look'); if (R) visit(id); talk(id); }, setNight: (n) => { if (!R) throw new Error('This browser cannot show the 3D office.'); setNight(n); } };
 
 /* ---------- name tags over heads ---------- */
 const v3 = new T.Vector3();
@@ -151,5 +161,7 @@ if (small.matches) fold.click();
   let ok = true; try { start3D(); } catch (e) { ok = false; console.warn('3D is not available:', e.message); document.body.classList.add('no3d'); $('#fail').hidden = false; $('#fail').querySelector('p').textContent = 'This browser cannot show 3D. Everything the agents did is still listed here.'; }
   try { await refresh(); } catch (e) { $('#load').textContent = 'Could not load the agent data (' + e.message + '). Check your connection and reload.'; return; }
   $('#load').hidden = true; if (ok) { R.setAnimationLoop(frame); document.addEventListener('visibilitychange', () => { last = performance.now(); R.setAnimationLoop(document.hidden ? null : frame); }); window.__office = { look, pose, stepOn, scene, PACE, TOP, gait: 2, get workers() { return workers; }, setMode, goRoom, me, cam, look, R, setNight }; }
+  window.cortexOffice = api; const m = location.hash.match(/^#(go|walk|talk)=(\w+)$/); // links from other pages, such as office.html#go=kitchen
+  if (m) { history.replaceState(null, '', location.pathname); try { if (m[1] === 'talk') { if (D.by[m[2]]) api.talkTo(m[2]); } else if (ROOMS[m[2]]) api[m[1] === 'go' ? 'goRoom' : 'walkTo'](m[2]); } catch { /* no 3D: the panels still work */ } }
   setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 3e5);
 })();
