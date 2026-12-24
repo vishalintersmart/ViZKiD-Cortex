@@ -1038,6 +1038,18 @@
    ]
   },
   {
+   "url": "https://chaseai.io/blog/ambitious-prompting-technique",
+   "title": "Ambitious Prompting: The AI Technique Most People Skip",
+   "by": "Chase AI",
+   "date": "2026-12-18",
+   "what": "How asking AI for one very big, specific goal can get you further than asking it to \"improve this\".",
+   "points": [
+    "Give a clear target you can measure, such as \"make this page load 10 times faster\", then let Claude test its own work as it goes.",
+    "On the author's own video-editing tool, HD rendering went from 30 minutes to 9-13 minutes, and a change preview from 4 minutes to 3 seconds.",
+    "These are his own numbers, with no test method given. He also used an AI mode that keeps working for longer, so the wording alone may not explain the gains."
+   ]
+  },
+  {
    "url": "https://chaseai.io/blog/council-ai-models-check-each-others-work",
    "title": "Stop Using One AI at a Time: The Council Skill",
    "by": "Chase AI",
@@ -1099,6 +1111,19 @@
    ]
   },
   {
+   "url": "https://chaseai.io/blog/motion-design-fable-5-2-workflow",
+   "title": "Motion Design with Fable 5.2: The 3-Level Workflow",
+   "by": "Chase AI",
+   "date": "2026-11-30",
+   "what": "One way of working for animation at three levels: plain JavaScript, Three.js and Blender.",
+   "points": [
+    "Collect examples of the motion you like, ask for a storyboard of 6 to 12 still frames, and fix problems there before the full build.",
+    "Have Claude check its own frames with Playwright while it builds.",
+    "Use the simplest level that gives the look: JavaScript for flat 2D explainers, Three.js for camera moves and web scenes, Blender only when you need more.",
+    "Blender is slower and harder. The author says one clip needed over 2 hours on his own PC, or about 30 minutes on rented cloud machines. This is his experience, not a controlled test."
+   ]
+  },
+  {
    "url": "https://chaseai.io/blog/claude-code-design-github-repos",
    "title": "10 GitHub Repos That Turn Claude Into a Design God",
    "by": "Chase AI",
@@ -1108,6 +1133,19 @@
     "Impeccable suits a site you already have. Taste Skill and Hallmark suit a new one.",
     "`/jury` can grade a finished site.",
     "The Blender projects need extra setup."
+   ]
+  },
+  {
+   "url": "https://agentcraft.dev/en/blog/grill-me-skill-claude-code-test-2026-11/",
+   "title": "Matt Pocock's grill-me Skill, Tested: More Questions, a Fuller Plan, and Two Gaps Both Missed",
+   "by": "AgentCraft",
+   "date": "2026-11-22",
+   "what": "A test of a skill that makes Claude Code interview you before it plans a feature.",
+   "points": [
+    "Use it before a new feature, not for a two-line change. Put must-haves such as dates, budget and privacy rules in your first message.",
+    "In AgentCraft's test, plans covered 6.7 of 10 hidden requirements on average with the skill, and 5.0 without it.",
+    "It cost about twice as much per session, and both setups missed the launch date and a privacy rule.",
+    "The test was small: three sessions each, on the Haiku model, with an AI playing the client and another AI judging."
    ]
   },
   {
@@ -1121,6 +1159,19 @@
     "A page you already like: Emil's skill, for motion and button feedback. Check text contrast afterwards.",
     "Before shipping: Web Design Guidelines, plus a separate accessibility checker, because contrast problems stayed.",
     "One brief, two runs each, on a small model."
+   ]
+  },
+  {
+   "url": "https://agentcraft.dev/en/blog/addy-osmani-agent-skills-test-2026-11/",
+   "title": "Addy Osmani's Agent Skills, Tested: Named, They Changed the Work",
+   "by": "AgentCraft",
+   "date": "2026-11-20",
+   "what": "A test of whether a pack of 25 coding skills changes what Claude Code does.",
+   "points": [
+    "Name the skill in your prompt, or add a line to CLAUDE.md saying when to use it. Installing it may not be enough.",
+    "In AgentCraft's test, Claude used a skill in 0 of 15 runs with plain prompts, and in 14 of 15 runs when the prompt named one.",
+    "Good places to start: test-driven-development for bug fixes and interview-me for unclear requests.",
+    "The test used five small tasks on a 60-line Python project with the Haiku model, so larger website projects may behave differently."
    ]
   },
   {
