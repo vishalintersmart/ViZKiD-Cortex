@@ -1,5 +1,11 @@
 [
  {
+  "date": "2026-12-24",
+  "at": "2026-12-24T11:12+05:30",
+  "line": "24 Dec: toolkit scan is 2 days old, the PC jobs have not run since",
+  "changes": 1
+ },
+ {
   "date": "2026-12-21",
   "at": "2026-12-21T17:29+05:30",
   "line": "21 Dec: +2 plugins (claude-md-management, typescript-lsp) · Claude Code 2.1.352 → 2.1.353 · 22 new updates (5 for your toolkit) · advice: 3 new, 3 closed",

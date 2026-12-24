@@ -1,7 +1,7 @@
 {
   "system": {
     "name": "Agent Web",
-    "updated_at": "2026-12-21T11:59:46Z"
+    "updated_at": "2026-12-24T05:42:19Z"
   },
   "hub": {
     "name": "Daily schedule",
@@ -51,11 +51,11 @@
       "tags": [
         "frontend-news",
         "advice",
-        "9:45 IST"
+        "cloud + PC"
       ],
-      "last_active": "2026-12-21T11:58:44Z",
-      "tasks_done": 28,
-      "tasks_total": 31,
+      "last_active": "2026-12-24T05:41:36Z",
+      "tasks_done": 29,
+      "tasks_total": 32,
       "source": "news",
       "pos": [
         745,
@@ -71,17 +71,17 @@
       "tags": [
         "summary",
         "diff",
-        "10:00 IST"
+        "cloud"
       ],
-      "last_active": "2026-12-21T11:59:46Z",
-      "tasks_done": 4,
-      "tasks_total": 4,
+      "last_active": "2026-12-24T05:42:19Z",
+      "tasks_done": 5,
+      "tasks_total": 5,
       "pos": [
         745,
         214
       ],
       "source": "summary",
-      "summary": "21 Dec: +2 plugins (claude-md-management, typescript-lsp) · Claude Code 2.1.352 → 2.1.353 · 22 new updates (5 for your toolkit) · advice: 3 new, 3 closed"
+      "summary": "24 Dec: toolkit scan is 2 days old, the PC jobs have not run since"
     },
     {
       "id": "a5",
