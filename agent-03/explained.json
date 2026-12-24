@@ -1062,6 +1062,16 @@
     "https://chaseai.io/blog/claude-code-plugins-slowing-you-down",
     "https://code.claude.com/docs/en/commands"
    ]
+  },
+  {
+   "name": "Connect Claude to Gemini",
+   "what": "Claude Code cannot make photos, watch a video with sound or speak. Google's `gemini-api` tool lets it ask Gemini to do those jobs.",
+   "how": "Follow the Claude + Gemini Guide on this site. Video and voice work on a free key; images need billing.",
+   "cmd": "npx skills add google-gemini/gemini-skills --skill gemini-api-cli --global",
+   "src": [
+    "https://vishalintersmart.github.io/ViZKiD-Cortex/gemini-guide.html",
+    "https://github.com/google-gemini/gemini-api-cli"
+   ]
   }
  ],
  "guides": [

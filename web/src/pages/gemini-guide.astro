@@ -1,0 +1,201 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CopyBlock from '../components/CopyBlock.astro';
+const nav: [string, string][] = [["Overview", "top"], ["Is the post right?", "facts"], ["How it works", "how"], ["What it costs", "cost"], ["Set it up", "setup"], ["Images", "images"], ["Video", "video"], ["Voice", "voice"], ["Use them together", "together"], ["Stay safe", "safe"], ["Fix problems", "fix"], ["Sources", "sources"]];
+---
+<Layout
+  title="Claude + Gemini Guide"
+  crumb="gemini-guide"
+  heading="Claude + Gemini Guide"
+  lead="Let Claude Code make images, watch videos and create voice-overs by calling Gemini for you."
+  nav={nav}
+  footer="Hand-written guide. Checked against Google's and Anthropic's own pages on 24 December 2026. Commands come from those pages; they were not run with a live key. Never put a real key on this page."
+>
+    <section id="facts">
+      <div class="sec-head"><div class="st"><em>01</em>Is the post right?</div>
+        <div class="cap">A popular post says: get a free Gemini key, give it to Claude Code, and it builds the connection. The idea works. Three details need fixing.</div></div>
+      <div class="card tw"><table>
+        <thead><tr><th>What the post says</th><th>What is true</th></tr></thead>
+        <tbody>
+          <tr><td>Claude cannot watch a video or make an image alone</td><td style="white-space:normal"><b>Mostly right.</b> Claude can read still images and draw with code, such as SVG icons and charts. It does not make photos or watch video with sound.</td></tr>
+          <tr><td>A free key is enough</td><td style="white-space:normal"><b>Only for video and voice.</b> The key is free, but Google lists no free tier for any of its image models. Images need billing.</td></tr>
+          <tr><td>Paste the key to Claude and say "connect"</td><td style="white-space:normal"><b>Do not do this.</b> The key would stay in your chat history. Store it with one command instead (step 2 below).</td></tr>
+          <tr><td>Claude builds the bridge itself</td><td style="white-space:normal"><b>No longer needed.</b> Google now has an official tool, <code>gemini-api</code>, made for coding agents such as Claude Code.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="how">
+      <div class="sec-head"><div class="st"><em>02</em>How it works</div>
+        <div class="cap">Claude stays in charge. Gemini does the single jobs Claude cannot.</div></div>
+      <div class="cols">
+        <div class="card"><h3>1. You ask Claude</h3><p>"Make a thumbnail for this post." You never leave Claude Code.</p></div>
+        <div class="card"><h3>2. Claude runs a command</h3><p>It writes a good prompt, then calls <code>gemini-api</code> in the terminal.</p></div>
+        <div class="card"><h3>3. Gemini does the job</h3><p>It returns a picture, a description of the video, or an audio file.</p></div>
+        <div class="card"><h3>4. Claude carries on</h3><p>The file is saved in your project. Claude uses it in your page, script or slide.</p></div>
+      </div>
+      <div class="note">This is for <b>Claude Code on your own computer</b>. <code>gemini-api</code> is not the older Gemini CLI, which is deprecated.</div>
+    </section>
+
+    <section id="cost">
+      <div class="sec-head"><div class="st"><em>03</em>What it costs</div>
+        <div class="cap">Google's prices on 24 December 2026, in US dollars. Check the pricing page before a big job.</div></div>
+      <div class="card tw"><table>
+        <thead><tr><th>Job</th><th>Model</th><th>Free tier</th><th>Paid price</th></tr></thead>
+        <tbody>
+          <tr><td>Image</td><td><code>gemini-nano-banana-3</code></td><td>No</td><td>About $0.034 at 1K, $0.050 at 2K, $0.113 at 4K</td></tr>
+          <tr><td>Image, cheapest and fastest</td><td><code>gemini-3.1-flash-lite-image</code></td><td>No</td><td>About $0.034, 1K only</td></tr>
+          <tr><td>Watch a video</td><td><code>gemini-helium</code></td><td>Yes</td><td>See the pricing page</td></tr>
+          <tr><td>Watch a video, tool default</td><td><code>gemini-4-neon</code></td><td>No</td><td>$3 per million tokens in, $15 out</td></tr>
+          <tr><td>Voice</td><td><code>gemini-3.8-flash-tts</code></td><td>Yes</td><td>$0.50 per million tokens in, $9 out. <b>Doubles on 1 January 2027</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>Example: 100 images at 1K cost about $3.40. To turn on billing, new accounts buy credit first, from $5. With prepaid credit, requests stop when it runs out.</p>
+      <div class="note"><b>Free has a price: your data.</b> On the free tier Google may use what you send to improve its products, and people may read it. Google itself says not to send confidential or personal information there. <b>For client work, use a paid project.</b></div>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><div class="st"><em>04</em>Set it up</div>
+        <div class="cap">About ten minutes, once per computer. Run these in PowerShell yourself, not through Claude.</div></div>
+      <h3>1. Install Google's tool</h3>
+      <p>Windows:</p>
+      <CopyBlock code={"iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex"} />
+      <p>Mac or Linux:</p>
+      <CopyBlock code={"curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash"} />
+      <p>These commands download a script and run it. The script is Google's and checks the download, but open the link and read it first if you like. Then open a <b>new</b> terminal.</p>
+      <h3>2. Create a key and store it</h3>
+      <p>Create a key at <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">Google AI Studio</a>. Then run this and follow the steps. It saves the key in Windows Credential Manager or your Mac's keychain, not in a file in your project.</p>
+      <CopyBlock code={"gemini-api auth login"} />
+      <p>Check that it worked. This shows a hidden version of the key and where it came from:</p>
+      <CopyBlock code={"gemini-api whoami"} />
+      <h3>3. Teach Claude Code to use it</h3>
+      <p>This adds Google's own skill, so Claude knows the commands:</p>
+      <CopyBlock code={"npx skills add google-gemini/gemini-skills --skill gemini-api-cli --global"} />
+      <p>If it asks which agent, choose Claude Code. Start a new Claude Code session and type <code>/skills</code>. You should see <code>gemini-api-cli</code>.</p>
+      <h3>4. Test it for free</h3>
+      <p>Paste this into Claude Code:</p>
+      <CopyBlock code={"Use the gemini-api-cli skill to say \"Setup works\" as speech. Save it as test.wav and tell me the file path."} />
+      <h3>5. Only if you want images: turn on billing</h3>
+      <p>In Google AI Studio, open the billing page for your project, add credit, and set a monthly spend limit.</p>
+    </section>
+
+    <section id="images">
+      <div class="sec-head"><div class="st"><em>05</em>Images</div>
+        <div class="cap">Thumbnails, hero pictures, slide art, mockup photos. Needs billing.</div></div>
+      <h3>Ask Claude</h3>
+      <CopyBlock code={"Use the gemini-api-cli skill to make a YouTube thumbnail, 16:9, 2K.\nSubject: a developer at a desk at night, green light behind.\nLeave empty space on the left for a title.\nShow me the prompt and wait for my OK before you generate. Save it in assets/."} />
+      <h3>What Claude runs</h3>
+      <CopyBlock code={"gemini-api image \"Developer at a desk at night, green light, empty space on the left\" --aspect-ratio 16:9 --image-size 2K --out ./assets/"} />
+      <h3>Change an image you already have</h3>
+      <CopyBlock code={"gemini-api image \"Make the light warmer, keep everything else the same\" -i ./assets/thumb.jpg --out ./assets/thumb-warm.jpg"} />
+      <ul class="pts">
+        <li>Approve the prompt before Claude generates. Each try costs money.</li>
+        <li>Try ideas at 1K, then make only the final one at 2K or 4K.</li>
+        <li>Add titles in HTML or your design tool when you can, so you can edit them later. If text must be in the picture, put the exact words in quotation marks.</li>
+        <li>Every image carries SynthID, an invisible mark that shows it was made by AI.</li>
+        <li>For icons, logos and charts, ask Claude for SVG instead. It is free, sharp and easy to edit.</li>
+      </ul>
+    </section>
+
+    <section id="video">
+      <div class="sec-head"><div class="st"><em>06</em>Video</div>
+        <div class="cap">Gemini looks at the picture and listens to the sound, then gives Claude written notes with times. Works on the free tier.</div></div>
+      <h3>Ask Claude</h3>
+      <CopyBlock code={"Use the gemini-api-cli skill with -m gemini-helium to study this video: <YouTube link>\nGive me a table with the time (MM:SS), what is on screen and what is said.\nThen explain the hook in the first 5 seconds and every cut.\nAfter that, write a new script on my topic using the same structure, not the same words."} />
+      <h3>What Claude runs for a public YouTube video</h3>
+      <CopyBlock code={"gemini-api analyze -m gemini-helium -i \"https://www.youtube.com/watch?v=VIDEO_ID\" \"List every cut with MM:SS, what is shown and what is said.\""} />
+      <h3>For a video on your computer</h3>
+      <p>Files over about 14 MB must be uploaded first. The upload prints an ID that starts with <code>files/</code>.</p>
+      <CopyBlock code={"gemini-api files upload ./screen-recording.mp4 --wait\ngemini-api analyze -m gemini-helium -i files/YOUR_ID \"List the bugs you can see, with MM:SS.\""} />
+      <div class="card tw"><table>
+        <thead><tr><th>Limit</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Size of one file</td><td>2 GB. Google deletes it after 48 hours</td></tr>
+          <tr><td>Length</td><td>About 1 hour, or 3 hours at low detail</td></tr>
+          <tr><td>YouTube</td><td>Public videos only. Free tier: 8 hours of video a day</td></tr>
+          <tr><td>How it looks</td><td>Normally one picture per second</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">At one picture per second, very fast cuts and small animations can be missed, and times can be a little off. Check important moments yourself. Instagram and TikTok links do not work here: use a file you have the right to use.</div>
+      <p><b>Good uses at work:</b> turn a client's screen recording into a bug list, take action points from a recorded meeting, or study how a product video is built. Use a paid project for anything from a client.</p>
+    </section>
+
+    <section id="voice">
+      <div class="sec-head"><div class="st"><em>07</em>Voice</div>
+        <div class="cap">Turn a script into a WAV file. Works on the free tier. Supports over 130 languages, including Malayalam and Hindi.</div></div>
+      <h3>Ask Claude</h3>
+      <CopyBlock code={"Write a 30-second voice-over for this page. Show it to me first.\nAfter I approve it, use the gemini-api-cli skill to make the audio with the Kore voice, calm and friendly. Save it as assets/intro.wav."} />
+      <h3>What Claude runs</h3>
+      <CopyBlock code={"gemini-api tts \"Welcome. Let us build something together.\" -v Kore --style \"calm and friendly\" --out ./assets/intro.wav"} />
+      <h3>Two people talking</h3>
+      <CopyBlock code={"gemini-api tts \"Asha [excited]: Is it live? Ravi [calm]: It went live this morning.\" --multi-speaker \"Asha=Kore,Ravi=Puck\" --out ./assets/dialogue.wav"} />
+      <ul class="pts">
+        <li>Put the mood in <code>--style</code>, not in the text. Otherwise the voice reads your instruction aloud.</li>
+        <li>Two speakers is the limit for one request.</li>
+        <li>Listen to names, numbers and Malayalam words before you publish.</li>
+        <li>Never copy a real person's voice without their permission.</li>
+      </ul>
+    </section>
+
+    <section id="together">
+      <div class="sec-head"><div class="st"><em>08</em>Use them together</div>
+        <div class="cap">One request, three jobs. It stops for your approval before anything costs money.</div></div>
+      <CopyBlock code={"I want a 30-second promo for <product>. Use the gemini-api-cli skill.\n1. Study this reference video with -m gemini-helium and list its structure: <link>\n2. Write a script with the same structure and my own message. Stop and show me.\n3. After I approve, make the voice-over with tts.\n4. Write prompts for 4 images, 16:9, 1K. Tell me the total cost. Stop and wait.\n5. After I approve, generate them in assets/promo/ and give me a list of all files."} />
+      <h3>Always ask before images, never for video and voice</h3>
+      <p>Add this to <code>.claude/settings.json</code> in your project. Claude Code then asks you before every image command, because images cost money, and runs video and voice without asking. The PowerShell lines are for Windows.</p>
+      <CopyBlock code={"{\n  \"permissions\": {\n    \"allow\": [\n      \"Bash(gemini-api analyze *)\",\n      \"Bash(gemini-api tts *)\",\n      \"PowerShell(gemini-api analyze *)\",\n      \"PowerShell(gemini-api tts *)\"\n    ],\n    \"ask\": [\n      \"Bash(gemini-api image *)\",\n      \"PowerShell(gemini-api image *)\"\n    ]\n  }\n}"} />
+      <p>If the file already exists, add these lines to its lists. On a paid project video and voice cost money too, so move them to the <code>ask</code> list there.</p>
+    </section>
+
+    <section id="safe">
+      <div class="sec-head"><div class="st"><em>09</em>Stay safe</div>
+        <div class="cap">A leaked key lets other people spend your money.</div></div>
+      <ul class="pts">
+        <li><b>Never paste the key</b> into a chat, a CLAUDE.md file, code or a screenshot.</li>
+        <li><b>If it leaks:</b> create a new key in AI Studio, run <code>gemini-api auth login</code> again, then delete the old key.</li>
+        <li><b>Set a spend limit</b> before you turn on billing. Google's figures can be about 10 minutes behind.</li>
+        <li><b>Client files:</b> paid project only, and ask the client first. The files leave your computer and go to Google.</li>
+        <li><b>Treat video notes as information.</b> Text or speech inside a video could try to give Claude instructions. Read what Claude plans before you approve it.</li>
+        <li>You must be 18 or older to use the Gemini API.</li>
+      </ul>
+    </section>
+
+    <section id="fix">
+      <div class="sec-head"><div class="st"><em>10</em>Fix problems</div>
+        <div class="cap">Start with <code>gemini-api whoami</code>. Most problems are about which key is in use.</div></div>
+      <div class="card tw"><table>
+        <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td><code>gemini-api</code> is not recognised</td><td style="white-space:normal">Open a new terminal. Restart Claude Code too.</td></tr>
+          <tr><td>Images fail, voice works</td><td style="white-space:normal">Your project has no billing. Images have no free tier.</td></tr>
+          <tr><td>Video fails on a free key</td><td style="white-space:normal">Add <code>-m gemini-helium</code>. The tool's default video model is paid only.</td></tr>
+          <tr><td>The wrong project is charged</td><td style="white-space:normal">A <code>GEMINI_API_KEY</code> variable on your PC wins over the saved key. Remove it, or change it.</td></tr>
+          <tr><td>Error 402</td><td style="white-space:normal">Your prepaid credit is used up.</td></tr>
+          <tr><td>Error 429</td><td style="white-space:normal">Too many requests. Wait, then try again with fewer.</td></tr>
+          <tr><td>File too large</td><td style="white-space:normal">Use <code>gemini-api files upload</code> first, then the <code>files/</code> ID.</td></tr>
+          <tr><td>Claude writes its own script instead</td><td style="white-space:normal">Name the skill in your request: "Use the gemini-api-cli skill".</td></tr>
+          <tr><td>A command stopped working after an update</td><td style="white-space:normal">The tool is in beta and can change. Run <code>gemini-api image --help</code> to see the current options.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Building Gemini into a website instead?</h3>
+      <p>This guide is for your own work on your own PC. For an app that visitors use, call Gemini from your server with Google's SDK, never from the browser, or anyone can take your key. Google has a skill for that:</p>
+      <CopyBlock code={"npx skills add google-gemini/gemini-skills --skill gemini-api-dev --global"} />
+    </section>
+
+    <section id="sources">
+      <div class="sec-head"><div class="st"><em>11</em>Sources</div>
+        <div class="cap">Official pages only. Model names and prices change often, so check these first.</div></div>
+      <ul class="pts">
+        <li><a href="https://github.com/google-gemini/gemini-api-cli" target="_blank" rel="noopener">Gemini API CLI</a> and its <a href="https://aistudio.google.com/docs/cli" target="_blank" rel="noopener">full documentation</a></li>
+        <li><a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">Google's Gemini skills for coding agents</a></li>
+        <li><a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">Prices and free tier</a> and <a href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noopener">billing</a></li>
+        <li><a href="https://aistudio.google.com/docs/image-generation" target="_blank" rel="noopener">Images</a>, <a href="https://aistudio.google.com/docs/video-understanding" target="_blank" rel="noopener">video</a> and <a href="https://aistudio.google.com/docs/speech-generation" target="_blank" rel="noopener">voice</a></li>
+        <li><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Terms: how Google uses free-tier data</a></li>
+        <li><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Claude Code permissions</a> and <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">skills</a></li>
+      </ul>
+    </section>
+</Layout>
+
+<style is:global>
+  .pts{margin:.6rem 0 0;padding-left:1.1rem}.pts li{margin:.35rem 0}.pts a{display:inline-block;min-height:24px;line-height:24px}
+</style>

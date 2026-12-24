@@ -1,7 +1,7 @@
-/* Shared by index.html, toolkit-guide.html, frontend-news.html and git-guide.html: Ctrl+K palette, "since your last visit" banner, ?q= deep links. No dependencies. */
+/* Shared by index.html, toolkit-guide.html, frontend-news.html, git-guide.html and gemini-guide.html: Ctrl+K palette, "since your last visit" banner, ?q= deep links. No dependencies. */
 (function () {
   "use strict";
-  var PAGES = [["Agent Web", "index.html"], ["Toolkit Guide", "toolkit-guide.html"], ["Frontend AI News", "frontend-news.html"], ["Git & Deploy Guide", "git-guide.html"]];
+  var PAGES = [["Agent Web", "index.html"], ["Toolkit Guide", "toolkit-guide.html"], ["Frontend AI News", "frontend-news.html"], ["Git & Deploy Guide", "git-guide.html"], ["Claude + Gemini Guide", "gemini-guide.html"]];
   var here = (location.pathname.split("/").pop() || "index.html");
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, css, text) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; };

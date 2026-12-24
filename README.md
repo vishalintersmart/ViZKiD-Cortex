@@ -10,6 +10,7 @@ A small set of daily agents and one website that shows what they found.
 | Toolkit Guide | What is installed, what is it for, and how do I set it up? |
 | Frontend AI News | What is new for frontend work with Claude Code, explained in plain words? |
 | Git & Deploy Guide | Which Git and server commands do I need? |
+| Claude + Gemini Guide | How do I let Claude make images, watch videos and create voice-overs? |
 
 ## How it works
 

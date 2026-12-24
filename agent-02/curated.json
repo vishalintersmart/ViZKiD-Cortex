@@ -536,7 +536,7 @@
    "name": "GEMINI_API_KEY",
    "env": "GEMINI_API_KEY",
    "needed_by": "design, graphify",
-   "how": "Create a key in Google AI Studio. Used for AI image and logo generation."
+   "how": "Create a key in Google AI Studio. Image generation also needs billing. See the Claude + Gemini Guide."
   },
   {
    "name": "TOGETHER_API_KEY",
@@ -613,6 +613,21 @@
    "label": "JetBrains plugin",
    "url": "https://code.claude.com/docs/en/jetbrains.md",
    "contains": "JetBrains Marketplace"
+  },
+  {
+   "label": "Gemini tool: Windows install (Claude + Gemini Guide)",
+   "url": "https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/README.md",
+   "contains": "gemini-api-cli/main/scripts/install.ps1 | iex"
+  },
+  {
+   "label": "Gemini tool: free video model (Claude + Gemini Guide)",
+   "url": "https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-cli/SKILL.md",
+   "contains": "-m gemini-helium"
+  },
+  {
+   "label": "Gemini tool: image model (Claude + Gemini Guide)",
+   "url": "https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-cli/SKILL.md",
+   "contains": "gemini-nano-banana-3"
   }
  ],
  "reviewed": [
