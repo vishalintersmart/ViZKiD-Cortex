@@ -1,7 +1,7 @@
 {
   "system": {
     "name": "Agent Web",
-    "updated_at": "2026-12-24T07:33:56Z"
+    "updated_at": "2026-12-24T18:41:05Z"
   },
   "hub": {
     "name": "Daily schedule",
@@ -53,9 +53,9 @@
         "advice",
         "cloud + PC"
       ],
-      "last_active": "2026-12-24T07:33:14Z",
-      "tasks_done": 30,
-      "tasks_total": 33,
+      "last_active": "2026-12-24T18:40:16Z",
+      "tasks_done": 31,
+      "tasks_total": 34,
       "source": "news",
       "pos": [
         745,
@@ -73,15 +73,15 @@
         "diff",
         "cloud"
       ],
-      "last_active": "2026-12-24T07:33:56Z",
-      "tasks_done": 6,
-      "tasks_total": 6,
+      "last_active": "2026-12-24T18:41:05Z",
+      "tasks_done": 7,
+      "tasks_total": 7,
       "pos": [
         745,
         214
       ],
       "source": "summary",
-      "summary": "24 Dec: toolkit scan is 2 days old, the PC jobs have not run since"
+      "summary": "25 Dec: 3 new updates (0 for your toolkit) · toolkit scan is 3 days old, the PC jobs have not run since"
     },
     {
       "id": "a5",
