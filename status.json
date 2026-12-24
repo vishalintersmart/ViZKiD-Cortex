@@ -2,11 +2,11 @@
   "agent": "Daily Email Brief Agent",
   "schedule": "Every day at 9:30 AM IST",
   "state": "success",
-  "updated_at": "2026-12-23T04:25:00Z",
-  "next_run": "2026-12-24T04:00:00Z",
+  "updated_at": "2026-12-24T04:25:00Z",
+  "next_run": "2026-12-25T04:00:00Z",
   "last_run": {
-    "started_at": "2026-12-23T04:01:40Z",
-    "finished_at": "2026-12-23T04:02:15Z",
+    "started_at": "2026-12-24T04:01:30Z",
+    "finished_at": "2026-12-24T04:01:55Z",
     "status": "success",
     "threads_reviewed": null,
     "unread": null,
@@ -30,12 +30,18 @@
       }
     ],
     "summary": {
-      "needs_action": 2,
+      "needs_action": 1,
       "key_updates": 4,
       "fyi": 1
     }
   },
   "history": [
+    {
+      "date": "2026-12-24",
+      "status": "success",
+      "threads_reviewed": null,
+      "needs_action": 1
+    },
     {
       "date": "2026-12-23",
       "status": "success",
@@ -113,12 +119,6 @@
       "status": "success",
       "threads_reviewed": null,
       "needs_action": 5
-    },
-    {
-      "date": "2026-12-10",
-      "status": "success",
-      "threads_reviewed": null,
-      "needs_action": 2
     }
   ]
 }
