@@ -12,8 +12,9 @@ import update_frontend_news as N  # shared feed parser, cleaner and relevance ru
 OUT = N.ROOT / "explained-data.json"
 KEEP_DAYS, MAX_UPDATES, MAX_PAGES = 45, 150, 25
 TOPIC = re.compile(r"claude code|\bskills?\b|\bplugins?\b|\bmcp\b|front-?end|\bui\b|\bux\b|web ?sites?|web design|design system|three\.js|prompting", re.I)
-OFFTOPIC = re.compile(r"\bvs\.?\b|voice mode|\bvideos?\b|blind[- ]test", re.I)
-SKIP_HEAD = re.compile(r"faq|frequently|related|conclusion|final|subscribe|newsletter|about|bottom line|contents|ready to|sources|join|share|comments|get started|more from", re.I)
+OFFTOPIC = re.compile(r"\bvs\.?\b|voice mode|\bvideos?\b|blind[- ]test|\btrad(er|ing)\b|academic|\bgames?\b|\bpcb\b|\bmobile\b|legacy|agentic os|jane street|writing skills", re.I)
+FRONT = re.compile(r"design|front-?end|\bui\b|\bux\b|\bweb\b|websites?|\bcss\b|react|\bicons?\b|motion", re.I)  # a new project must say it is about this
+SKIP_HEAD = re.compile(r"^summary|how we tested|our picks|faq|frequently|related|conclusion|final|subscribe|newsletter|about|bottom line|contents|ready to|sources|join|share|comments|get started|more from", re.I)
 DULL = re.compile(r"^(bug fixes and reliability improvements|full changelog.*|what'?s changed|@\S+|.*made their first contribution.*)\.?$", re.I)
 REFS = re.compile(r"\s*\(\s*(#\d+|[0-9a-f]{7,40})\s*\)")
 NEWS = re.compile(r"^(feat\b|add(s|ed)?\b|new\b|introduc)(?!.*\b(evals?|tests?|ci)\b)", re.I)  # commit titles worth a reader's time
@@ -69,7 +70,7 @@ def tools(cur, old, tk, cutoff, covered):
                 if rel:
                     repos[r]["release"] = {"tag": rel[0]["tag_name"], "date": rel[0]["published_at"][:10], "url": rel[0]["html_url"]}
                     if r not in covered:
-                        for x in [x for x in rel if x["published_at"][:10] >= cutoff][:2]:
+                        for x in [x for x in rel if x["published_at"][:10] >= cutoff and md_points(x["body"])][:1]:  # newest release that says what changed
                             ups.append({"id": f"rel:{r}:{x['tag_name']}", "source": "rel:" + r, "group": "Tools", "label": t["name"], "title": f"{t['name']} {x['tag_name']}",
                                         "url": x["html_url"], "date": x["published_at"][:10], "what": t["what"], "points": md_points(x["body"]), "relevant": t["installed"]})
             except Exception as e:
@@ -108,7 +109,8 @@ def articles(cur, old, now, cutoff):
                 for e in ET.fromstring(N.get(s["url"])).iter(ns + "url"):
                     url, date = (e.findtext(ns + "loc") or "").strip(), (e.findtext(ns + "lastmod") or "")[:10]
                     if date and re.search(s["slug"], url):
-                        found.append((date, url, "", ""))
+                        if not OFFTOPIC.search(url.replace("-", " ")):
+                            found.append((date, url, "", ""))
             found = sorted({f for f in found if https(f[1]) and cutoff <= f[0] <= now.strftime("%Y-%m-%d")}, reverse=True)[:10]
             for date, url, title, what in found:
                 i, note = "art:" + url, notes.get(url.rstrip("/"))
@@ -142,7 +144,7 @@ def discover(cur, now):
     for q in ("claude skill design", "claude skill frontend", "claude code ui", "claude plugin frontend"):
         for j in api("search/repositories?sort=stars&per_page=8&q=" + urllib.parse.quote(f"{q} in:name,description created:>{since} stars:>75"))["items"]:
             r = j["full_name"]
-            if r.lower() in known or r in seen or not j["description"] or j["archived"]:
+            if r.lower() in known or r in seen or not j["description"] or j["archived"] or not FRONT.search(r + " " + j["description"]) or OFFTOPIC.search(j["description"]):
                 continue
             seen.add(r)
             out.append({"id": "new:" + r, "source": "discover", "group": "New tools", "label": r, "title": j["name"], "url": j["html_url"], "date": j["created_at"][:10],

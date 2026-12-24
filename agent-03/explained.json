@@ -89,7 +89,8 @@
    "src": [
     "https://chaseai.io/blog/claude-code-design-github-repos",
     "https://chaseai.io/blog/claude-code-frontend-design-skills",
-    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
    ],
    "match": [
     "impeccable"
@@ -247,7 +248,8 @@
     "npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines"
    ],
    "src": [
-    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
    ],
    "match": [
     "web-design-guidelines"
@@ -448,7 +450,8 @@
     "npx skills@latest add emilkowalski/skills"
    ],
    "src": [
-    "https://agentcraft.dev/en/blog/claude-design-skills-tested/"
+    "https://agentcraft.dev/en/blog/claude-design-skills-tested/",
+    "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
    ],
    "match": [
     "emil-design-eng",
@@ -986,7 +989,8 @@
    "cmd": "/code-review",
    "src": [
     "https://code.claude.com/docs/en/commands",
-    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills"
+    "https://vmobify.com/blog/claude-code-ui-ux-plugins-skills",
+    "https://chaseai.io/blog/council-ai-models-check-each-others-work"
    ]
   },
   {
@@ -1034,6 +1038,18 @@
    ]
   },
   {
+   "url": "https://chaseai.io/blog/council-ai-models-check-each-others-work",
+   "title": "Stop Using One AI at a Time: The Council Skill",
+   "by": "Chase AI",
+   "date": "2026-12-16",
+   "what": "A free skill that makes Claude, Codex and Gemini review each other's work.",
+   "points": [
+    "In the author's test Claude alone found 173 of 342 planted errors. Adding a second reviewer raised that to about 193.",
+    "A fresh Claude session helped almost as much as a different AI, so you can start with that for free.",
+    "Extra rounds use more tokens. The author made the skill, so treat the numbers with care."
+   ]
+  },
+  {
    "url": "https://chaseai.io/blog/anthropic-new-rules-claude-code-2027",
    "title": "Anthropic's New Rules for Claude Code in 2027",
    "by": "Chase AI",
@@ -1059,6 +1075,30 @@
    ]
   },
   {
+   "url": "https://chaseai.io/blog/claude-3d-blender-threejs-workflow",
+   "title": "How to Turn Claude Into a 3D Genius With Blender and Three.js",
+   "by": "Chase AI",
+   "date": "2026-12-04",
+   "what": "A six-step way to build a detailed 3D object in Blender and move it to a web page.",
+   "points": [
+    "Write the size and position of every part in a file before building anything.",
+    "Let a fresh agent compare the model with the reference picture.",
+    "The example cost about $776 at API prices, so start with something small."
+   ]
+  },
+  {
+   "url": "https://chaseai.io/blog/become-top-1-percent-claude-code-user",
+   "title": "How to Become a Top 1% Claude Code User (2027 Guide)",
+   "by": "Chase AI",
+   "date": "2026-12-03",
+   "what": "General Claude Code habits. Only a small part is about frontend.",
+   "points": [
+    "Give a goal, context and example screenshots, and ask Claude to question you first.",
+    "Turn instructions you repeat into a skill.",
+    "It promotes a paid course and shows no measurements."
+   ]
+  },
+  {
    "url": "https://chaseai.io/blog/claude-code-design-github-repos",
    "title": "10 GitHub Repos That Turn Claude Into a Design God",
    "by": "Chase AI",
@@ -1068,6 +1108,19 @@
     "Impeccable suits a site you already have. Taste Skill and Hallmark suit a new one.",
     "`/jury` can grade a finished site.",
     "The Blender projects need extra setup."
+   ]
+  },
+  {
+   "url": "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/",
+   "title": "Impeccable, Emil Kowalski and Web Design Guidelines Compared: One Landing Page, Measured",
+   "by": "AgentCraft",
+   "date": "2026-11-21",
+   "what": "The same landing page built with three skills you already have, then measured in Chrome.",
+   "points": [
+    "New page with a strong look: Impeccable. It was the only one with no accessibility errors, and took about three times as long.",
+    "A page you already like: Emil's skill, for motion and button feedback. Check text contrast afterwards.",
+    "Before shipping: Web Design Guidelines, plus a separate accessibility checker, because contrast problems stayed.",
+    "One brief, two runs each, on a small model."
    ]
   },
   {
