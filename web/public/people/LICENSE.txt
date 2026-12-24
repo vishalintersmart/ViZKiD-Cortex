@@ -1,0 +1,4 @@
+The people in this folder are built from MakeHuman data (http://www.makehumancommunity.org),
+released under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+Some clothes and hair come from MakeHuman community packs, also CC0, by Margaret Toigo and Elvaerwyn.
+The data was read from the ara3d-data npm package. The faces are invented; they are not real people.

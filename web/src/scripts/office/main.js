@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { load, ago, when, STATE, QUESTIONS } from './data.js';
 import { buildWorld, ROOMS, TINT } from './world.js';
-import { Worker, makePerson, pose } from './people.js';
+import { Worker, dress, makePerson, pose, stepOn } from './people.js';
 
 const $ = (s) => document.querySelector(s), make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
@@ -48,7 +48,7 @@ function start3D() {
   scene = new T.Scene(); cam = new T.PerspectiveCamera(42, 1, 0.08, 170); { const p = new T.PMREMGenerator(R), room = new RoomEnvironment(); scene.environment = p.fromScene(room, 0.04).texture; room.dispose(); p.dispose(); } world = buildWorld(scene, !touch);
   orbit = new OrbitControls(cam, R.domElement); Object.assign(orbit, { enableDamping: !calm, dampingFactor: 0.08, minDistance: 4, maxDistance: 48, maxPolarAngle: 1.38, minPolarAngle: 0.15, zoomSpeed: 0.8 });
   orbit.addEventListener('start', () => { glide = null; });
-  me = makePerson('you'); me.root.position.set(-3.9, 0, 8.6); me.root.visible = false; scene.add(me.root);
+  me = makePerson('you'); dress(me); me.root.position.set(-3.9, 0, 8.6); me.root.visible = false; scene.add(me.root);
   setNight(store.get('agent-office-light') ? store.get('agent-office-light') === 'night' : (() => { const h = new Date(Date.now() + 198e5).getUTCHours(); return h < 6 || h >= 18; })());
   size(); addEventListener('resize', size); goRoom('all', true); listenWalk(); world.tick(); setInterval(world.tick, 10000);
   R.domElement.addEventListener('webglcontextlost', () => { document.body.classList.add('no3d'); $('#fail').hidden = false; });
@@ -94,17 +94,17 @@ function listenWalk() {
   pad.addEventListener('pointerdown', (e) => { pid = e.pointerId; pad.setPointerCapture(pid); mv(e); }); pad.addEventListener('pointermove', mv); pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
   $('#talk').onclick = () => { const w = nearest(); if (w) talk(w.id); };
 }
-let stride = 0, turn = 0, dragging = false;
+let turn = 0, dragging = false;
 function walkStep(dt) {
   const on = (...k) => k.some((x) => keys.has(x)); const p = me.root.position; let f = 0, s = 0;
   if (!talking) { f = (on('KeyW', 'ArrowUp') ? 1 : 0) - (on('KeyS', 'ArrowDown') ? 1 : 0) - stick.y; s = (on('KeyD') ? 1 : 0) - (on('KeyA') ? 1 : 0) + stick.x; look.yaw += ((on('ArrowLeft') ? 1 : 0) - (on('ArrowRight') ? 1 : 0)) * dt * 2; }
   // on the joystick you walk into a turn instead of sideways; pulling it straight down still walks towards the camera
   const pull = Math.hypot(stick.x, stick.y); if (!talking && pull > 0.08) { const a = Math.atan2(stick.x, -stick.y), k = 0.35 + 0.65 * Math.max(0, Math.min(1, (Math.abs(a) - 2) / 0.7)); s = Math.sin(a * k) * pull; f = Math.cos(a * k) * pull; }
   // the joystick steers the view too: it swings round to stay behind you, unless your other thumb is dragging it
-  const steer = talking || dragging ? 0 : stick.x * Math.abs(stick.x) * 0.9 + stick.x * 1.2; turn += (steer - turn) * Math.min(1, dt * 7); look.yaw -= turn * dt;
+  const steer = talking || dragging ? 0 : stick.x * Math.abs(stick.x) * 0.55 + stick.x * 0.45; turn += (steer - turn) * Math.min(1, dt * 5); look.yaw -= turn * dt;
   if (!talking && !dragging && stick.y < -0.3) look.pitch += (-0.08 - look.pitch) * Math.min(1, dt * 0.9);
   const l = Math.hypot(f, s), sin = Math.sin(look.yaw), cos = Math.cos(look.yaw);
-  if (l > 0.08) { const v = (on('ShiftLeft', 'ShiftRight') ? 5 : 2.7) * Math.min(1, l) * dt / l, dx = (sin * f - cos * s) * v, dz = (cos * f + sin * s) * v; p.x += dx; p.z += dz; world.push(p); workers.forEach((w) => { const a = p.x - w.root.position.x, b = p.z - w.root.position.z, n = Math.hypot(a, b); if (n < 0.5 && n > 0.01) { p.x += (a / n) * (0.5 - n); p.z += (b / n) * (0.5 - n); } }); world.push(p); let d = Math.atan2(dx, dz) - me.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); me.root.rotation.y += d * Math.min(1, dt * 10); stride += dt * (on('ShiftLeft', 'ShiftRight') ? 1.6 : 1); pose(me, 'walk', stride, Math.min(1, dt * 12)); } else pose(me, 'stand', performance.now() / 1000, Math.min(1, dt * 9));
+  if (l > 0.08) { const v = (on('ShiftLeft', 'ShiftRight') ? 4.2 : 2.2) * Math.min(1, l) * dt / l, amp = 0.75 + (v / dt) * l * 0.2, dx = (sin * f - cos * s) * v, dz = (cos * f + sin * s) * v; p.x += dx; p.z += dz; world.push(p); workers.forEach((w) => { const a = p.x - w.root.position.x, b = p.z - w.root.position.z, n = Math.hypot(a, b); if (n < 0.5 && n > 0.01) { p.x += (a / n) * (0.5 - n); p.z += (b / n) * (0.5 - n); } }); world.push(p); let d = Math.atan2(dx, dz) - me.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); me.root.rotation.y += d * Math.min(1, dt * 10); stepOn(me, v * l, amp); pose(me, 'walk', performance.now() / 1000, Math.min(1, dt * 12), amp); } else pose(me, 'stand', performance.now() / 1000, Math.min(1, dt * 9));
   me.root.visible = !firstPerson; const cp = Math.cos(look.pitch), fx = sin * cp, fy = Math.sin(look.pitch), fz = cos * cp;
   if (firstPerson) { cam.position.set(p.x, 1.58, p.z); cam.lookAt(p.x + fx, 1.58 + fy, p.z + fz); }
   else { const d = world.reach(p.x, p.z, -sin, -cos, 2.9), y = Math.max(0.4, Math.min(2.55, 1.85 - fy * d)); cam.position.set(p.x - sin * d - cos * 0.35 * (d / 2.9), y, p.z - cos * d + sin * 0.35 * (d / 2.9)); cam.lookAt(p.x + sin * 1.2, 1.45 + fy * 1.4, p.z + cos * 1.2); }
@@ -150,6 +150,6 @@ if (small.matches) fold.click();
 (async () => {
   let ok = true; try { start3D(); } catch (e) { ok = false; console.warn('3D is not available:', e.message); document.body.classList.add('no3d'); $('#fail').hidden = false; $('#fail').querySelector('p').textContent = 'This browser cannot show 3D. Everything the agents did is still listed here.'; }
   try { await refresh(); } catch (e) { $('#load').textContent = 'Could not load the agent data (' + e.message + '). Check your connection and reload.'; return; }
-  $('#load').hidden = true; if (ok) { R.setAnimationLoop(frame); document.addEventListener('visibilitychange', () => { last = performance.now(); R.setAnimationLoop(document.hidden ? null : frame); }); window.__office = { look, get workers() { return workers; }, setMode, goRoom, me, cam, look, R, setNight }; }
+  $('#load').hidden = true; if (ok) { R.setAnimationLoop(frame); document.addEventListener('visibilitychange', () => { last = performance.now(); R.setAnimationLoop(document.hidden ? null : frame); }); window.__office = { look, pose, scene, get workers() { return workers; }, setMode, goRoom, me, cam, look, R, setNight }; }
   setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 3e5);
 })();

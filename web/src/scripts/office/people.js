@@ -1,6 +1,8 @@
-// The staff. Each body is a set of smooth shapes on joints; poses only turn the joints.
+// The staff: who they are, what they do and where they go. Real models come from bodies.js; the simple bodies drawn here
+// show for the first moment and stay if a model cannot load.
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { loadBody, poseBody } from './bodies.js';
 import { lit, loft, softDot } from './surfaces.js';
 import { DESKS } from './world.js';
 
@@ -83,12 +85,19 @@ export function makePerson(id) {
   });
   const cup = part([['#ece8e0', loft([[-0.045, 0.03, 0.03], [-0.04, 0.034, 0.034], [0.045, 0.04, 0.04], [0.047, 0.036, 0.036], [0.03, 0.034, 0.034]], 20)], ['#3a2216', new T.CylinderGeometry(0.034, 0.034, 0.004, 18).translate(0, 0.034, 0)]]); cup.visible = false; cup.position.set(-0.02, -0.29, 0.066); J.foreR.add(cup); J.cup = cup;
   const shade = new T.Mesh(new T.CircleGeometry(0.46, 24).rotateX(-Math.PI / 2), (makePerson.shade ??= new T.MeshBasicMaterial({ map: softDot(), transparent: true, depthWrite: false }))); shade.position.y = 0.032; root.add(shade);
-  return { id, root, J };
+  return { id, root, J, phase: 0 };
 }
+/** Swaps the simple body for the realistic one once it has loaded. */
+export function dress(p) {
+  return loadBody(p.id).then((R) => { p.J.hip.visible = false; p.cup = new T.Mesh(p.J.cup.geometry, p.J.cup.material); p.cup.visible = false; p.root.add(R.scene, p.cup); p.J = { ...p.J, head: R.B.head }; p.R = R; }).catch((e) => console.warn('Using the simple body for ' + p.id + ':', e.message));
+}
+/** Moves the step cycle on by the distance walked, so feet do not slide. */
+export function stepOn(p, metres, amp = 1) { const leg = p.R ? p.R.hip : 0.84; p.phase += metres / (2 * leg * (Math.sin(0.44 * amp) + Math.sin(0.19 * amp))); }
 
 /** Move the joints towards a pose. t is time in seconds, k is how fast to blend. */
-export function pose(p, name, t, k) {
-  const J = p.J, w = Math.sin(t * 7.5), v = { hip: 0.84, body: 0, head: 0, turn: 0, legL: 0, legR: 0, shinL: 0, shinR: 0, armL: 0.05, armR: 0.05, foreL: -0.15, foreR: -0.15, out: 0.06 };
+export function pose(p, name, t, k, amp = 1) {
+  if (p.R) { p.R.phase = p.phase; return poseBody(p, name, t, k, amp); }
+  const J = p.J, w = Math.sin(p.phase * 6.2832), v = { hip: 0.84, body: 0, head: 0, turn: 0, legL: 0, legR: 0, shinL: 0, shinR: 0, armL: 0.05, armR: 0.05, foreL: -0.15, foreR: -0.15, out: 0.06 };
   if (name === 'walk') Object.assign(v, { hip: 0.84 + Math.abs(w) * 0.03, legL: w * 0.6, legR: -w * 0.6, shinL: Math.max(0, -w) * 0.8, shinR: Math.max(0, w) * 0.8, armL: -w * 0.5, armR: w * 0.5, foreL: -0.4, foreR: -0.4 });
   if (name === 'stand') Object.assign(v, { hip: 0.84 + Math.sin(t * 1.7) * 0.006, turn: Math.sin(t * 0.5) * 0.35 });
   if (name === 'drink') { const s = Math.sin(t * 0.8) > 0.35; Object.assign(v, { armR: s ? -0.7 : -0.35, foreR: s ? -2 : -1.2, head: s ? -0.12 : 0, turn: Math.sin(t * 0.4) * 0.3 }); }
@@ -114,7 +123,7 @@ const taken = new Set();
 export class Worker {
   constructor(info, i, world, still) {
     Object.assign(this, makePerson(info.id), { world, still, seat: [DESKS[i][0], DESKS[i][1] - 0.8], door: [DESKS[i][0], DESKS[i][1] - 1.55], mode: 'desk', left: 6 + i * 9 + Math.random() * 12, clock: i * 3.7 });
-    this.root.position.set(this.seat[0], 0, this.seat[1]); this.setState(info.state);
+    this.root.position.set(this.seat[0], 0, this.seat[1]); this.setState(info.state); dress(this);
   }
   setState(s) { if (s !== this.state) { this.state = s; if (s !== 'ok' && this.mode !== 'desk') this.goDesk(); } }
   route(at, to, face, then) { const p = this.root.position, r = this.world.path(p.x, p.z, at[0], at[1]); this.way = [...(r || []), to]; this.face = face; this.then = then; this.mode = 'walk'; }
@@ -123,7 +132,7 @@ export class Worker {
     this.clock += dt; const p = this.root.position; let name;
     if (this.mode === 'walk') {
       const n = this.way[0], dx = n[0] - p.x, dz = n[1] - p.z, l = Math.hypot(dx, dz), step = 1.35 * dt; name = 'walk';
-      if (near) name = 'stand'; else if (l <= step) { p.x = n[0]; p.z = n[1]; this.way.shift(); if (!this.way.length) { this.mode = this.then; this.left = this.mode === 'desk' ? 35 + Math.random() * 45 : 14 + Math.random() * 14; } } else { p.x += (dx / l) * step; p.z += (dz / l) * step; this.aim(Math.atan2(dx, dz), dt); }
+      if (near) name = 'stand'; else if (l <= step) { p.x = n[0]; p.z = n[1]; this.way.shift(); if (!this.way.length) { this.mode = this.then; this.left = this.mode === 'desk' ? 35 + Math.random() * 45 : 14 + Math.random() * 14; } } else { p.x += (dx / l) * step; p.z += (dz / l) * step; stepOn(this, step); this.aim(Math.atan2(dx, dz), dt); }
     } else {
       name = this.mode === 'break' ? this.spot.pose : this.state === 'late' ? 'sleep' : this.state === 'failed' ? 'worry' : 'type';
       this.aim(this.mode === 'break' ? this.spot.face : this.state === 'failed' ? 3.14 : 0, dt);
