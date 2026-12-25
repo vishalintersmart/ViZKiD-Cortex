@@ -1,28 +1,44 @@
 {
- "generated_at": "2026-12-25T15:50+05:30",
+ "generated_at": "2026-12-26T00:10+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 57,
-  "new_today": 1,
+  "new_today": 2,
   "tools": 51
  },
  "updates": [
   {
-   "id": "rel:thedotmack/claude-mem:v17.20.5",
+   "id": "rel:upstash/context7:ctx7@0.13.9",
+   "source": "rel:upstash/context7",
+   "group": "Tools",
+   "label": "Context7",
+   "title": "Context7 ctx7@0.13.9",
+   "url": "https://github.com/upstash/context7/releases/tag/ctx7%400.13.9",
+   "date": "2026-12-25",
+   "what": "Fetches the current documentation for the library version you use.",
+   "points": [
+    "d7181a5: The find-docs and context7-cli skills and the CLI rule run a `ctx7` installed outside the project first, then the project's package manager (`pnpm dlx`, `bunx`…",
+    "abd1e4b: The experimental `grep-code` tool accepts up to 100 lines for `-A`, `-B` and `-C`, and `ctx7 code -C` accepts up to 100 for a grep, instead of 10. The API must…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-26"
+  },
+  {
+   "id": "rel:thedotmack/claude-mem:v17.20.6",
    "source": "rel:thedotmack/claude-mem",
    "group": "Tools",
    "label": "Claude Mem",
-   "title": "Claude Mem v17.20.5",
-   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.5",
+   "title": "Claude Mem v17.20.6",
+   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.6",
    "date": "2026-12-25",
    "what": "Saves notes from each session and brings them back later.",
    "points": [
-    "Stopping, restarting or updating claude-mem could close an unrelated program. After a reboot or a crash, claude-mem still had the process numbers of its old helpers on…",
-    "The OMP hook reaches the worker on your own machine directly when a proxy is set. If the proxy could not reach your machine, no prompt, tool call or summary was saved…",
-    "Codex, T3 Code and the other hosts now replace an outdated hook launcher when a session starts, as Claude Code already did. `doctor` compares against the installed…"
+    "claude-mem no longer starts git for every event. The worker looked up the project of each event by starting git and waiting for it. On a busy Windows PC those waits…",
+    "In browser setup, recent conversations and every detected tool now start unticked. The page shows in full what an upload would send and who receives it, and the…",
+    "On a Mac, Claude Desktop and Codex Desktop can show a small panel after a compaction during a Cloud Sync trial with no card saved. Not now hides it, it shows at most…"
    ],
    "relevant": false,
-   "first_seen": "2026-12-25"
+   "first_seen": "2026-12-26"
   },
   {
    "id": "vite:https://github.com/vitejs/vite/releases/tag/v8.4.6",
@@ -92,21 +108,6 @@
    "first_seen": "2026-12-24"
   },
   {
-   "id": "rel:upstash/context7:ctx7@0.13.8",
-   "source": "rel:upstash/context7",
-   "group": "Tools",
-   "label": "Context7",
-   "title": "Context7 ctx7@0.13.8",
-   "url": "https://github.com/upstash/context7/releases/tag/ctx7%400.13.8",
-   "date": "2026-12-22",
-   "what": "Fetches the current documentation for the library version you use.",
-   "points": [
-    "1af9775: Rebuild Context7 stdio entries during setup so existing commands, arguments, and environment settings cannot redirect API keys. Preserve pinned package…"
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-24"
-  },
-  {
    "id": "rel:OthmanAdi/planning-with-files:v3.35.0",
    "source": "rel:OthmanAdi/planning-with-files",
    "group": "Tools",
@@ -167,7 +168,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 275,
+   "stars": 277,
    "first_seen": "2026-12-18"
   },
   {
@@ -510,7 +511,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1137,
+   "stars": 1139,
    "first_seen": "2026-12-09"
   },
   {
@@ -626,7 +627,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 88,
+   "stars": 90,
    "first_seen": "2026-12-02"
   },
   {
@@ -1063,7 +1064,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160396,
+   "stars": 160433,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1094,13 +1095,13 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 130765,
+   "stars": 130869,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
-    "tag": "engine-v0.1.56",
-    "date": "2026-12-24",
-    "url": "https://github.com/pbakaus/impeccable/releases/tag/engine-v0.1.56"
+    "tag": "skill-v4.13.21",
+    "date": "2026-12-25",
+    "url": "https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.21"
    }
   },
   {
@@ -1123,7 +1124,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 72661,
+   "stars": 72728,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1146,7 +1147,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 133408,
+   "stars": 133522,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1177,7 +1178,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 170953,
+   "stars": 171475,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1228,7 +1229,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1195,
+   "stars": 1198,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1268,7 +1269,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 254,
+   "stars": 255,
    "pushed": "2026-09-26",
    "archived": false
   },
@@ -1313,7 +1314,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1531,
+   "stars": 1533,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1356,7 +1357,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3934,
+   "stars": 3935,
    "pushed": "2026-10-09",
    "archived": false
   },
@@ -1375,7 +1376,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 146035,
+   "stars": 146213,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1395,7 +1396,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 18962,
+   "stars": 18984,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1442,7 +1443,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 406,
+   "stars": 408,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1466,7 +1467,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 212110,
+   "stars": 212193,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1489,7 +1490,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 131574,
+   "stars": 131603,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1514,7 +1515,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55023,
+   "stars": 55049,
    "pushed": "2026-12-25",
    "archived": false
   },
@@ -1533,7 +1534,7 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7240,
+   "stars": 7248,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1560,7 +1561,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2661,
+   "stars": 2662,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1584,7 +1585,7 @@
     "animate"
    ],
    "installed": true,
-   "stars": 68048,
+   "stars": 68128,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1604,7 +1605,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3418,
+   "stars": 3422,
    "pushed": "2026-12-05",
    "archived": false
   },
@@ -1625,7 +1626,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3124,
+   "stars": 3129,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1664,7 +1665,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 526,
+   "stars": 527,
    "pushed": "2026-12-03",
    "archived": false
   },
@@ -1682,7 +1683,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1701,
+   "stars": 1703,
    "pushed": "2026-12-09",
    "archived": false
   },
@@ -1702,7 +1703,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 565,
+   "stars": 566,
    "pushed": "2026-11-24",
    "archived": false
   },
@@ -1725,8 +1726,8 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64679,
-   "pushed": "2026-12-24",
+   "stars": 64709,
+   "pushed": "2026-12-25",
    "archived": false,
    "release": {
     "tag": "chrome-devtools-mcp-v1.17.0",
@@ -1750,7 +1751,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16199,
+   "stars": 16212,
    "pushed": "2026-12-21",
    "archived": false,
    "release": {
@@ -1777,7 +1778,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41449,
+   "stars": 41458,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1803,7 +1804,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3380,
+   "stars": 3382,
    "pushed": "2026-12-01",
    "archived": false,
    "release": {
@@ -1833,7 +1834,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 212110,
+   "stars": 212193,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1856,13 +1857,13 @@
     "context7"
    ],
    "installed": true,
-   "stars": 66939,
+   "stars": 66956,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
-    "tag": "mcpb-v4.9.19",
-    "date": "2026-12-22",
-    "url": "https://github.com/upstash/context7/releases/tag/mcpb-v4.9.19"
+    "tag": "mcpb-v4.9.20",
+    "date": "2026-12-25",
+    "url": "https://github.com/upstash/context7/releases/tag/mcpb-v4.9.20"
    }
   },
   {
@@ -1883,7 +1884,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36347,
+   "stars": 36362,
    "pushed": "2026-12-11",
    "archived": false,
    "release": {
@@ -1909,7 +1910,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 357202,
+   "stars": 357400,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1934,7 +1935,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28790,
+   "stars": 28797,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1962,7 +1963,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 212110,
+   "stars": 212193,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1982,7 +1983,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 15550,
+   "stars": 15552,
    "pushed": "2026-12-16",
    "archived": false,
    "release": {
@@ -2011,7 +2012,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 212110,
+   "stars": 212193,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2034,7 +2035,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160396,
+   "stars": 160433,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2060,7 +2061,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 343491,
+   "stars": 343645,
    "pushed": "2026-12-24",
    "archived": false,
    "release": {
@@ -2088,13 +2089,13 @@
     "claude-mem"
    ],
    "installed": false,
-   "stars": 124086,
+   "stars": 124120,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
-    "tag": "v17.20.5",
+    "tag": "v17.20.6",
     "date": "2026-12-25",
-    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.5"
+    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.6"
    }
   },
   {
@@ -2115,7 +2116,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 128671,
+   "stars": 128726,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2142,7 +2143,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 164788,
+   "stars": 164901,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2165,7 +2166,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 328413,
+   "stars": 328697,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2214,7 +2215,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1481,
+   "stars": 1483,
    "pushed": "2026-12-07",
    "archived": false
   },
@@ -2232,7 +2233,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 4934,
+   "stars": 4940,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -2250,7 +2251,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2035,
+   "stars": 2037,
    "pushed": "2026-11-05",
    "archived": false
   }
