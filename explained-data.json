@@ -1,12 +1,29 @@
 {
- "generated_at": "2026-12-26T00:10+05:30",
+ "generated_at": "2026-12-26T10:59+05:30",
  "reviewed": "2026-12-24",
  "counts": {
-  "updates": 57,
-  "new_today": 2,
+  "updates": 58,
+  "new_today": 3,
   "tools": 51
  },
  "updates": [
+  {
+   "id": "rel:pbakaus/impeccable:ext-v1.5.7",
+   "source": "rel:pbakaus/impeccable",
+   "group": "Tools",
+   "label": "Impeccable",
+   "title": "Impeccable ext-v1.5.7",
+   "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.7",
+   "date": "2026-12-26",
+   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
+   "points": [
+    "Confirmations fit narrow pages. When a Journey asks before submitting, paying or deleting on a narrow window, the on-page pill now points you to answer in the side…",
+    "Plainer error messages. Connection drops and other extension errors now explain what happened in plain words and what to try next.",
+    "Journeys ask before leaving the site. Journeys running in their own tab now ask before navigating to another site, clean up their tab reliably when a run ends, and…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-26"
+  },
   {
    "id": "rel:upstash/context7:ctx7@0.13.9",
    "source": "rel:upstash/context7",
@@ -24,18 +41,18 @@
    "first_seen": "2026-12-26"
   },
   {
-   "id": "rel:thedotmack/claude-mem:v17.20.6",
+   "id": "rel:thedotmack/claude-mem:v17.20.8",
    "source": "rel:thedotmack/claude-mem",
    "group": "Tools",
    "label": "Claude Mem",
-   "title": "Claude Mem v17.20.6",
-   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.6",
+   "title": "Claude Mem v17.20.8",
+   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.8",
    "date": "2026-12-25",
    "what": "Saves notes from each session and brings them back later.",
    "points": [
-    "claude-mem no longer starts git for every event. The worker looked up the project of each event by starting git and waiting for it. On a busy Windows PC those waits…",
-    "In browser setup, recent conversations and every detected tool now start unticked. The page shows in full what an upload would send and who receives it, and the…",
-    "On a Mac, Claude Desktop and Codex Desktop can show a small panel after a compaction during a Cloud Sync trial with no card saved. Not now hides it, it shows at most…"
+    "claude-mem no longer goes quiet after it ends a stuck worker. It ended the worker, then took the one it had just killed for a running worker and didn't start a new one.…",
+    "After a restart, a Codex subagent's tool calls stay with the project it had moved to, instead of going back to the one it started in. (#8130 by @wufei-png)",
+    "Codex turns now record which model you were using even when Codex hands over the answer directly, and claude-mem reads far less of the transcript to find it. (#8127 by…"
    ],
    "relevant": false,
    "first_seen": "2026-12-26"
@@ -168,7 +185,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 277,
+   "stars": 285,
    "first_seen": "2026-12-18"
   },
   {
@@ -511,7 +528,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1139,
+   "stars": 1143,
    "first_seen": "2026-12-09"
   },
   {
@@ -627,7 +644,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 90,
+   "stars": 92,
    "first_seen": "2026-12-02"
   },
   {
@@ -676,7 +693,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 431,
+   "stars": 432,
    "first_seen": "2026-11-30"
   },
   {
@@ -776,16 +793,15 @@
    "title": "MCP 2.0: The Biggest MCP Upgrade in Two Years",
    "url": "https://chaseai.io/blog/mcp-2-0-biggest-upgrade-skills-tasks-elicitation",
    "date": "2026-11-25",
-   "what": "Anthropic shipped four major MCP upgrades at once — skills over MCP, background tasks, elicitation, and file uploads. Here is what changed and what it means for you.",
+   "what": "A look at four changes to MCP, the way Claude connects to outside tools and services.",
    "points": [
-    "What Was Wrong With MCP 1.0?",
-    "What Is \"Skills Over MCP\"?",
-    "How Do Background Tasks Work in MCP?",
-    "What Is Elicitation in MCP?",
-    "What Are File Uploads in MCP?"
+    "The author describes servers that ship their own skills, long jobs that run in the background while Claude keeps working, and servers that ask you to confirm before a risky action such as deleting a repo.",
+    "The fourth, sending a file to a server without loading it into the chat, had not shipped when the article was written.",
+    "In the author's demo with GitHub's server, deleting a repo required typing its name. Background jobs were not shown.",
+    "This is one person's demo with no measurements and no link to official notes, and not every server supports all four. Check the official docs before relying on it."
    ],
    "relevant": false,
-   "reviewed": false,
+   "reviewed": true,
    "first_seen": "2026-11-25"
   },
   {
@@ -937,15 +953,15 @@
    "title": "Where to Find Claude Skills: 5 Directories Compared by Size, Freshness and Install",
    "url": "https://agentcraft.dev/en/blog/where-to-find-claude-skills/",
    "date": "2026-11-14",
-   "what": "We counted what skills.sh, SkillsMP, Claude Marketplaces, Anthropic's own repos and AgentCraft list, how often each updates, and how you install from each.",
+   "what": "A comparison of five places to find Claude skills, and how you install from each.",
    "points": [
-    "Results",
-    "The Claude skills marketplace inside Claude Code",
-    "What to ignore",
-    "Limitations"
+    "To install, the article shows \"npx skills add owner/repo\", or in Claude Code \"/plugin marketplace add\" followed by \"/plugin install\".",
+    "Before installing, check who owns the repo and when it last changed, read what SKILL.md tells the agent to do, and see whether any script sends data elsewhere.",
+    "The huge totals (over a million on skills.sh, over four million files on SkillsMP, which can include duplicates) are each site's own counts, so a bigger number does not mean better skills.",
+    "The site that wrote this runs one of the five directories, and some of its own dates and counts do not match each other."
    ],
    "relevant": false,
-   "reviewed": false,
+   "reviewed": true,
    "first_seen": "2026-11-14"
   },
   {
@@ -1064,7 +1080,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160433,
+   "stars": 160482,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1095,13 +1111,13 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 130869,
-   "pushed": "2026-12-25",
+   "stars": 130973,
+   "pushed": "2026-12-26",
    "archived": false,
    "release": {
-    "tag": "skill-v4.13.21",
-    "date": "2026-12-25",
-    "url": "https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.21"
+    "tag": "ext-v1.5.7",
+    "date": "2026-12-26",
+    "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.7"
    }
   },
   {
@@ -1124,7 +1140,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 72728,
+   "stars": 72791,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1147,8 +1163,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 133522,
-   "pushed": "2026-12-25",
+   "stars": 133646,
+   "pushed": "2026-12-26",
    "archived": false,
    "release": {
     "tag": "v2.6.0",
@@ -1178,8 +1194,8 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 171475,
-   "pushed": "2026-12-25",
+   "stars": 171987,
+   "pushed": "2026-12-26",
    "archived": false,
    "release": {
     "tag": "v2.15.0",
@@ -1229,7 +1245,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1198,
+   "stars": 1201,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1249,7 +1265,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2093,
+   "stars": 2099,
    "pushed": "2026-12-23",
    "archived": false
   },
@@ -1269,7 +1285,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 255,
+   "stars": 256,
    "pushed": "2026-09-26",
    "archived": false
   },
@@ -1314,7 +1330,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1533,
+   "stars": 1535,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1376,7 +1392,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 146213,
+   "stars": 146420,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1396,7 +1412,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 18984,
+   "stars": 19007,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1467,7 +1483,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 212193,
+   "stars": 212295,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1490,7 +1506,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 131603,
+   "stars": 131635,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1515,7 +1531,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55049,
+   "stars": 55084,
    "pushed": "2026-12-25",
    "archived": false
   },
@@ -1534,7 +1550,7 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7248,
+   "stars": 7252,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1585,8 +1601,8 @@
     "animate"
    ],
    "installed": true,
-   "stars": 68128,
-   "pushed": "2026-12-17",
+   "stars": 68236,
+   "pushed": "2026-12-25",
    "archived": false
   },
   {
@@ -1605,7 +1621,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3422,
+   "stars": 3423,
    "pushed": "2026-12-05",
    "archived": false
   },
@@ -1626,7 +1642,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3129,
+   "stars": 3134,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1665,7 +1681,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 527,
+   "stars": 531,
    "pushed": "2026-12-03",
    "archived": false
   },
@@ -1683,7 +1699,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1703,
+   "stars": 1707,
    "pushed": "2026-12-09",
    "archived": false
   },
@@ -1703,7 +1719,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 566,
+   "stars": 568,
    "pushed": "2026-11-24",
    "archived": false
   },
@@ -1726,7 +1742,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64709,
+   "stars": 64739,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1751,7 +1767,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16212,
+   "stars": 16217,
    "pushed": "2026-12-21",
    "archived": false,
    "release": {
@@ -1778,8 +1794,8 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41458,
-   "pushed": "2026-12-23",
+   "stars": 41470,
+   "pushed": "2026-12-26",
    "archived": false,
    "release": {
     "tag": "v0.0.88",
@@ -1834,7 +1850,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 212193,
+   "stars": 212295,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1857,7 +1873,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 66956,
+   "stars": 66969,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1884,7 +1900,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36362,
+   "stars": 36376,
    "pushed": "2026-12-11",
    "archived": false,
    "release": {
@@ -1910,7 +1926,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 357400,
+   "stars": 357620,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1935,7 +1951,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28797,
+   "stars": 28802,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1963,7 +1979,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 212193,
+   "stars": 212295,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1983,7 +1999,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 15552,
+   "stars": 15553,
    "pushed": "2026-12-16",
    "archived": false,
    "release": {
@@ -2012,7 +2028,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 212193,
+   "stars": 212295,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2035,7 +2051,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160433,
+   "stars": 160482,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2061,8 +2077,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 343645,
-   "pushed": "2026-12-24",
+   "stars": 343779,
+   "pushed": "2026-12-25",
    "archived": false,
    "release": {
     "tag": "v7.1.0",
@@ -2089,13 +2105,13 @@
     "claude-mem"
    ],
    "installed": false,
-   "stars": 124120,
-   "pushed": "2026-12-25",
+   "stars": 124166,
+   "pushed": "2026-12-26",
    "archived": false,
    "release": {
-    "tag": "v17.20.6",
+    "tag": "v17.20.8",
     "date": "2026-12-25",
-    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.6"
+    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.8"
    }
   },
   {
@@ -2116,7 +2132,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 128726,
+   "stars": 128783,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2143,7 +2159,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 164901,
+   "stars": 165010,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2166,7 +2182,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 328697,
+   "stars": 329083,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2233,7 +2249,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 4940,
+   "stars": 4942,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -2251,7 +2267,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2037,
+   "stars": 2038,
    "pushed": "2026-11-05",
    "archived": false
   }
@@ -2505,6 +2521,19 @@
    ]
   },
   {
+   "url": "https://chaseai.io/blog/mcp-2-0-biggest-upgrade-skills-tasks-elicitation",
+   "title": "MCP 2.0: The Biggest MCP Upgrade in Two Years",
+   "by": "Chase AI",
+   "date": "2026-11-25",
+   "what": "A look at four changes to MCP, the way Claude connects to outside tools and services.",
+   "points": [
+    "The author describes servers that ship their own skills, long jobs that run in the background while Claude keeps working, and servers that ask you to confirm before a risky action such as deleting a repo.",
+    "The fourth, sending a file to a server without loading it into the chat, had not shipped when the article was written.",
+    "In the author's demo with GitHub's server, deleting a repo required typing its name. Background jobs were not shown.",
+    "This is one person's demo with no measurements and no link to official notes, and not every server supports all four. Check the official docs before relying on it."
+   ]
+  },
+  {
    "url": "https://agentcraft.dev/en/blog/grill-me-skill-claude-code-test-2026-11/",
    "title": "Matt Pocock's grill-me Skill, Tested: More Questions, a Fuller Plan, and Two Gaps Both Missed",
    "by": "AgentCraft",
@@ -2553,6 +2582,19 @@
     "All five cost more, ran slower, or gave no clear gain.",
     "Ask Claude to list tools you have not used for three months, then remove them.",
     "It is one author's test, so repeat it on your own work."
+   ]
+  },
+  {
+   "url": "https://agentcraft.dev/en/blog/where-to-find-claude-skills/",
+   "title": "Where to Find Claude Skills: 5 Directories Compared by Size, Freshness and Install",
+   "by": "AgentCraft",
+   "date": "2026-11-14",
+   "what": "A comparison of five places to find Claude skills, and how you install from each.",
+   "points": [
+    "To install, the article shows \"npx skills add owner/repo\", or in Claude Code \"/plugin marketplace add\" followed by \"/plugin install\".",
+    "Before installing, check who owns the repo and when it last changed, read what SKILL.md tells the agent to do, and see whether any script sends data elsewhere.",
+    "The huge totals (over a million on skills.sh, over four million files on SkillsMP, which can include duplicates) are each site's own counts, so a bigger number does not mean better skills.",
+    "The site that wrote this runs one of the five directories, and some of its own dates and counts do not match each other."
    ]
   },
   {
