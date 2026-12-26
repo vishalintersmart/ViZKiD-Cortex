@@ -114,9 +114,9 @@
   "claude_latest": "2.1.353",
   "broken": [],
   "items": [
+   "rel:thedotmack/claude-mem:v17.20.9",
    "rel:pbakaus/impeccable:ext-v1.5.7",
    "rel:upstash/context7:ctx7@0.13.9",
-   "rel:thedotmack/claude-mem:v17.20.8",
    "vite:https://github.com/vitejs/vite/releases/tag/v8.4.6",
    "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
    "rel:safishamsi/graphify:v0.9.133",
