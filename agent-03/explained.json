@@ -1211,6 +1211,19 @@
    ]
   },
   {
+   "url": "https://chaseai.io/blog/mcp-2-0-biggest-upgrade-skills-tasks-elicitation",
+   "title": "MCP 2.0: The Biggest MCP Upgrade in Two Years",
+   "by": "Chase AI",
+   "date": "2026-11-25",
+   "what": "A look at four changes to MCP, the way Claude connects to outside tools and services.",
+   "points": [
+    "The author describes servers that ship their own skills, long jobs that run in the background while Claude keeps working, and servers that ask you to confirm before a risky action such as deleting a repo.",
+    "The fourth, sending a file to a server without loading it into the chat, had not shipped when the article was written.",
+    "In the author's demo with GitHub's server, deleting a repo required typing its name. Background jobs were not shown.",
+    "This is one person's demo with no measurements and no link to official notes, and not every server supports all four. Check the official docs before relying on it."
+   ]
+  },
+  {
    "url": "https://agentcraft.dev/en/blog/grill-me-skill-claude-code-test-2026-11/",
    "title": "Matt Pocock's grill-me Skill, Tested: More Questions, a Fuller Plan, and Two Gaps Both Missed",
    "by": "AgentCraft",
@@ -1259,6 +1272,19 @@
     "All five cost more, ran slower, or gave no clear gain.",
     "Ask Claude to list tools you have not used for three months, then remove them.",
     "It is one author's test, so repeat it on your own work."
+   ]
+  },
+  {
+   "url": "https://agentcraft.dev/en/blog/where-to-find-claude-skills/",
+   "title": "Where to Find Claude Skills: 5 Directories Compared by Size, Freshness and Install",
+   "by": "AgentCraft",
+   "date": "2026-11-14",
+   "what": "A comparison of five places to find Claude skills, and how you install from each.",
+   "points": [
+    "To install, the article shows \"npx skills add owner/repo\", or in Claude Code \"/plugin marketplace add\" followed by \"/plugin install\".",
+    "Before installing, check who owns the repo and when it last changed, read what SKILL.md tells the agent to do, and see whether any script sends data elsewhere.",
+    "The huge totals (over a million on skills.sh, over four million files on SkillsMP, which can include duplicates) are each site's own counts, so a bigger number does not mean better skills.",
+    "The site that wrote this runs one of the five directories, and some of its own dates and counts do not match each other."
    ]
   },
   {
