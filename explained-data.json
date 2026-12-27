@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T15:37+05:30",
+ "generated_at": "2026-12-27T23:29+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 56,
@@ -25,6 +25,23 @@
    "first_seen": "2026-12-27"
   },
   {
+   "id": "rel:safishamsi/graphify:v0.9.135",
+   "source": "rel:safishamsi/graphify",
+   "group": "Tools",
+   "label": "Graphify",
+   "title": "Graphify v0.9.135",
+   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.135",
+   "date": "2026-12-27",
+   "what": "Builds a map of your code so Claude can find things faster.",
+   "points": [
+    "namespace-qualified declarations — `fn std.Ordering.then` is a method on `Ordering`, `fn std.num.by_key` a free function, `pub enum std.Option` the type `Option`;",
+    "raw identifiers — `std.r#test.Asserts` is `std.test.Asserts`, and the escaped keyword is not read as an item;",
+    "the `needs`/`fails`/`provide` effect clauses between a function's return type and its body (whether `fails { E }` or bare `fails E`);"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-27"
+  },
+  {
    "id": "rel:OthmanAdi/planning-with-files:v3.36.2",
    "source": "rel:OthmanAdi/planning-with-files",
    "group": "Tools",
@@ -37,23 +54,6 @@
     "Raymond Manaloto (@sortakool) reported the original project policy inheritance issue. The new checks preserve that behavior."
    ],
    "relevant": false,
-   "first_seen": "2026-12-27"
-  },
-  {
-   "id": "rel:safishamsi/graphify:v0.9.134",
-   "source": "rel:safishamsi/graphify",
-   "group": "Tools",
-   "label": "Graphify",
-   "title": "Graphify v0.9.134",
-   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.134",
-   "date": "2026-12-26",
-   "what": "Builds a map of your code so Claude can find things faster.",
-   "points": [
-    "scala a member call binds by the receiver's declared type instead of by name alone, so `repo.save()` no longer records a self-call; an untyped or ambiguous receiver…",
-    "ruby a member call binds by the receiver's class rather than by name, and `self.class.m()` resolves to a singleton method; an untyped or ambiguous receiver emits no…",
-    "zig a dotted method call binds to its receiver's type instead of the first same-named method, so `Lexer.init()` and `std.heap.ArenaAllocator.init()` no longer bind to…"
-   ],
-   "relevant": true,
    "first_seen": "2026-12-27"
   },
   {
@@ -183,7 +183,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 291,
+   "stars": 293,
    "first_seen": "2026-12-18"
   },
   {
@@ -496,7 +496,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 97,
+   "stars": 98,
    "first_seen": "2026-12-09"
   },
   {
@@ -511,7 +511,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1159,
+   "stars": 1162,
    "first_seen": "2026-12-09"
   },
   {
@@ -627,7 +627,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 113,
+   "stars": 123,
    "first_seen": "2026-12-02"
   },
   {
@@ -676,7 +676,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 439,
+   "stars": 443,
    "first_seen": "2026-11-30"
   },
   {
@@ -1046,7 +1046,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160617,
+   "stars": 160660,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
@@ -1077,7 +1077,7 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 131435,
+   "stars": 131606,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
@@ -1106,7 +1106,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 73014,
+   "stars": 73111,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1129,7 +1129,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 134020,
+   "stars": 134157,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
@@ -1160,7 +1160,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 173462,
+   "stars": 173717,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
@@ -1211,7 +1211,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1208,
+   "stars": 1210,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1231,7 +1231,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2106,
+   "stars": 2108,
    "pushed": "2026-12-23",
    "archived": false
   },
@@ -1251,7 +1251,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 257,
+   "stars": 259,
    "pushed": "2026-09-26",
    "archived": false
   },
@@ -1296,7 +1296,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1541,
+   "stars": 1544,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1358,7 +1358,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 146980,
+   "stars": 147173,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1378,7 +1378,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 19063,
+   "stars": 19081,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1404,7 +1404,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2560,
+   "stars": 2559,
    "pushed": "2026-12-01",
    "archived": false
   },
@@ -1449,7 +1449,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 212650,
+   "stars": 212757,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1472,7 +1472,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 131728,
+   "stars": 131760,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
@@ -1497,7 +1497,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55150,
+   "stars": 55175,
    "pushed": "2026-12-26",
    "archived": false
   },
@@ -1516,7 +1516,7 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7267,
+   "stars": 7275,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1543,7 +1543,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2666,
+   "stars": 2668,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1567,8 +1567,8 @@
     "animate"
    ],
    "installed": true,
-   "stars": 68547,
-   "pushed": "2026-12-26",
+   "stars": 68657,
+   "pushed": "2026-12-27",
    "archived": false
   },
   {
@@ -1587,7 +1587,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3433,
+   "stars": 3435,
    "pushed": "2026-12-05",
    "archived": false
   },
@@ -1608,7 +1608,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3160,
+   "stars": 3164,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1665,7 +1665,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1714,
+   "stars": 1715,
    "pushed": "2026-12-09",
    "archived": false
   },
@@ -1685,7 +1685,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 570,
+   "stars": 572,
    "pushed": "2026-11-24",
    "archived": false
   },
@@ -1708,8 +1708,8 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64825,
-   "pushed": "2026-12-25",
+   "stars": 64847,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
     "tag": "chrome-devtools-mcp-v1.17.0",
@@ -1733,7 +1733,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16238,
+   "stars": 16243,
    "pushed": "2026-12-21",
    "archived": false,
    "release": {
@@ -1760,7 +1760,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41503,
+   "stars": 41527,
    "pushed": "2026-12-26",
    "archived": false,
    "release": {
@@ -1816,7 +1816,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 212650,
+   "stars": 212757,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1839,7 +1839,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67007,
+   "stars": 67020,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1866,7 +1866,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36411,
+   "stars": 36428,
    "pushed": "2026-12-11",
    "archived": false,
    "release": {
@@ -1892,8 +1892,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 358269,
-   "pushed": "2026-12-23",
+   "stars": 358482,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
     "tag": "v1.3.2",
@@ -1917,13 +1917,13 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28821,
+   "stars": 28823,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
-    "tag": "v3.36.2",
+    "tag": "v3.36.3",
     "date": "2026-12-27",
-    "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.36.2"
+    "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.36.3"
    }
   },
   {
@@ -1945,7 +1945,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 212650,
+   "stars": 212757,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1965,7 +1965,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 15560,
+   "stars": 15564,
    "pushed": "2026-12-16",
    "archived": false,
    "release": {
@@ -1994,7 +1994,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 212650,
+   "stars": 212757,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2017,7 +2017,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160617,
+   "stars": 160660,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
@@ -2043,7 +2043,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 344269,
+   "stars": 344442,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2071,7 +2071,7 @@
     "claude-mem"
    ],
    "installed": false,
-   "stars": 124276,
+   "stars": 124306,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
@@ -2098,7 +2098,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 128965,
+   "stars": 129029,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2125,13 +2125,13 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 165392,
-   "pushed": "2026-12-26",
+   "stars": 165514,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
-    "tag": "v0.9.134",
-    "date": "2026-12-26",
-    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.134"
+    "tag": "v0.9.135",
+    "date": "2026-12-27",
+    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.135"
    }
   },
   {
@@ -2148,7 +2148,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 329992,
+   "stars": 330274,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2197,7 +2197,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1486,
+   "stars": 1487,
    "pushed": "2026-12-07",
    "archived": false
   },

@@ -115,8 +115,8 @@
   "broken": [],
   "items": [
    "rel:thedotmack/claude-mem:v17.21.0",
+   "rel:safishamsi/graphify:v0.9.135",
    "rel:OthmanAdi/planning-with-files:v3.36.2",
-   "rel:safishamsi/graphify:v0.9.134",
    "rel:pbakaus/impeccable:loop-v0.3.3",
    "rel:upstash/context7:ctx7@0.13.9",
    "vite:https://github.com/vitejs/vite/releases/tag/v8.4.6",
