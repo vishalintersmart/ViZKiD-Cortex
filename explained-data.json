@@ -1,45 +1,77 @@
 {
- "generated_at": "2026-12-26T23:07+05:30",
+ "generated_at": "2026-12-27T15:37+05:30",
  "reviewed": "2026-12-24",
  "counts": {
-  "updates": 58,
-  "new_today": 3,
+  "updates": 56,
+  "new_today": 4,
   "tools": 51
  },
  "updates": [
   {
-   "id": "rel:thedotmack/claude-mem:v17.20.9",
+   "id": "rel:thedotmack/claude-mem:v17.21.0",
    "source": "rel:thedotmack/claude-mem",
    "group": "Tools",
    "label": "Claude Mem",
-   "title": "Claude Mem v17.20.9",
-   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.9",
-   "date": "2026-12-26",
+   "title": "Claude Mem v17.21.0",
+   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.21.0",
+   "date": "2026-12-27",
    "what": "Saves notes from each session and brings them back later.",
    "points": [
-    "Checking whether a project has any memory uses the index again. Once the database had planner statistics, that check read whole tables. (#8155 by @0xArx)",
-    "A new session goes ahead of background refreshes. It no longer waits behind several cached blocks being rebuilt. (#8164 by @xinxuxin)",
-    "Old commits no longer pile up in the cache. Every commit, and in repositories with more than 2,000 refs every minute, left another cached block, and each save rebuilt…"
+    "In Claude Code it runs inside the plugin, with nothing between Claude Code and its provider. Set `CLAUDE_MEM_ENDLESS_MODE_ENABLED` to `true` in…",
+    "In Codex and other agents it runs in the new Wire Gateway: `claude-mem wire connect codex`, then `claude-mem wire routes endless on`. It understands Codex's code mode,…",
+    "Your words and the model's words stay. Only tool calls and their results fold, and only once an observation exists."
    ],
    "relevant": false,
-   "first_seen": "2026-12-26"
+   "first_seen": "2026-12-27"
   },
   {
-   "id": "rel:pbakaus/impeccable:ext-v1.5.7",
+   "id": "rel:OthmanAdi/planning-with-files:v3.36.2",
+   "source": "rel:OthmanAdi/planning-with-files",
+   "group": "Tools",
+   "label": "Planning with Files",
+   "title": "Planning with Files v3.36.2",
+   "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.36.2",
+   "date": "2026-12-27",
+   "what": "Writes the plan and progress to files, so work survives a cleared or crashed session.",
+   "points": [
+    "Raymond Manaloto (@sortakool) reported the original project policy inheritance issue. The new checks preserve that behavior."
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-27"
+  },
+  {
+   "id": "rel:safishamsi/graphify:v0.9.134",
+   "source": "rel:safishamsi/graphify",
+   "group": "Tools",
+   "label": "Graphify",
+   "title": "Graphify v0.9.134",
+   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.134",
+   "date": "2026-12-26",
+   "what": "Builds a map of your code so Claude can find things faster.",
+   "points": [
+    "scala a member call binds by the receiver's declared type instead of by name alone, so `repo.save()` no longer records a self-call; an untyped or ambiguous receiver…",
+    "ruby a member call binds by the receiver's class rather than by name, and `self.class.m()` resolves to a singleton method; an untyped or ambiguous receiver emits no…",
+    "zig a dotted method call binds to its receiver's type instead of the first same-named method, so `Lexer.init()` and `std.heap.ArenaAllocator.init()` no longer bind to…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-27"
+  },
+  {
+   "id": "rel:pbakaus/impeccable:loop-v0.3.3",
    "source": "rel:pbakaus/impeccable",
    "group": "Tools",
    "label": "Impeccable",
-   "title": "Impeccable ext-v1.5.7",
-   "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.7",
+   "title": "Impeccable loop-v0.3.3",
+   "url": "https://github.com/pbakaus/impeccable/releases/tag/loop-v0.3.3",
    "date": "2026-12-26",
    "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
    "points": [
-    "Confirmations fit narrow pages. When a Journey asks before submitting, paying or deleting on a narrow window, the on-page pill now points you to answer in the side…",
-    "Plainer error messages. Connection drops and other extension errors now explain what happened in plain words and what to try next.",
-    "Journeys ask before leaving the site. Journeys running in their own tab now ask before navigating to another site, clean up their tab reliably when a run ends, and…"
+    "Design rounds wake your agent again. In Antigravity, picking a look on a design round card now wakes the chat that asked, as other cards do. Before, the pick waited in…",
+    "A busy Mac no longer drops a wake. If Loop is slow to answer as a turn ends, your agent now waits a moment longer for it instead of missing your answer.",
+    "The Codex app lets go of your typing sooner. In the Codex desktop app, an answer within 5 minutes still wakes Codex at once. After that, Loop lets the turn end, so…"
    ],
    "relevant": true,
-   "first_seen": "2026-12-26"
+   "first_seen": "2026-12-27"
   },
   {
    "id": "rel:upstash/context7:ctx7@0.13.9",
@@ -90,23 +122,6 @@
    "first_seen": "2026-12-24"
   },
   {
-   "id": "rel:safishamsi/graphify:v0.9.133",
-   "source": "rel:safishamsi/graphify",
-   "group": "Tools",
-   "label": "Graphify",
-   "title": "Graphify v0.9.133",
-   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.133",
-   "date": "2026-12-23",
-   "what": "Builds a map of your code so Claude can find things faster.",
-   "points": [
-    "Method calls resolve on struct-literal receivers and chained factory receivers. Thanks @Gaurav-meena95.",
-    "Same-file object calls resolve through their declared owner; chained calls no longer bind to unrelated anonymous objects; a parameter that shadows a…",
-    "Qualified constructor calls resolve through the declaring type (#6254, thanks @xiongjianxu); method calls on package-qualified enum constants resolve (#6187, thanks…"
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-24"
-  },
-  {
    "id": "art:https://chaseai.io/blog/build-3d-websites-claude-3d-builds",
    "source": "chaseai",
    "group": "Guides",
@@ -123,23 +138,6 @@
    "relevant": false,
    "reviewed": true,
    "first_seen": "2026-12-24"
-  },
-  {
-   "id": "rel:OthmanAdi/planning-with-files:v3.35.0",
-   "source": "rel:OthmanAdi/planning-with-files",
-   "group": "Tools",
-   "label": "Planning with Files",
-   "title": "Planning with Files v3.35.0",
-   "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.35.0",
-   "date": "2026-12-21",
-   "what": "Writes the plan and progress to files, so work survives a cleared or crashed session.",
-   "points": [
-    "Create a named plan from a child repository with `--plan-root` in sh or `-PlanRoot` in PowerShell. The plan, active pointer and gated attestation stay in the selected…",
-    "Set `PWF_SKIP_SLASH=1` to skip Claude Code’s plan injection on slash commands. Other prompts and lifecycle hooks keep their usual behavior.",
-    "A second space or a tab after `###` could hide an unfinished phase and make a plan look complete. The checkers and plugin readers now count it. The status helpers also…"
-   ],
-   "relevant": false,
-   "first_seen": "2026-12-21"
   },
   {
    "id": "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
@@ -185,7 +183,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 289,
+   "stars": 291,
    "first_seen": "2026-12-18"
   },
   {
@@ -285,21 +283,6 @@
     "fix(mcp): preserve isolated context during crash recovery — after a tab crashes, its replacement stays in the same named isolated context rather…",
     "fix(mcp): separate HTTP client output directories — HTTP and SSE sessions save automatically generated snapshots, screenshots and session logs in…",
     "fix(mcp): resolve dangling symlinks before checking file access — tools saving files, such as browser_evaluate with filename , reject dangling…"
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "id": "emil-skills:https://github.com/emilkowalski/skills/commit/0ed19ee18646d65b66dc69314c17a3cc40606b2d",
-   "source": "emil-skills",
-   "group": "Tools",
-   "label": "emilkowalski/skills",
-   "title": "Add /ui-research skill",
-   "url": "https://github.com/emilkowalski/skills/commit/0ed19ee18646d65b66dc69314c17a3cc40606b2d",
-   "date": "2026-12-17",
-   "what": "Emil Kowalski's skills for animation and interface polish.",
-   "points": [
-    "Researches how the best products solve a UI problem before you build it: 4 to 6 references used directly, every finding sourced, one recommendation, or a handoff prompt for another agent. Co-Authored-By: Claude Opus 5.5…"
    ],
    "relevant": true,
    "first_seen": "2026-12-17"
@@ -483,7 +466,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 113,
+   "stars": 115,
    "first_seen": "2026-12-10"
   },
   {
@@ -513,7 +496,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 96,
+   "stars": 97,
    "first_seen": "2026-12-09"
   },
   {
@@ -528,7 +511,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1151,
+   "stars": 1159,
    "first_seen": "2026-12-09"
   },
   {
@@ -644,7 +627,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 96,
+   "stars": 113,
    "first_seen": "2026-12-02"
   },
   {
@@ -693,7 +676,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 434,
+   "stars": 439,
    "first_seen": "2026-11-30"
   },
   {
@@ -963,23 +946,6 @@
    "relevant": false,
    "reviewed": true,
    "first_seen": "2026-11-14"
-  },
-  {
-   "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
-   "source": "chrome-devtools-mcp",
-   "group": "Tools",
-   "label": "Chrome DevTools MCP releases",
-   "title": "Chrome DevTools MCP v1.13.0",
-   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0",
-   "date": "2026-11-11",
-   "what": "Lets Claude use Chrome's developer tools on your page.",
-   "points": [
-    "add logpoints built on the DevTools BreakpointManager",
-    "add page-scoped network mocks",
-    "support upstream network mock responses"
-   ],
-   "relevant": true,
-   "first_seen": "2026-11-11"
   }
  ],
  "starter": [
@@ -1080,8 +1046,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160539,
-   "pushed": "2026-12-25",
+   "stars": 160617,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -1111,13 +1077,13 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 131183,
-   "pushed": "2026-12-26",
+   "stars": 131435,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
-    "tag": "ext-v1.5.7",
+    "tag": "loop-v0.3.3",
     "date": "2026-12-26",
-    "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.7"
+    "url": "https://github.com/pbakaus/impeccable/releases/tag/loop-v0.3.3"
    }
   },
   {
@@ -1140,7 +1106,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 72887,
+   "stars": 73014,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1163,8 +1129,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 133820,
-   "pushed": "2026-12-26",
+   "stars": 134020,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
     "tag": "v2.6.0",
@@ -1194,8 +1160,8 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 172687,
-   "pushed": "2026-12-26",
+   "stars": 173462,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
     "tag": "v2.15.0",
@@ -1219,7 +1185,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1119,
+   "stars": 1120,
    "pushed": "2026-12-18",
    "archived": false,
    "release": {
@@ -1245,7 +1211,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1206,
+   "stars": 1208,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1265,7 +1231,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2101,
+   "stars": 2106,
    "pushed": "2026-12-23",
    "archived": false
   },
@@ -1285,7 +1251,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 256,
+   "stars": 257,
    "pushed": "2026-09-26",
    "archived": false
   },
@@ -1306,7 +1272,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 289,
+   "stars": 290,
    "pushed": "2025-11-29",
    "archived": false
   },
@@ -1330,7 +1296,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1537,
+   "stars": 1541,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1392,7 +1358,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 146676,
+   "stars": 146980,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1412,7 +1378,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 19045,
+   "stars": 19063,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1459,7 +1425,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 408,
+   "stars": 410,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1483,7 +1449,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 212465,
+   "stars": 212650,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1506,8 +1472,8 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 131679,
-   "pushed": "2026-12-26",
+   "stars": 131728,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
     "tag": "shadcn@4.24.1",
@@ -1531,7 +1497,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55117,
+   "stars": 55150,
    "pushed": "2026-12-26",
    "archived": false
   },
@@ -1550,7 +1516,7 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7262,
+   "stars": 7267,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1577,7 +1543,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2665,
+   "stars": 2666,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1601,8 +1567,8 @@
     "animate"
    ],
    "installed": true,
-   "stars": 68370,
-   "pushed": "2026-12-25",
+   "stars": 68547,
+   "pushed": "2026-12-26",
    "archived": false
   },
   {
@@ -1621,7 +1587,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3426,
+   "stars": 3433,
    "pushed": "2026-12-05",
    "archived": false
   },
@@ -1642,7 +1608,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3146,
+   "stars": 3160,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1681,7 +1647,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 535,
+   "stars": 537,
    "pushed": "2026-12-03",
    "archived": false
   },
@@ -1699,7 +1665,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1710,
+   "stars": 1714,
    "pushed": "2026-12-09",
    "archived": false
   },
@@ -1719,7 +1685,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 568,
+   "stars": 570,
    "pushed": "2026-11-24",
    "archived": false
   },
@@ -1742,7 +1708,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64784,
+   "stars": 64825,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1767,7 +1733,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16227,
+   "stars": 16238,
    "pushed": "2026-12-21",
    "archived": false,
    "release": {
@@ -1794,7 +1760,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41487,
+   "stars": 41503,
    "pushed": "2026-12-26",
    "archived": false,
    "release": {
@@ -1820,7 +1786,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3383,
+   "stars": 3384,
    "pushed": "2026-12-01",
    "archived": false,
    "release": {
@@ -1850,7 +1816,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 212465,
+   "stars": 212650,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1873,7 +1839,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 66984,
+   "stars": 67007,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -1900,7 +1866,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36391,
+   "stars": 36411,
    "pushed": "2026-12-11",
    "archived": false,
    "release": {
@@ -1926,7 +1892,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 357937,
+   "stars": 358269,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -1951,13 +1917,13 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28814,
-   "pushed": "2026-12-23",
+   "stars": 28821,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
-    "tag": "v3.35.0",
-    "date": "2026-12-21",
-    "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.35.0"
+    "tag": "v3.36.2",
+    "date": "2026-12-27",
+    "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.36.2"
    }
   },
   {
@@ -1979,7 +1945,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 212465,
+   "stars": 212650,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1999,7 +1965,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 15556,
+   "stars": 15560,
    "pushed": "2026-12-16",
    "archived": false,
    "release": {
@@ -2028,7 +1994,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 212465,
+   "stars": 212650,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2051,8 +2017,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160539,
-   "pushed": "2026-12-25",
+   "stars": 160617,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -2077,7 +2043,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 344033,
+   "stars": 344269,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2105,13 +2071,13 @@
     "claude-mem"
    ],
    "installed": false,
-   "stars": 124219,
-   "pushed": "2026-12-26",
+   "stars": 124276,
+   "pushed": "2026-12-27",
    "archived": false,
    "release": {
-    "tag": "v17.20.9",
-    "date": "2026-12-26",
-    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.9"
+    "tag": "v17.21.0",
+    "date": "2026-12-27",
+    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.21.0"
    }
   },
   {
@@ -2132,7 +2098,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 128853,
+   "stars": 128965,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2159,13 +2125,13 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 165178,
-   "pushed": "2026-12-23",
+   "stars": 165392,
+   "pushed": "2026-12-26",
    "archived": false,
    "release": {
-    "tag": "v0.9.133",
-    "date": "2026-12-23",
-    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.133"
+    "tag": "v0.9.134",
+    "date": "2026-12-26",
+    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.134"
    }
   },
   {
@@ -2182,7 +2148,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 329528,
+   "stars": 329992,
    "pushed": "2026-12-23",
    "archived": false,
    "release": {
@@ -2208,7 +2174,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 135,
+   "stars": 136,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2249,7 +2215,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 4944,
+   "stars": 4947,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -2693,7 +2659,7 @@
    "id": "emil-skills",
    "label": "emilkowalski/skills",
    "status": "ok",
-   "count": 8,
+   "count": 11,
    "url": "https://github.com/emilkowalski/skills/commits/main.atom"
   },
   {
