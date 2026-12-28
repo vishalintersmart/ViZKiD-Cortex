@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "cur": {
   "skills": [
    "adaptive-communication",
@@ -114,9 +114,9 @@
   "claude_latest": "2.1.353",
   "broken": [],
   "items": [
-   "rel:thedotmack/claude-mem:v17.21.0",
-   "rel:safishamsi/graphify:v0.9.135",
-   "rel:OthmanAdi/planning-with-files:v3.36.2",
+   "rel:thedotmack/claude-mem:v18.0.1",
+   "rel:safishamsi/graphify:v0.9.137",
+   "rel:OthmanAdi/planning-with-files:v3.37.0",
    "rel:pbakaus/impeccable:loop-v0.3.3",
    "rel:upstash/context7:ctx7@0.13.9",
    "vite:https://github.com/vitejs/vite/releases/tag/v8.4.6",
@@ -287,14 +287,14 @@
   "claude_latest": "2.1.353",
   "broken": [],
   "items": [
-   "rel:thedotmack/claude-mem:v17.20.9",
-   "rel:pbakaus/impeccable:ext-v1.5.7",
+   "rel:thedotmack/claude-mem:v17.21.0",
+   "rel:safishamsi/graphify:v0.9.135",
+   "rel:OthmanAdi/planning-with-files:v3.36.2",
+   "rel:pbakaus/impeccable:loop-v0.3.3",
    "rel:upstash/context7:ctx7@0.13.9",
    "vite:https://github.com/vitejs/vite/releases/tag/v8.4.6",
    "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
-   "rel:safishamsi/graphify:v0.9.133",
    "art:https://chaseai.io/blog/build-3d-websites-claude-3d-builds",
-   "rel:OthmanAdi/planning-with-files:v3.35.0",
    "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
    "webkit:https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/",
    "new:JLSteenwyk/iris",
@@ -304,7 +304,6 @@
    "rel:microsoft/playwright-cli:v0.1.27",
    "rel:Leonxlnx/taste-skill:v2.6.0",
    "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.88",
-   "emil-skills:https://github.com/emilkowalski/skills/commit/0ed19ee18646d65b66dc69314c17a3cc40606b2d",
    "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
    "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
    "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
@@ -343,8 +342,7 @@
    "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.86",
    "nextjs-blog:https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
    "chrome-blog:https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
-   "art:https://agentcraft.dev/en/blog/where-to-find-claude-skills/",
-   "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.13.0"
+   "art:https://agentcraft.dev/en/blog/where-to-find-claude-skills/"
   ],
   "news": "explained"
  }
