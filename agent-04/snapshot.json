@@ -1,5 +1,5 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "cur": {
   "skills": [
    "adaptive-communication",
@@ -114,11 +114,12 @@
   "claude_latest": "2.1.353",
   "broken": [],
   "items": [
+   "rel:pbakaus/impeccable:ext-v1.5.8",
+   "rel:OthmanAdi/planning-with-files:v3.37.1",
    "rel:thedotmack/claude-mem:v18.0.1",
    "rel:safishamsi/graphify:v0.9.137",
-   "rel:OthmanAdi/planning-with-files:v3.37.0",
-   "rel:pbakaus/impeccable:loop-v0.3.3",
    "rel:upstash/context7:ctx7@0.13.9",
+   "new:Aaaaq-as/quota-warmup",
    "vite:https://github.com/vitejs/vite/releases/tag/v8.4.6",
    "claude-code:https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
    "art:https://chaseai.io/blog/build-3d-websites-claude-3d-builds",
@@ -287,9 +288,9 @@
   "claude_latest": "2.1.353",
   "broken": [],
   "items": [
-   "rel:thedotmack/claude-mem:v17.21.0",
-   "rel:safishamsi/graphify:v0.9.135",
-   "rel:OthmanAdi/planning-with-files:v3.36.2",
+   "rel:thedotmack/claude-mem:v18.0.1",
+   "rel:safishamsi/graphify:v0.9.137",
+   "rel:OthmanAdi/planning-with-files:v3.37.0",
    "rel:pbakaus/impeccable:loop-v0.3.3",
    "rel:upstash/context7:ctx7@0.13.9",
    "vite:https://github.com/vitejs/vite/releases/tag/v8.4.6",

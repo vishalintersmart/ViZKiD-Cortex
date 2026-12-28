@@ -1,12 +1,46 @@
 {
- "generated_at": "2026-12-28T16:45+05:30",
+ "generated_at": "2026-12-29T03:50+05:30",
  "reviewed": "2026-12-24",
  "counts": {
-  "updates": 56,
-  "new_today": 3,
+  "updates": 57,
+  "new_today": 2,
   "tools": 51
  },
  "updates": [
+  {
+   "id": "rel:pbakaus/impeccable:ext-v1.5.8",
+   "source": "rel:pbakaus/impeccable",
+   "group": "Tools",
+   "label": "Impeccable",
+   "title": "Impeccable ext-v1.5.8",
+   "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.8",
+   "date": "2026-12-28",
+   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
+   "points": [
+    "Questions stay on a phone screen. When a phone-size Journey asks before deleting, paying or sending, a long question now wraps, with No, Yes and Stop in reach.",
+    "Clear where to answer. If a question is still too long for the page and the side panel is closed, the on-page pill tells you to click the Impeccable icon.",
+    "Long button labels show in the question. When a Journey asks about a button with a long label, the question shows its words instead of saying the page doesn’t name it."
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-29"
+  },
+  {
+   "id": "rel:OthmanAdi/planning-with-files:v3.37.1",
+   "source": "rel:OthmanAdi/planning-with-files",
+   "group": "Tools",
+   "label": "Planning with Files",
+   "title": "Planning with Files v3.37.1",
+   "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.1",
+   "date": "2026-12-28",
+   "what": "Writes the plan and progress to files, so work survives a cleared or crashed session.",
+   "points": [
+    "You can now update `Phase 1b` in sh and PowerShell without renumbering later phases. The plan list counts it separately from `1`, `1B` and `10`. A plan with a finished…",
+    "The shell list now counts the first phase when a UTF-8 byte order mark precedes its heading.",
+    "In the OpenCode and DeepSeek Harness source builds, a name like `修复文档` or `مراجعة` now gets a separate folder under `.planning/`. Previously, removing every character…"
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-29"
+  },
   {
    "id": "rel:thedotmack/claude-mem:v18.0.1",
    "source": "rel:thedotmack/claude-mem",
@@ -42,40 +76,6 @@
    "first_seen": "2026-12-28"
   },
   {
-   "id": "rel:OthmanAdi/planning-with-files:v3.37.0",
-   "source": "rel:OthmanAdi/planning-with-files",
-   "group": "Tools",
-   "label": "Planning with Files",
-   "title": "Planning with Files v3.37.0",
-   "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.0",
-   "date": "2026-12-27",
-   "what": "Writes the plan and progress to files, so work survives a cleared or crashed session.",
-   "points": [
-    "When you ask for specific details in a later reply, the main English skill, the Codex plugin and Pi now tell the agent to draft them under `## Final reply` in the…",
-    "The guide asks agents to test each reported defect separately through the public API and preserve the limits and exceptions in the request.",
-    "Pi now keeps the last 20 lines of `progress.md` whether the file ends with LF, CRLF or no newline. A trailing newline used to push the oldest of those lines out of the…"
-   ],
-   "relevant": false,
-   "first_seen": "2026-12-28"
-  },
-  {
-   "id": "rel:pbakaus/impeccable:loop-v0.3.3",
-   "source": "rel:pbakaus/impeccable",
-   "group": "Tools",
-   "label": "Impeccable",
-   "title": "Impeccable loop-v0.3.3",
-   "url": "https://github.com/pbakaus/impeccable/releases/tag/loop-v0.3.3",
-   "date": "2026-12-26",
-   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
-   "points": [
-    "Design rounds wake your agent again. In Antigravity, picking a look on a design round card now wakes the chat that asked, as other cards do. Before, the pick waited in…",
-    "A busy Mac no longer drops a wake. If Loop is slow to answer as a turn ends, your agent now waits a moment longer for it instead of missing your answer.",
-    "The Codex app lets go of your typing sooner. In the Codex desktop app, an answer within 5 minutes still wakes Codex at once. After that, Loop lets the turn end, so…"
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-27"
-  },
-  {
    "id": "rel:upstash/context7:ctx7@0.13.9",
    "source": "rel:upstash/context7",
    "group": "Tools",
@@ -90,6 +90,21 @@
    ],
    "relevant": true,
    "first_seen": "2026-12-26"
+  },
+  {
+   "id": "new:Aaaaq-as/quota-warmup",
+   "source": "discover",
+   "group": "New tools",
+   "label": "Aaaaq-as/quota-warmup",
+   "title": "quota-warmup",
+   "url": "https://github.com/Aaaaq-as/quota-warmup",
+   "date": "2026-12-25",
+   "what": "Schedule minimal-token pre-warming pings to start 5-hour AI quota windows early (Antigravity, Claude Code, Codex) with a zero-build local Web UI.",
+   "points": [],
+   "relevant": false,
+   "reviewed": false,
+   "stars": 91,
+   "first_seen": "2026-12-25"
   },
   {
    "id": "vite:https://github.com/vitejs/vite/releases/tag/v8.4.6",
@@ -185,7 +200,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 299,
+   "stars": 302,
    "first_seen": "2026-12-18"
   },
   {
@@ -468,7 +483,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 115,
+   "stars": 119,
    "first_seen": "2026-12-10"
   },
   {
@@ -513,7 +528,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1172,
+   "stars": 1178,
    "first_seen": "2026-12-09"
   },
   {
@@ -629,7 +644,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 131,
+   "stars": 137,
    "first_seen": "2026-12-02"
   },
   {
@@ -678,7 +693,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 448,
+   "stars": 451,
    "first_seen": "2026-11-30"
   },
   {
@@ -1048,7 +1063,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160761,
+   "stars": 160814,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1079,13 +1094,13 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 131944,
+   "stars": 132171,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
-    "tag": "loop-v0.3.3",
-    "date": "2026-12-26",
-    "url": "https://github.com/pbakaus/impeccable/releases/tag/loop-v0.3.3"
+    "tag": "ext-v1.5.8",
+    "date": "2026-12-28",
+    "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.8"
    }
   },
   {
@@ -1108,7 +1123,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 73313,
+   "stars": 73417,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1131,7 +1146,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 134410,
+   "stars": 134586,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1162,7 +1177,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 174242,
+   "stars": 174722,
    "pushed": "2026-12-27",
    "archived": false,
    "release": {
@@ -1187,8 +1202,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1120,
-   "pushed": "2026-12-18",
+   "stars": 1121,
+   "pushed": "2026-12-28",
    "archived": false,
    "release": {
     "tag": "v5.0.0",
@@ -1213,7 +1228,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1215,
+   "stars": 1218,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1233,7 +1248,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2109,
+   "stars": 2120,
    "pushed": "2026-12-23",
    "archived": false
   },
@@ -1298,7 +1313,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1549,
+   "stars": 1554,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1341,7 +1356,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3934,
+   "stars": 3932,
    "pushed": "2026-10-09",
    "archived": false
   },
@@ -1360,7 +1375,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 147534,
+   "stars": 147895,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1380,7 +1395,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 19109,
+   "stars": 19121,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1427,7 +1442,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 414,
+   "stars": 418,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1451,7 +1466,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 212957,
+   "stars": 213135,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1474,7 +1489,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 131831,
+   "stars": 131867,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1499,7 +1514,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55238,
+   "stars": 55279,
    "pushed": "2026-12-26",
    "archived": false
   },
@@ -1518,7 +1533,7 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7292,
+   "stars": 7305,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1545,7 +1560,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2674,
+   "stars": 2678,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1569,7 +1584,7 @@
     "animate"
    ],
    "installed": true,
-   "stars": 68870,
+   "stars": 68982,
    "pushed": "2026-12-28",
    "archived": false
   },
@@ -1589,7 +1604,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3442,
+   "stars": 3446,
    "pushed": "2026-12-05",
    "archived": false
   },
@@ -1610,7 +1625,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3175,
+   "stars": 3182,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1628,7 +1643,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1326,
+   "stars": 1327,
    "pushed": "2026-04-10",
    "archived": false
   },
@@ -1649,7 +1664,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 538,
+   "stars": 541,
    "pushed": "2026-12-03",
    "archived": false
   },
@@ -1667,7 +1682,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1719,
+   "stars": 1720,
    "pushed": "2026-12-09",
    "archived": false
   },
@@ -1687,7 +1702,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 574,
+   "stars": 578,
    "pushed": "2026-11-24",
    "archived": false
   },
@@ -1710,7 +1725,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64888,
+   "stars": 64913,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1735,7 +1750,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16251,
+   "stars": 16259,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1762,7 +1777,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41579,
+   "stars": 41607,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1818,7 +1833,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 212957,
+   "stars": 213135,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1841,7 +1856,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67056,
+   "stars": 67080,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1868,8 +1883,8 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36463,
-   "pushed": "2026-12-11",
+   "stars": 36483,
+   "pushed": "2026-12-28",
    "archived": false,
    "release": {
     "tag": "agent-skills-18e8440f8e9eebe072fe1617bf19af957e942a97",
@@ -1894,8 +1909,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 358957,
-   "pushed": "2026-12-27",
+   "stars": 359371,
+   "pushed": "2026-12-28",
    "archived": false,
    "release": {
     "tag": "v1.3.2",
@@ -1919,13 +1934,13 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28843,
-   "pushed": "2026-12-27",
+   "stars": 28854,
+   "pushed": "2026-12-28",
    "archived": false,
    "release": {
-    "tag": "v3.37.0",
-    "date": "2026-12-27",
-    "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.0"
+    "tag": "v3.37.1",
+    "date": "2026-12-28",
+    "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.1"
    }
   },
   {
@@ -1947,7 +1962,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 212957,
+   "stars": 213135,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1967,7 +1982,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 15572,
+   "stars": 15575,
    "pushed": "2026-12-16",
    "archived": false,
    "release": {
@@ -1996,7 +2011,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 212957,
+   "stars": 213135,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2019,7 +2034,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160761,
+   "stars": 160814,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -2045,7 +2060,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 344764,
+   "stars": 345037,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2073,7 +2088,7 @@
     "claude-mem"
    ],
    "installed": false,
-   "stars": 124387,
+   "stars": 124441,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -2100,8 +2115,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 129133,
-   "pushed": "2026-12-23",
+   "stars": 129223,
+   "pushed": "2026-12-28",
    "archived": false,
    "release": {
     "tag": "v5.1.0",
@@ -2127,7 +2142,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 165748,
+   "stars": 165986,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -2150,7 +2165,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 330692,
+   "stars": 331004,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -2176,7 +2191,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 136,
+   "stars": 137,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2199,7 +2214,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1491,
+   "stars": 1493,
    "pushed": "2026-12-07",
    "archived": false
   },
@@ -2217,7 +2232,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 4952,
+   "stars": 4955,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -2235,7 +2250,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2039,
+   "stars": 2040,
    "pushed": "2026-11-05",
    "archived": false
   }
@@ -2774,7 +2789,7 @@
    "label": "New projects on GitHub",
    "url": "https://github.com/search?q=claude+skill+frontend&type=repositories",
    "status": "ok",
-   "count": 7
+   "count": 8
   }
  ]
 }
