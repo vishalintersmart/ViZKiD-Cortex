@@ -1,12 +1,46 @@
 {
- "generated_at": "2026-12-29T03:50+05:30",
+ "generated_at": "2026-12-29T16:18+05:30",
  "reviewed": "2026-12-24",
  "counts": {
-  "updates": 57,
-  "new_today": 2,
+  "updates": 56,
+  "new_today": 4,
   "tools": 51
  },
  "updates": [
+  {
+   "id": "rel:upstash/context7:@upstash/context7-mcp@4.9.21",
+   "source": "rel:upstash/context7",
+   "group": "Tools",
+   "label": "Context7",
+   "title": "Context7 @upstash/context7-mcp@4.9.21",
+   "url": "https://github.com/upstash/context7/releases/tag/%40upstash/context7-mcp%404.9.21",
+   "date": "2026-12-29",
+   "what": "Fetches the current documentation for the library version you use.",
+   "points": [
+    "0140d29: Add `query` to `get-upgrade-guide`: the tool returns only the changes that match it, or a short overview of the whole upgrade, instead of long pages.",
+    "0787f1a: The hosted instructions A/B test leaves out callers with experimental tools: they keep the instructions of those tools.",
+    "b7915d6: The hosted server can give an experimental tool to a percentage of the callers who did not turn on any. Each tool's percentage starts at 0."
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-29"
+  },
+  {
+   "id": "rel:thedotmack/claude-mem:v18.1.0",
+   "source": "rel:thedotmack/claude-mem",
+   "group": "Tools",
+   "label": "Claude Mem",
+   "title": "Claude Mem v18.1.0",
+   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.1.0",
+   "date": "2026-12-29",
+   "what": "Saves notes from each session and brings them back later.",
+   "points": [
+    "Share stories on `my-space.ai` cleaned up or as they are, and turn a story into a short film drawn by your own Claude. (#8363, #8377)",
+    "Better Personal AI defaults: Plays the public YouTube upload of the film, reads \"family excluded\" as a no, classifies 24-hour times and time ranges cleanly, and adds…",
+    "Layer 3 re-observation: Real memory misses now re-observe automatically through your configured observer with no daily cap or wait, and file under the missed turn by…"
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-29"
+  },
   {
    "id": "rel:pbakaus/impeccable:ext-v1.5.8",
    "source": "rel:pbakaus/impeccable",
@@ -42,23 +76,6 @@
    "first_seen": "2026-12-29"
   },
   {
-   "id": "rel:thedotmack/claude-mem:v18.0.1",
-   "source": "rel:thedotmack/claude-mem",
-   "group": "Tools",
-   "label": "Claude Mem",
-   "title": "Claude Mem v18.0.1",
-   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.0.1",
-   "date": "2026-12-28",
-   "what": "Saves notes from each session and brings them back later.",
-   "points": [
-    "The next prompt in Claude Code now replaces that worker, and saving resumes. This happens at most once per outage, and only when macOS confirms the connection is gone.…",
-    "The notice gives the right steps. In this case `npx claude-mem restart` doesn't help, because the old worker starts the new one. The notice now says to run `npx…",
-    "In Codex, the worker is replaced when a file is read, not on the prompt."
-   ],
-   "relevant": false,
-   "first_seen": "2026-12-28"
-  },
-  {
    "id": "rel:safishamsi/graphify:v0.9.137",
    "source": "rel:safishamsi/graphify",
    "group": "Tools",
@@ -74,22 +91,6 @@
    ],
    "relevant": true,
    "first_seen": "2026-12-28"
-  },
-  {
-   "id": "rel:upstash/context7:ctx7@0.13.9",
-   "source": "rel:upstash/context7",
-   "group": "Tools",
-   "label": "Context7",
-   "title": "Context7 ctx7@0.13.9",
-   "url": "https://github.com/upstash/context7/releases/tag/ctx7%400.13.9",
-   "date": "2026-12-25",
-   "what": "Fetches the current documentation for the library version you use.",
-   "points": [
-    "d7181a5: The find-docs and context7-cli skills and the CLI rule run a `ctx7` installed outside the project first, then the project's package manager (`pnpm dlx`, `bunx`…",
-    "abd1e4b: The experimental `grep-code` tool accepts up to 100 lines for `-A`, `-B` and `-C`, and `ctx7 code -C` accepts up to 100 for a grep, instead of 10. The API must…"
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-26"
   },
   {
    "id": "new:Aaaaq-as/quota-warmup",
@@ -186,21 +187,6 @@
     "Displaying spatial photos and immersive panoramas on the web is a lot easier in visionOS 27."
    ],
    "relevant": false,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "id": "new:JLSteenwyk/iris",
-   "source": "discover",
-   "group": "New tools",
-   "label": "JLSteenwyk/iris",
-   "title": "iris",
-   "url": "https://github.com/JLSteenwyk/iris",
-   "date": "2026-12-18",
-   "what": "Iris · The art of scientific visualization. 17 open-source agent skills for Claude Code, Codex and OpenCode to plot data, illustrate scientific figures, design graphical abstracts and infographics, and check color accessibility.",
-   "points": [],
-   "relevant": false,
-   "reviewed": false,
-   "stars": 302,
    "first_seen": "2026-12-18"
   },
   {
@@ -483,7 +469,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 119,
+   "stars": 130,
    "first_seen": "2026-12-10"
   },
   {
@@ -513,7 +499,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 99,
+   "stars": 101,
    "first_seen": "2026-12-09"
   },
   {
@@ -528,7 +514,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1178,
+   "stars": 1186,
    "first_seen": "2026-12-09"
   },
   {
@@ -644,7 +630,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 137,
+   "stars": 152,
    "first_seen": "2026-12-02"
   },
   {
@@ -1063,8 +1049,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160814,
-   "pushed": "2026-12-28",
+   "stars": 160861,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -1094,8 +1080,8 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 132171,
-   "pushed": "2026-12-28",
+   "stars": 132431,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "ext-v1.5.8",
@@ -1123,7 +1109,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 73417,
+   "stars": 73530,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1146,7 +1132,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 134586,
+   "stars": 134807,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1177,8 +1163,8 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 174722,
-   "pushed": "2026-12-27",
+   "stars": 175312,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "v2.15.0",
@@ -1203,7 +1189,7 @@
    "match": [],
    "installed": false,
    "stars": 1121,
-   "pushed": "2026-12-28",
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "v5.0.0",
@@ -1228,7 +1214,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1218,
+   "stars": 1220,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1248,7 +1234,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2120,
+   "stars": 2124,
    "pushed": "2026-12-23",
    "archived": false
   },
@@ -1268,7 +1254,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 261,
+   "stars": 263,
    "pushed": "2026-09-26",
    "archived": false
   },
@@ -1313,7 +1299,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1554,
+   "stars": 1557,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1375,7 +1361,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 147895,
+   "stars": 148342,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1395,7 +1381,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 19121,
+   "stars": 19145,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1466,7 +1452,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 213135,
+   "stars": 213329,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1489,8 +1475,8 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 131867,
-   "pushed": "2026-12-28",
+   "stars": 131935,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "shadcn@4.24.1",
@@ -1514,7 +1500,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55279,
+   "stars": 55354,
    "pushed": "2026-12-26",
    "archived": false
   },
@@ -1533,7 +1519,7 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7305,
+   "stars": 7310,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1560,7 +1546,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2678,
+   "stars": 2679,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1584,7 +1570,7 @@
     "animate"
    ],
    "installed": true,
-   "stars": 68982,
+   "stars": 69080,
    "pushed": "2026-12-28",
    "archived": false
   },
@@ -1604,7 +1590,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3446,
+   "stars": 3449,
    "pushed": "2026-12-05",
    "archived": false
   },
@@ -1625,7 +1611,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3182,
+   "stars": 3185,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1664,7 +1650,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 541,
+   "stars": 542,
    "pushed": "2026-12-03",
    "archived": false
   },
@@ -1682,7 +1668,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1720,
+   "stars": 1727,
    "pushed": "2026-12-09",
    "archived": false
   },
@@ -1702,7 +1688,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 578,
+   "stars": 588,
    "pushed": "2026-11-24",
    "archived": false
   },
@@ -1725,8 +1711,8 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64913,
-   "pushed": "2026-12-28",
+   "stars": 64938,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "chrome-devtools-mcp-v1.17.0",
@@ -1750,8 +1736,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16259,
-   "pushed": "2026-12-28",
+   "stars": 16268,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "v0.1.27",
@@ -1777,7 +1763,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41607,
+   "stars": 41636,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1803,7 +1789,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3386,
+   "stars": 3388,
    "pushed": "2026-12-01",
    "archived": false,
    "release": {
@@ -1833,7 +1819,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 213135,
+   "stars": 213329,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1856,13 +1842,13 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67080,
-   "pushed": "2026-12-28",
+   "stars": 67108,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
-    "tag": "mcpb-v4.9.20",
-    "date": "2026-12-25",
-    "url": "https://github.com/upstash/context7/releases/tag/mcpb-v4.9.20"
+    "tag": "mcpb-v4.9.21",
+    "date": "2026-12-29",
+    "url": "https://github.com/upstash/context7/releases/tag/mcpb-v4.9.21"
    }
   },
   {
@@ -1883,7 +1869,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36483,
+   "stars": 36500,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1909,7 +1895,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 359371,
+   "stars": 359961,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1934,7 +1920,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28854,
+   "stars": 28857,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1962,7 +1948,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 213135,
+   "stars": 213329,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1982,7 +1968,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 15575,
+   "stars": 15572,
    "pushed": "2026-12-16",
    "archived": false,
    "release": {
@@ -2011,7 +1997,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 213135,
+   "stars": 213329,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2034,8 +2020,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160814,
-   "pushed": "2026-12-28",
+   "stars": 160861,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -2060,7 +2046,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 345037,
+   "stars": 345310,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2088,13 +2074,13 @@
     "claude-mem"
    ],
    "installed": false,
-   "stars": 124441,
-   "pushed": "2026-12-28",
+   "stars": 124490,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
-    "tag": "v18.0.1",
-    "date": "2026-12-28",
-    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.0.1"
+    "tag": "v18.1.0",
+    "date": "2026-12-29",
+    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.1.0"
    }
   },
   {
@@ -2115,7 +2101,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 129223,
+   "stars": 129343,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -2142,7 +2128,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 165986,
+   "stars": 166192,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -2165,8 +2151,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 331004,
-   "pushed": "2026-12-28",
+   "stars": 331371,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "v2.2.3",
@@ -2214,7 +2200,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1493,
+   "stars": 1494,
    "pushed": "2026-12-07",
    "archived": false
   },
@@ -2232,7 +2218,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 4955,
+   "stars": 4959,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -2789,7 +2775,7 @@
    "label": "New projects on GitHub",
    "url": "https://github.com/search?q=claude+skill+frontend&type=repositories",
    "status": "ok",
-   "count": 8
+   "count": 7
   }
  ]
 }
