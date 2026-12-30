@@ -1,7 +1,7 @@
 {
   "system": {
     "name": "Agent Web",
-    "updated_at": "2026-12-30T12:17:56Z"
+    "updated_at": "2026-12-30T12:18:52Z"
   },
   "hub": {
     "name": "Daily schedule",
@@ -53,16 +53,16 @@
         "advice",
         "cloud + PC"
       ],
-      "last_active": "2026-12-30T12:11:04Z",
-      "tasks_done": 46,
-      "tasks_total": 49,
+      "last_active": "2026-12-30T12:18:19Z",
+      "tasks_done": 47,
+      "tasks_total": 50,
       "source": "news",
       "pos": [
         745,
         40
       ],
       "parts": {
-        "cloud": "2026-12-30T17:29+05:30",
+        "cloud": "2026-12-30T17:48+05:30",
         "PC": "2026-12-30T17:41+05:30"
       }
     },
@@ -77,15 +77,15 @@
         "diff",
         "cloud"
       ],
-      "last_active": "2026-12-30T12:00:00Z",
-      "tasks_done": 21,
-      "tasks_total": 21,
+      "last_active": "2026-12-30T12:18:52Z",
+      "tasks_done": 22,
+      "tasks_total": 22,
       "pos": [
         745,
         214
       ],
       "source": "summary",
-      "summary": "30 Dec: +1 MCP server (openai-image) · Claude Code 2.1.353 → 2.1.358 · 2 new updates (1 for your toolkit)"
+      "summary": "30 Dec: -6 skills (animate, animation-performance, find-animation-opportunities +3 more) · +1 MCP server (openai-image) · Claude Code 2.1.353 → 2.1.358 · 2 new updates (1 for your toolkit)"
     }
   ],
   "edges": [
