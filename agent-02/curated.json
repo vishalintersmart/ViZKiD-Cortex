@@ -250,6 +250,11 @@
    "name": "desktop-commander",
    "use": "Persistent terminals and file tools beyond the workspace.",
    "note": "Built-in shell and file tools cover most needs."
+  },
+  {
+   "name": "openai-image",
+   "use": "Generate images with OpenAI gpt-image from Claude Code (tool generate_image). Saved to your Pictures folder; quality defaults to low to keep cost down.",
+   "note": "Add once: claude mcp add-json openai-image --scope user '{\"command\":\"cmd\",\"args\":[\"/c\",\"npx\",\"-y\",\"openai-image-mcp-for-claude\"]}' (Windows; run it in PowerShell, since Git Bash rewrites /c). Needs OPENAI_API_KEY. Remove: claude mcp remove openai-image -s user."
   }
  ],
  "overlaps": [
@@ -561,6 +566,12 @@
    "env": "",
    "needed_by": "figma cloud plugin",
    "how": "Connect Figma from claude.ai or approve the sign-in prompt the first time a Figma tool runs."
+  },
+  {
+   "name": "OPENAI_API_KEY",
+   "env": "OPENAI_API_KEY",
+   "needed_by": "openai-image",
+   "how": "Create a key at platform.openai.com. It is billed per image and is separate from a ChatGPT subscription. Set it as an environment variable (or the file %APPDATA%\\openai\\api_key), then restart Claude Code."
   }
  ],
  "checks": [
