@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-30T17:48+05:30",
+ "generated_at": "2026-12-31T00:55+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 51,
-  "new_today": 2,
+  "new_today": 1,
   "tools": 20
  },
  "updates": [
   {
-   "id": "rel:safishamsi/graphify:v0.9.138",
+   "id": "rel:safishamsi/graphify:v0.9.139",
    "source": "rel:safishamsi/graphify",
    "group": "Tools",
    "label": "Graphify",
-   "title": "Graphify v0.9.138",
-   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.138",
-   "date": "2026-12-29",
+   "title": "Graphify v0.9.139",
+   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.139",
+   "date": "2026-12-30",
    "what": "Builds a map of your code so Claude can find things faster.",
    "points": [
-    "terse `graphify def` and `graphify chain` read a node's source line by joining the node's `source_file` field to the graph root with no confinement check, so a crafted…",
-    "csharp A same-file `new Type()` or `new Ns.Type()` bound to whichever same-named type was declared last in the file, ignoring namespaces, because the lookup used a…",
-    "php A bare `foo()` call could bind to a same-named class method, and a later-defined method could shadow a real free function. PHP is now excluded from method binding…"
+    "python After the 0.9.138 fix that resolves a capitalized module alias (`import m as M; M.f()`), a later module-level `class` or `def` that rebinds the same name was…",
+    "extract A `new X()` whose class declared a static method named like the constructor (a JS/TS `static constructor()`) retargeted the construction edge onto that static…",
+    "php PHP method names are case-insensitive, so a constructor written `Construct` or `CONSTRUCT` was not matched as the constructor and a `new X()` edge was not…"
    ],
    "relevant": true,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-31"
   },
   {
    "id": "new:frankchu91/elemental-agent-skills",
@@ -36,7 +36,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 195,
+   "stars": 227,
    "first_seen": "2026-12-30"
   },
   {
@@ -495,7 +495,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1198,
+   "stars": 1204,
    "first_seen": "2026-12-09"
   },
   {
@@ -611,7 +611,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 178,
+   "stars": 183,
    "first_seen": "2026-12-02"
   },
   {
@@ -957,7 +957,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160973,
+   "stars": 160999,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -988,7 +988,7 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 133530,
+   "stars": 133829,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1017,7 +1017,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 73750,
+   "stars": 73822,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1040,7 +1040,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 135253,
+   "stars": 135403,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1071,7 +1071,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 176244,
+   "stars": 176517,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1100,7 +1100,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1568,
+   "stars": 1573,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1119,7 +1119,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 149130,
+   "stars": 149290,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1142,7 +1142,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 132043,
+   "stars": 132068,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1167,7 +1167,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55534,
+   "stars": 55568,
    "pushed": "2026-12-29",
    "archived": false
   },
@@ -1189,7 +1189,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2679,
+   "stars": 2682,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1212,7 +1212,7 @@
     "emil-design-eng"
    ],
    "installed": true,
-   "stars": 69333,
+   "stars": 69405,
    "pushed": "2026-12-28",
    "archived": false
   },
@@ -1235,7 +1235,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 65002,
+   "stars": 65009,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1260,7 +1260,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16288,
+   "stars": 16294,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1287,7 +1287,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41672,
+   "stars": 41688,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1315,7 +1315,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67156,
+   "stars": 67177,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1342,7 +1342,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36543,
+   "stars": 36557,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1370,7 +1370,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 213656,
+   "stars": 213738,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1393,7 +1393,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160973,
+   "stars": 160999,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1419,8 +1419,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 345829,
-   "pushed": "2026-12-25",
+   "stars": 346015,
+   "pushed": "2026-12-30",
    "archived": false,
    "release": {
     "tag": "v7.1.0",
@@ -1446,13 +1446,13 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 166864,
-   "pushed": "2026-12-29",
+   "stars": 167080,
+   "pushed": "2026-12-30",
    "archived": false,
    "release": {
-    "tag": "v0.9.138",
-    "date": "2026-12-29",
-    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.138"
+    "tag": "v0.9.139",
+    "date": "2026-12-30",
+    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.139"
    }
   }
  ],
