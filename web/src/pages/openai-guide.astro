@@ -115,7 +115,7 @@ const nav: [string, string][] = [["Overview", "top"], ["Set it up", "setup"], ["
       <div class="card tw"><table>
         <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
         <tbody>
-          <tr><td>Status: Failed to connect, timed out</td><td style="white-space:normal">Usually the <code>/c</code> problem. Remove it and add it again from PowerShell with <code>add-json</code> (step 2). Also check <code>node --version</code>.</td></tr>
+          <tr><td>Status: Failed to connect, timed out</td><td style="white-space:normal">Usually the <code>/c</code> problem. Remove it and add it again from PowerShell with <code>add-json</code> (step 2).</td></tr>
           <tr><td>The tool says no key was found</td><td style="white-space:normal">Its message lists the exact paths it checked. Make sure <code>%APPDATA%\openai\api_key</code> exists and holds only the key, or open a new terminal if you used <code>setx</code>. Then restart Claude Code.</td></tr>
           <tr><td>Error 401, invalid key</td><td style="white-space:normal">The key was copied wrongly, has a space or new line, or was deleted. Create a new key and save it again.</td></tr>
           <tr><td>Billing or quota error</td><td style="white-space:normal">Your credit is used up or your monthly limit was reached. Add credit or raise the limit on platform.openai.com.</td></tr>
