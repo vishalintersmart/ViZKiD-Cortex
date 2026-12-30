@@ -1,7 +1,7 @@
 {
   "system": {
     "name": "Agent Web",
-    "updated_at": "2026-12-30T11:38:20Z"
+    "updated_at": "2026-12-30T11:41:08Z"
   },
   "hub": {
     "name": "Daily schedule",
@@ -53,14 +53,18 @@
         "advice",
         "cloud + PC"
       ],
-      "last_active": "2026-12-30T10:36:51Z",
-      "tasks_done": 43,
-      "tasks_total": 46,
+      "last_active": "2026-12-30T11:40:25Z",
+      "tasks_done": 44,
+      "tasks_total": 47,
       "source": "news",
       "pos": [
         745,
         40
-      ]
+      ],
+      "parts": {
+        "cloud": "2026-12-30T17:10+05:30",
+        "PC": "2026-12-21T17:28+05:30"
+      }
     },
     {
       "id": "a4",
@@ -73,15 +77,15 @@
         "diff",
         "cloud"
       ],
-      "last_active": "2026-12-30T10:37:52Z",
-      "tasks_done": 19,
-      "tasks_total": 19,
+      "last_active": "2026-12-30T11:41:08Z",
+      "tasks_done": 20,
+      "tasks_total": 20,
       "pos": [
         745,
         214
       ],
       "source": "summary",
-      "summary": "30 Dec: +1 MCP server (openai-image) · Claude Code is behind (2.1.353 vs 2.1.358) · 4 new updates (1 for your toolkit)"
+      "summary": "30 Dec: +1 MCP server (openai-image) · Claude Code 2.1.353 → 2.1.358 · 4 new updates (1 for your toolkit)"
     }
   ],
   "edges": [

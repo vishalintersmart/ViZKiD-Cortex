@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T16:06+05:30",
+ "generated_at": "2026-12-30T17:10+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 55,
@@ -70,7 +70,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 188,
+   "stars": 193,
    "first_seen": "2026-12-30"
   },
   {
@@ -529,7 +529,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1196,
+   "stars": 1197,
    "first_seen": "2026-12-09"
   },
   {
@@ -645,7 +645,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 176,
+   "stars": 177,
    "first_seen": "2026-12-02"
   },
   {
@@ -1030,7 +1030,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160966,
+   "stars": 160969,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1061,7 +1061,7 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 133440,
+   "stars": 133496,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1090,7 +1090,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 73737,
+   "stars": 73745,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1113,7 +1113,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 135212,
+   "stars": 135229,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1144,7 +1144,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 176191,
+   "stars": 176219,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1195,7 +1195,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1226,
+   "stars": 1227,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1342,7 +1342,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 149102,
+   "stars": 149119,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1362,7 +1362,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 19173,
+   "stars": 19176,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1433,7 +1433,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 213639,
+   "stars": 213647,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1456,7 +1456,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 132036,
+   "stars": 132042,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1481,7 +1481,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55524,
+   "stars": 55531,
    "pushed": "2026-12-29",
    "archived": false
   },
@@ -1500,7 +1500,7 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7331,
+   "stars": 7332,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1551,7 +1551,7 @@
     "animate"
    ],
    "installed": true,
-   "stars": 69314,
+   "stars": 69321,
    "pushed": "2026-12-28",
    "archived": false
   },
@@ -1692,7 +1692,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64996,
+   "stars": 65001,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1744,7 +1744,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41669,
+   "stars": 41671,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1800,7 +1800,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 213639,
+   "stars": 213647,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1823,8 +1823,8 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67151,
-   "pushed": "2026-12-29",
+   "stars": 67153,
+   "pushed": "2026-12-30",
    "archived": false,
    "release": {
     "tag": "mcpb-v4.9.21",
@@ -1850,7 +1850,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36539,
+   "stars": 36542,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1876,7 +1876,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 361567,
+   "stars": 361660,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1901,7 +1901,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28873,
+   "stars": 28875,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1929,7 +1929,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 213639,
+   "stars": 213647,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1949,7 +1949,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 15577,
+   "stars": 15578,
    "pushed": "2026-12-16",
    "archived": false,
    "release": {
@@ -1978,7 +1978,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 213639,
+   "stars": 213647,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2001,7 +2001,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160966,
+   "stars": 160969,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -2027,7 +2027,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 345777,
+   "stars": 345806,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2082,7 +2082,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 129533,
+   "stars": 129540,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -2109,7 +2109,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 166812,
+   "stars": 166846,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -2132,7 +2132,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 331934,
+   "stars": 331956,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {

@@ -111,7 +111,7 @@
    "openai-image",
    "playwright"
   ],
-  "claude": "2.1.353",
+  "claude": "2.1.358",
   "claude_latest": "2.1.358",
   "broken": [],
   "items": [
