@@ -1,5 +1,5 @@
 """Agent 04: write one plain-English line about what changed since the last run. Standard library only.
-Runs in GitHub Actions after the news refresh, and on the PC after Agents 02 and 03; a second run on one day rewrites that day's line.
+Runs in GitHub Actions after the news refresh; a second run on one day rewrites that day's line.
 Reads the files Agents 02 and 03 generate, compares them with agent-04/snapshot.json (what it saw last time),
 and writes agent-04/summaries.json (newest first), agent-04/runs.json and its own entry in agents.json."""
 import json, sys, traceback

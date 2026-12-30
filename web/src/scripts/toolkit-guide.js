@@ -1,7 +1,7 @@
 import { qFeedback } from './find.js';
 var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
 var fmt=function(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>")};
-var pill=function(t){var c=t==="Enabled"||t==="Active"?"on":t==="Disabled"?"off":"dup";return '<span class="pill '+c+'">'+esc(t)+'</span>'};
+var pill=function(t){var c=t==="Enabled"||t==="Active"?"on":t==="Disabled"||t==="Off"?"off":"dup";return '<span class="pill '+c+'">'+esc(t)+'</span>'};
 var rows=function(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")};
 var cell=function(v){return "<td>"+v+"</td>"};
 
@@ -12,13 +12,13 @@ function render(d){
   var ist=isNaN(when)?d.generated_at:when.toLocaleString("en-GB",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" IST";
   var all=[];
   d.skills.forEach(function(g){g.skills.forEach(function(x){all.push({n:x.name,st:x.state,p:x.purpose,c:x.category||"Other",src:g.source})})});
-  var active=all.filter(function(x){return x.st==="Active"}), off=all.filter(function(x){return x.st==="Disabled"});
+  var active=all.filter(function(x){return x.st==="Active"}), off=all.filter(function(x){return x.st==="Disabled"}), sw=all.filter(function(x){return x.st==="Off"});
   var dp=d.plugins.filter(function(p){return p.state==="Disabled"}), np=d.plugins.filter(function(p){return p.state==="Not installed"});
   var kpi=function(label,val,sub,rgb,sm){return '<div class="card kpi" style="--c:'+rgb+'"><div class="l">'+label+'</div><div class="v'+(sm?" sm":"")+'">'+val+'</div><div class="s">'+sub+'</div></div>'};
   document.getElementById("kpis").innerHTML=
     kpi("Skills ready",active.length,"across "+d.skills.length+" sources","252,238,10")+
-    kpi("Plugins on",d.plugins.filter(function(p){return p.state==="Enabled"}).length,d.counts.cloud+" more from claude.ai","0,240,255")+
-    kpi("Needs turning on",off.length+dp.length+np.length,"see section 09","255,43,214")+
+    kpi("Plugins on",d.plugins.filter(function(p){return p.state==="Enabled"}).length,d.cloud.filter(function(p){return p.state!=="Disabled"}).length+" more from claude.ai","0,240,255")+
+    kpi("Turned off",sw.length+off.length+dp.length+np.length,"see section 09","255,43,214")+
     kpi("Updated",esc(ist),"refreshes daily, 9:30 AM IST","57,255,136",true);
   document.getElementById("foot").innerHTML="<b>agent-02</b> toolkit guide<br>"+d.counts.plugins+" plugins · "+d.counts.skills+" skills";
 
@@ -26,10 +26,10 @@ function render(d){
   var cats={};all.forEach(function(x){(cats[x.c]=cats[x.c]||[]).push(x)});
   var order=Object.keys(cats).sort(function(a,b){return a==="Other"?1:b==="Other"?-1:cats[b].length-cats[a].length||a.localeCompare(b)});
   document.getElementById("skillcats").innerHTML=order.map(function(c){
-    var list=cats[c].slice().sort(function(a,b){return (a.st==="Disabled")-(b.st==="Disabled")||a.n.localeCompare(b.n)});
+    var list=cats[c].slice().sort(function(a,b){return (a.st!=="Active")-(b.st!=="Active")||a.n.localeCompare(b.n)});
     return '<details class="cat" open><summary>'+esc(c)+'<small>'+list.length+' skills</small></summary>'+(BLURB[c]?'<p class="blurb">'+esc(BLURB[c])+'</p>':"")+
       '<div class="card tw"><table data-filter><thead><tr><th>Skill</th><th>What it does</th><th>From</th></tr></thead><tbody>'+
-      list.map(function(x){return "<tr><td>"+esc(x.n)+(x.st==="Disabled"?" "+pill("Disabled"):"")+"</td>"+cell(fmt(x.p))+cell("<code>"+esc(srcName(x.src))+"</code>")+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p></details>'}).join("");
+      list.map(function(x){return "<tr><td>"+esc(x.n)+(x.st!=="Active"?" "+pill(x.st):"")+"</td>"+cell(fmt(x.p))+cell("<code>"+esc(srcName(x.src))+"</code>")+"</tr>"}).join("")+'</tbody></table></div><p class="empty">no rows match</p></details>'}).join("");
 
 
 
@@ -52,7 +52,7 @@ function render(d){
   var ed=function(id,name){var x=deps.filter(function(y){return y.name===name})[0];document.getElementById(id).innerHTML=x?st(x):"Not checked"};
   ed("ed-vs","Visual Studio Code");ed("ed-ag","Antigravity");ed("ed-cu","Cursor");
   rows("plug",d.plugins,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(pill(p.state))+cell(fmt(p.purpose))+"</tr>"});
-  rows("cloudt",d.cloud,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(p.skills)+cell(fmt(p.purpose))+"</tr>"});
+  rows("cloudt",d.cloud,function(p){return "<tr><td>"+esc(p.name)+(p.state==="Disabled"?" "+pill("Disabled"):"")+"</td>"+cell(p.skills)+cell(fmt(p.purpose))+"</tr>"});
   document.getElementById("figma").innerHTML=d.figma_groups.map(function(g){return '<div class="card"><h3>'+esc(g[0])+"</h3><ul>"+g[1].map(function(x){return "<li><code>"+esc(x)+"</code></li>"}).join("")+"</ul></div>"}).join("");
   rows("mcpt",d.mcp,function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.use))+cell(fmt(p.note))+"</tr>"});
 
@@ -64,6 +64,7 @@ function render(d){
   var todo="", tbl=function(title,note,head,body){return '<h3>'+title+'</h3><p>'+note+'</p><div class="card tw"><table data-filter><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div><p class="empty">no rows match</p>'};
   if(dp.length) todo+=tbl("Plugins installed but off","Run the command, then restart Claude Code.","<th>Plugin</th><th>What it does</th><th>Turn on</th>",dp.map(function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.purpose))+cell("<code>"+esc(p.install)+"</code>")+"</tr>"}).join(""));
   if(np.length) todo+=tbl("Added but not installed","The marketplace is registered but no plugin was installed from it.","<th>Plugin</th><th>What it does</th><th>Install</th>",np.map(function(p){return "<tr><td>"+esc(p.name)+"</td>"+cell(fmt(p.purpose))+cell("<code>"+esc(p.install)+"</code>")+"</tr>"}).join(""));
+  if(sw.length) todo+="<h3>Skills switched off</h3><p>"+sw.length+" skills are installed but off, so they take no space in a session. Type <code>/skills</code>, pick one and press Space to turn it on. They carry an Off label in the skills list.</p>";
   if(off.length) todo+=tbl("Skills parked in skills-disabled","Kept on disk but not loaded. Move the folder back to turn one on.","<th>Skill</th><th>What it does</th><th>Turn on</th>",off.map(function(x){return "<tr><td>"+esc(x.n)+"</td>"+cell(fmt(x.p))+cell("<code>mv ~/.claude/skills-disabled/"+esc(x.n)+" ~/.claude/skills/"+esc(x.n)+"</code>")+"</tr>"}).join(""));
   document.getElementById("todo").innerHTML=todo||"<p>Nothing waiting. Everything on this machine is switched on.</p>";
 

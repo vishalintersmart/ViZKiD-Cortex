@@ -11,8 +11,8 @@ Static site on GitHub Pages: https://vishalintersmart.github.io/ViZKiD-Cortex/ (
 | `office` (`web/src/pages/office.astro`) | The second front view: a realistic 3D office (three.js, bundled; every texture of the building is painted in code). `web/src/scripts/office/`: `data.js` (reads the JSON and writes every sentence the agents say; no 3D), `surfaces.js` (materials, sky, and one baked picture of lamp light and corner shadows that replaces point lights, so keep new lamps in the `lamps` list), `world.js` (building, furniture, signs, light, path finding), `people.js` (who does what, and the simple bodies used until a model has loaded or if it fails), `bodies.js` (loads `web/public/people/*.glb`, about 1.2 MB each, and moves their skeletons; the walk plants each foot on the floor and works out hips and knees from it; `phase` counts step cycles by distance walked, so feet never slide), `main.js` (camera, walking, chat, panels). The people are CC0 MakeHuman models: change them in `web/scripts/people/cast.py`, which explains how to rebuild. Styles in `web/src/office.css` (Verdana). Agent state is real; coffee breaks are decoration and the page says so. The panels must keep working without WebGL. The site root opens the view used last (`agent-web-view` in localStorage); `index.html` always opens the dashboard. |
 | `web/src/scripts/find.js` | The search box with match counter and Ctrl+F, shared by the dashboard, Toolkit Guide and News. |
 | `scripts/check_data.py` | Checks every data file before a deploy: valid JSON, expected fields, no keys, and only counts, times and fixed labels in `status.json`. A failure stops the deploy, so the last good site stays up. |
-| `scripts/run-agent.ps1` | Shared by the three PC `run-daily.ps1` files: pull, generate, commit, push, and recover from conflicts. |
-| `web/public/shared.js` | Loaded by all five pages: Ctrl+K palette, keyboard shortcuts (press `?`), "since your last visit" banner, `?q=` and `#skill-name` (also `#plugin-`, `#mcp-`, `#agent-`) deep links. |
+| `scripts/run-agent.ps1` | Shared by the two PC `run-daily.ps1` files: pull, generate, commit, push, and recover from conflicts. |
+| `web/public/shared.js` | Loaded by all seven pages: Ctrl+K palette, keyboard shortcuts (press `?`), "since your last visit" banner, `?q=` and `#skill-name` (also `#plugin-`, `#mcp-`, `#agent-`) deep links. |
 | `toolkit-guide` (`web/src/pages/toolkit-guide.astro`) | Toolkit Guide page. All content is rendered in the browser from `toolkit-data.json`. A time-travel slider re-renders it from past git commits (GitHub API + raw files; the repo must stay public). |
 | `toolkit-data.json` | Generated. Never edit by hand. |
 | `agents.json` | Agent roster. Agent 02 (`a2`) is updated by the generator. |
@@ -40,15 +40,15 @@ Static site on GitHub Pages: https://vishalintersmart.github.io/ViZKiD-Cortex/ (
 | Agent 02, toolkit scan | owner's PC (needs `~/.claude`) | 09:30 |
 | Agent 03, explained news | GitHub Actions | 08:37 and 17:37 |
 | Agent 03, toolkit advice | owner's PC (checks installed versions) | 09:45 |
-| Agent 04, change summary | GitHub Actions after the news, and the PC at 10:00 | |
+| Agent 04, change summary | GitHub Actions | after the news |
 
-Nothing dispatches these jobs: each one starts on its own clock and they hand over through JSON files in git. The dashboard marks an agent **Late** when it has not run for 30 hours (`LATE_H` in `index.js`). An agent with no `source` in `agents.json` is a free slot.
+Nothing dispatches these jobs: each one starts on its own clock and they hand over through JSON files in git. The dashboard marks an agent **Late** when it has not run for 30 hours (`LATE_H` in `index.js`). Agent 03 has two halves, so its `parts` entry holds the last good run of each, and the older one decides whether it is Late. An agent with no `source` in `agents.json` is a free slot.
 
 The Claude task "Explain new frontend news" (10:52 IST) writes article explanations into `agent-03/explained.json` and pushes them. The email brief task reports that it cannot attach this repo, which is why a second task updates `status.json`.
 
 ## Daily job
 
-Windows Task Scheduler task "ViZKiD Agent 02 - Toolkit Guide" runs `run-daily.ps1` at 09:30 IST on the owner's PC (it catches up if the PC was off). It reads the local `~/.claude` setup, so it only works on that machine. Run it by hand with `pwsh -NoProfile -File agent-02/run-daily.ps1`.
+Windows Task Scheduler task "ViZKiD Agent 02 - Toolkit Guide" runs `run-daily.ps1` at 09:30 IST on the owner's PC (it catches up if the PC was off). It reads the local `~/.claude` setup (a skill that `skillOverrides` in `settings.json` turns off is recorded as `Off`; one parked in `skills-disabled` as `Disabled`), so it only works on that machine. Run it by hand with `pwsh -NoProfile -File agent-02/run-daily.ps1`. Both PC tasks must start `%LOCALAPPDATA%\Microsoft\WindowsApps\pwsh.exe` (written out in full): PowerShell now comes from the Store, and the old `C:\Program Files\PowerShell\7` path is gone. A task result of `0x80070002` means that path is wrong again.
 
 The generator also re-checks the guide's claims every run: the `checks` in `curated.json` are fetched from Anthropic's docs and must still contain the expected text, every `winget` ID must still exist, and the newest Claude Code version is looked up. Results land in `toolkit-data.json` under `freshness` and show on the page.
 
@@ -58,11 +58,11 @@ Task "ViZKiD Agent 03 - Frontend News" runs `agent-03/run-daily.ps1` at 09:45 IS
 
 ### Explained news (runs without the PC)
 
-`daily-news.yml` runs `agent-03/update_explained.py` in GitHub Actions twice a day and on every push that changes `explained.json`. It collects releases, blog articles (RSS or sitemap) and new GitHub projects, and joins them with the hand-written text. An article nobody has explained yet shows its own description and headings; add an entry to `guides` in `explained.json` with the same `url` to replace that with a proper explanation. New GitHub projects are marked "not reviewed". Before adding a tool, check its install command against its own README, write in plain words, never copy article text, and say whose test a claim comes from.
+`daily-news.yml` runs `agent-03/update_explained.py` in GitHub Actions twice a day and on every push that changes `explained.json`. It collects releases, blog articles (RSS or sitemap) and new GitHub projects, and joins them with the hand-written text. An article nobody has explained yet shows its own description and headings; add an entry to `guides` in `explained.json` with the same `url` to replace that with a proper explanation. New GitHub projects are marked "not reviewed". In an unattended cloud run, WebFetch only opens a page that WebSearch returned in the same run; any other URL waits five minutes for an approval and then blocks the rest. So search for each article first (its exact title, limited to its site), fetch only the ones whose URL came back, and skip the others without fetching them. If the newest articles are skipped, move on to older ones. Before adding a tool, check its install command against its own README, write in plain words, never copy article text, and say whose test a claim comes from.
 
 ## Agent 04 (daily change summary)
 
-`agent-04/summarize.py` runs in `daily-news.yml` after the news refresh. The PC task "ViZKiD Agent 04 - Change Summary" (10:00 IST) still works but is optional. It compares `toolkit-data.json` and `explained-data.json` with `agent-04/snapshot.json` (what it saw last time) and writes one plain-English line to `agent-04/summaries.json` and to its `agents.json` entry (`summary`), shown on the dashboard. Standard library only. Never edit the snapshot by hand.
+`agent-04/summarize.py` runs in `daily-news.yml` after the news refresh. It compares `toolkit-data.json` and `explained-data.json` with `agent-04/snapshot.json` (what it saw last time) and writes one plain-English line to `agent-04/summaries.json` and to its `agents.json` entry (`summary`), shown on the dashboard. Standard library only. Never edit the snapshot by hand.
 
 ## Rules
 

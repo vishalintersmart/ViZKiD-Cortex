@@ -191,7 +191,7 @@
   "vercel-labs/agent-skills": "React, Next.js and Vercel deployment.",
   "vercel-labs/skills": "The skills tool's own helper.",
   "greensock/gsap-skills": "Official GSAP animation library guidance.",
-  "addyosmani/agent-skills": "Engineering process skills. Four are live; the rest sit in `~/.claude/skills-disabled`. The same content ships in the Addy plugin, so install one or the other.",
+  "addyosmani/agent-skills": "Engineering process skills. The same content ships in the Addy plugin, so install one or the other.",
   "bencium/bencium-marketplace": "Design, strategy and writing skills. The three UX designers disagree: `controlled` asks before every decision, `impact` just builds.",
   "funboy322/avoid-ai-design": "Single skill with a detection script.",
   "No recorded source": "Copied in by hand, so there is no install command. Ask whoever set up this machine, or copy the folder from `~/.claude/skills`.",
@@ -214,7 +214,7 @@
   {
    "name": "playwright",
    "use": "Scripted browser automation and testing.",
-   "note": "Installed twice; keep one."
+   "note": "Switched off on this PC. Turn on in `/plugin` if you need it."
   },
   {
    "name": "context7",
@@ -234,7 +234,7 @@
   {
    "name": "github",
    "use": "Repos, issues and pull requests.",
-   "note": "Fails with a malformed Authorization header. Re-enter the token."
+   "note": "Switched off on this PC. The `gh` command line tool does the same jobs."
   },
   {
    "name": "gmail, google calendar, claude docs",
@@ -249,19 +249,19 @@
   {
    "name": "desktop-commander",
    "use": "Persistent terminals and file tools beyond the workspace.",
-   "note": "Built-in shell and file tools cover most needs."
+   "note": "Switched off on this PC. Built-in shell and file tools cover most needs."
   },
   {
    "name": "openai-image",
    "use": "Generate images with OpenAI gpt-image from Claude Code (tool generate_image). Saved to your Pictures folder; quality defaults to low to keep cost down.",
-   "note": "Add once: claude mcp add-json openai-image --scope user '{\"command\":\"cmd\",\"args\":[\"/c\",\"npx\",\"-y\",\"openai-image-mcp-for-claude\"]}' (Windows; run it in PowerShell, since Git Bash rewrites /c). Needs OPENAI_API_KEY. Remove: claude mcp remove openai-image -s user. Full steps: the Claude + OpenAI Image Guide page."
+   "note": "Not connected on this PC right now. Add once: claude mcp add-json openai-image --scope user '{\"command\":\"cmd\",\"args\":[\"/c\",\"npx\",\"-y\",\"openai-image-mcp-for-claude\"]}' (Windows; run it in PowerShell, since Git Bash rewrites /c). Needs OPENAI_API_KEY. Remove: claude mcp remove openai-image -s user. Full steps: the Claude + OpenAI Image Guide page."
   }
  ],
  "overlaps": [
   {
    "job": "Remove the AI look from UI",
    "tools": "`unslop`, `avoid-ai-design`, `impeccable`, `frontend-design`, `design-audit`",
-   "keep": "`impeccable` and `unslop`"
+   "keep": "`impeccable`"
   },
   {
    "job": "Build a distinctive UI",
@@ -280,7 +280,7 @@
   },
   {
    "job": "Browser control",
-   "tools": "claude-in-chrome, Chrome DevTools, Chrome DevTools mobile, two Playwright servers",
+   "tools": "claude-in-chrome, Chrome DevTools, Playwright",
    "keep": "DevTools plus one automation server"
   },
   {

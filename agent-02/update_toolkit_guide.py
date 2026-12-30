@@ -130,6 +130,7 @@ def read_plugins(cur):
 
 # ---------------------------------------------------------------- cloud
 def read_cloud(cur):
+    enabled = (load(CLAUDE / "settings.json", {}) or {}).get("enabledPlugins", {})
     root = next((p for p in (CLAUDE / "plugins" / "synced").glob("*") if p.is_dir()), None)
     best = {}
     if root:
@@ -144,6 +145,7 @@ def read_cloud(cur):
             skills = [s for s in d.glob("**/SKILL.md") if "skills-figquery" not in s.parts]
             if name not in best or len(skills) > best[name]["skills"]:
                 best[name] = {"name": name, "skills": len(skills), "version": info.get("version", ""),
+                              "state": "Disabled" if enabled.get(name + "@synced") is False else "Enabled",
                               "purpose": cur["cloud"].get(name) or info.get("description", ""),
                               "skill_names": sorted(slug(s.parent.name) for s in skills)}
     return sorted(best.values(), key=lambda r: (-r["skills"], r["name"]))
@@ -154,6 +156,7 @@ def read_skills(cur):
     lock = (load(HOME / ".agents" / ".skill-lock.json", {}) or {})
     lock = lock.get("skills", lock)
     src_by_slug = {slug(k): v.get("source") for k, v in lock.items() if isinstance(v, dict)}
+    overrides = (load(CLAUDE / "settings.json", {}) or {}).get("skillOverrides", {})
     found = []
     for folder, state in (("skills", "Active"), ("skills-disabled", "Disabled")):
         base = CLAUDE / folder
@@ -165,7 +168,8 @@ def read_skills(cur):
                 continue
             _, desc = frontmatter(sk)
             purpose = cur["skills"].get(d.name) or short(desc) or "No description. Add one in curated.json."
-            found.append({"name": d.name, "state": state,
+            # "Off" is switched off in /skills; "Disabled" is parked in skills-disabled
+            found.append({"name": d.name, "state": "Off" if state == "Active" and overrides.get(d.name) == "off" else state,
                           "source": src_by_slug.get(slug(d.name)) or "No recorded source",
                           "purpose": purpose, "curated": d.name in cur["skills"],
                           "category": categorize(d.name, purpose, cur)})

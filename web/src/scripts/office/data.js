@@ -29,7 +29,7 @@ export async function load() {
   const [ag, st, r2, r3, r4, ex] = await Promise.all([get('agents.json'), ...['status.json', 'agent-02/runs.json', 'agent-03/runs.json', 'agent-04/runs.json', 'explained-data.json'].map((u) => get(u).catch(() => null))]);
   const runs = { a1: ((st && st.history) || []).map((h, i) => ({ at: i ? null : st.last_run && st.last_run.finished_at, status: h.status, need: h.needs_action })), a2: r2 || [], a3: r3 || [], a4: r4 || [] };
   const agents = ag.agents.slice(0, 6).map((a, i) => {
-    const job = JOBS[a.id], mine = runs[a.id] || [], last = a.id === 'a1' ? st && st.last_run && st.last_run.finished_at : a.last_active;
+    const job = JOBS[a.id], mine = runs[a.id] || [], last = a.id === 'a1' ? st && st.last_run && st.last_run.finished_at : a.parts ? Object.values(a.parts).sort((x, y) => (Date.parse(x) || 0) - (Date.parse(y) || 0))[0] : a.last_active; // two halves: the oldest counts
     const failed = a.status === 'error' || (mine[0] && mine[0].status === 'failed');
     const state = !a.source || !job ? 'free' : failed ? 'failed' : !last || Date.now() - Date.parse(last) > LATE_H * 36e5 ? 'late' : 'ok';
     return { id: a.id, no: String(i + 1).padStart(2, '0'), name: a.name, role: state === 'free' ? 'Free desk' : a.role, state, last, job, runs: mine, summary: a.summary, next: job && next(job.times) };

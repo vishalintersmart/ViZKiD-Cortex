@@ -62,10 +62,12 @@ import { qFeedback } from './find.js';
   function stat(a) { var k = a && a.status; return STATUS[k] ? k : "idle"; }
   // Jobs run for seconds, so "running" is almost never visible. What matters is whether each one ran when it should have.
   var LATE_H = 30;
+  // an agent that runs in two places is only as fresh as its oldest half
+  function oldest(a) { return a.parts ? Object.keys(a.parts).map(function (k) { return a.parts[k]; }).sort(function (x, y) { return (Date.parse(x) || 0) - (Date.parse(y) || 0); })[0] : a.last_active; }
   function applySchedule() {
     data.agents.forEach(function (a) {
       if (a.status === "error" || a.status === "working" || a.status === "active") return;
-      a.status = !a.source ? "open" : !a.last_active || Date.now() - Date.parse(a.last_active) > LATE_H * 3600e3 ? "late" : "idle";
+      a.status = !a.source ? "open" : !oldest(a) || Date.now() - Date.parse(oldest(a)) > LATE_H * 3600e3 ? "late" : "idle";
     });
   }
   function assigned() { return data.agents.slice(0, 6).filter(function (a) { return a.source; }); }
@@ -215,8 +217,7 @@ import { qFeedback } from './find.js';
       }
     });
 
-    el("netSub").textContent = "Fig. 1 — " + assigned().length + " agents with a job, " + (ag.length - assigned().length) +
-      " free slots. A line shows what starts a job, or the file it reads and when that file was last written. Late means no run for over " + LATE_H + " hours.";
+    el("netSub").textContent = "Fig. 1 — " + assigned().length + " agents. A line shows what starts a job, or the file it reads and when that file was last written. Late means no run for over " + LATE_H + " hours.";
   }
   function fit() {
     var frame = el("frame");
@@ -279,7 +280,7 @@ import { qFeedback } from './find.js';
       tags.slice(0, 4).forEach(function (t) { tg.appendChild(h("span", "#" + t, "tg")); });
       c.appendChild(tg);
       if (a.summary) c.appendChild(h("div", a.summary, "wk-sum"));
-      c.appendChild(h("div", "last_active: " + fmt(a.last_active), "wk-foot"));
+      c.appendChild(h("div", a.parts ? Object.keys(a.parts).map(function (k) { return k + ": " + fmt(a.parts[k]); }).join(" · ") : "last_active: " + fmt(a.last_active), "wk-foot"));
       c.addEventListener("click", function () { select(i); });
       box.appendChild(c);
     });
@@ -403,7 +404,7 @@ import { qFeedback } from './find.js';
                  ["last brief", lr ? fmt(lr.finished_at || lr.started_at) : "–"],
                  ["next brief", brief && brief.next_run ? fmt(brief.next_run) : "–"]];
     var sm = ag.filter(function (a) { return a.summary; })[0];
-    late.forEach(function (a) { items.push([a.name + " last ran", a.last_active ? ago(a.last_active) : "never"]); });
+    late.forEach(function (a) { items.push([a.name + " last ran", oldest(a) ? ago(oldest(a)) : "never"]); });
     if (sm) items.push(["latest change", sm.summary.replace(/^\d+ \w+: /, "")]);
     var tr = el("tkTrack"); clear(tr);
     for (var r = 0; r < 6; r++) items.forEach(function (it) {

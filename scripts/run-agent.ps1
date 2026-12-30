@@ -1,4 +1,4 @@
-# Shared by the run-daily.ps1 of agents 02, 03 and 04: pull, run the generator, publish what it wrote.
+# Shared by the run-daily.ps1 of agents 02 and 03: pull, run the generator, publish what it wrote.
 # Exits 1 on failure. Never leaves the repo half way through a rebase (that would block every later run),
 # and only ever discards the generated files it was given, never other work in the folder.
 param([string]$Name, [string]$Script, [string[]]$Files, [string]$Message)
