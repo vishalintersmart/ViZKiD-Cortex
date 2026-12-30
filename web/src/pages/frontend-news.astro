@@ -58,10 +58,11 @@ const nav: [string, string][] = [["Overview","top"],["What's new","news"],["Skil
 
     <section id="advice"><div class="sec-head"><div class="st"><em>05</em>Your toolkit</div>
       <div class="cap">Agent 03 compares this news with what is installed on your PC. This part refreshes only when your PC runs its daily job.</div></div>
+      <p class="note" id="advOld" hidden></p>
       <div class="stk" id="stk"></div>
-      <ul class="list" id="adv"></ul><p class="empty" id="advE">nothing to act on</p>
-      <details class="cat" id="prompt"><summary>One prompt to apply the advice</summary>
-      <p>Open Claude Code in the ViZKiD-Cortex folder and paste this.</p>
+      <ul class="list" id="adv"></ul><p class="empty" id="advE">loading…</p>
+      <details class="cat" id="prompt" open><summary>One prompt to apply the advice</summary>
+      <p id="prHow">Open Claude Code in the ViZKiD-Cortex folder and paste this.</p>
       <div class="cmd"><pre id="pr" style="white-space:pre-wrap">loading…</pre><button type="button" id="prc">Copy</button></div></details>
       <details class="cat" id="history"><summary>Advice history</summary>
       <div class="card tw"><table><thead><tr><th>First seen</th><th>Advice</th><th>Status</th><th>Closed</th><th>Days</th></tr></thead><tbody id="hist"></tbody></table></div>
