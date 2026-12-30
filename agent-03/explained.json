@@ -272,7 +272,7 @@
    "level": "start",
    "what": "Small skills for animation and polish: choosing the right motion, timing and gestures, and reviewing them.",
    "use": "Making an interface feel smooth. Begin with `ask-emil`, which picks the right one.",
-   "watch": "There are over twenty. Turn off the ones you never use.",
+   "watch": "There are 17, after six were merged into others in December 2026. Turn off the ones you never use.",
    "install": [
     "npx skills@latest add emilkowalski/skills"
    ],
@@ -281,8 +281,7 @@
     "https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/"
    ],
    "match": [
-    "emil-design-eng",
-    "animate"
+    "emil-design-eng"
    ]
   },
   {
