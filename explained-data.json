@@ -1,25 +1,59 @@
 {
- "generated_at": "2026-12-30T01:22+05:30",
+ "generated_at": "2026-12-30T16:06+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 55,
-  "new_today": 2,
+  "new_today": 4,
   "tools": 51
  },
  "updates": [
   {
-   "id": "rel:thedotmack/claude-mem:v18.1.2",
+   "id": "rel:thedotmack/claude-mem:v18.2.0",
    "source": "rel:thedotmack/claude-mem",
    "group": "Tools",
    "label": "Claude Mem",
-   "title": "Claude Mem v18.1.2",
-   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.1.2",
-   "date": "2026-12-29",
+   "title": "Claude Mem v18.2.0",
+   "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.2.0",
+   "date": "2026-12-30",
    "what": "Saves notes from each session and brings them back later.",
    "points": [
-    "The worker no longer counts past turns by itself. To see the count, run `npx claude-mem observer backfill-titans`.",
-    "A count or backfill you start yourself now takes breaks, so live capture can get through while it runs.",
-    "Thanks to @AlexanderKrum666 for testing 18.1.1 on a 2 GB history and measuring what was lost. (#8473, for #8430)"
+    "Updates carry on when Claude Code refreshes another plugin. Until now, a refresh in the middle of an update made Claude-Mem stop and stay on the old version.",
+    "A Mac that goes to sleep during an update gets its full time when it wakes. The time asleep no longer counts.",
+    "When you share a story from `/me`, you can watch its film there and choose whether it goes along. The switch starts on for \"As it is\" and off for \"Cleaned\", because…"
+   ],
+   "relevant": false,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "id": "rel:safishamsi/graphify:v0.9.138",
+   "source": "rel:safishamsi/graphify",
+   "group": "Tools",
+   "label": "Graphify",
+   "title": "Graphify v0.9.138",
+   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.138",
+   "date": "2026-12-29",
+   "what": "Builds a map of your code so Claude can find things faster.",
+   "points": [
+    "terse `graphify def` and `graphify chain` read a node's source line by joining the node's `source_file` field to the graph root with no confinement check, so a crafted…",
+    "csharp A same-file `new Type()` or `new Ns.Type()` bound to whichever same-named type was declared last in the file, ignoring namespaces, because the lookup used a…",
+    "php A bare `foo()` call could bind to a same-named class method, and a later-defined method could shadow a real free function. PHP is now excluded from method binding…"
+   ],
+   "relevant": true,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "id": "rel:OthmanAdi/planning-with-files:v3.37.2",
+   "source": "rel:OthmanAdi/planning-with-files",
+   "group": "Tools",
+   "label": "Planning with Files",
+   "title": "Planning with Files v3.37.2",
+   "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.2",
+   "date": "2026-12-29",
+   "what": "Writes the plan and progress to files, so work survives a cleared or crashed session.",
+   "points": [
+    "GitHub Copilot now restores the selected plan and recent progress at session start. Previously it could load an old root plan while you were working in a named task.…",
+    "Updating a phase with `phase-status.sh` used to turn a shared plan into a private file. The script now preserves ordinary permission bits when it can keep the group. If…",
+    "A lone backtick before an HTML comment could make Pi, OpenCode and DeepSeek Harness count an old status inside the comment. The readers now check for a matching closing…"
    ],
    "relevant": false,
    "first_seen": "2026-12-30"
@@ -36,7 +70,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 89,
+   "stars": 188,
    "first_seen": "2026-12-30"
   },
   {
@@ -72,40 +106,6 @@
    ],
    "relevant": true,
    "first_seen": "2026-12-29"
-  },
-  {
-   "id": "rel:OthmanAdi/planning-with-files:v3.37.1",
-   "source": "rel:OthmanAdi/planning-with-files",
-   "group": "Tools",
-   "label": "Planning with Files",
-   "title": "Planning with Files v3.37.1",
-   "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.1",
-   "date": "2026-12-28",
-   "what": "Writes the plan and progress to files, so work survives a cleared or crashed session.",
-   "points": [
-    "You can now update `Phase 1b` in sh and PowerShell without renumbering later phases. The plan list counts it separately from `1`, `1B` and `10`. A plan with a finished…",
-    "The shell list now counts the first phase when a UTF-8 byte order mark precedes its heading.",
-    "In the OpenCode and DeepSeek Harness source builds, a name like `修复文档` or `مراجعة` now gets a separate folder under `.planning/`. Previously, removing every character…"
-   ],
-   "relevant": false,
-   "first_seen": "2026-12-29"
-  },
-  {
-   "id": "rel:safishamsi/graphify:v0.9.137",
-   "source": "rel:safishamsi/graphify",
-   "group": "Tools",
-   "label": "Graphify",
-   "title": "Graphify v0.9.137",
-   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.137",
-   "date": "2026-12-28",
-   "what": "Builds a map of your code so Claude can find things faster.",
-   "points": [
-    "`.blood` now parses with the tree-sitter-blood grammar when the optional `graphifyy[blood]` dependency is installed, falling back to the regex extractor otherwise…",
-    "Dotted calls now resolve where unambiguous: function-on-type (`Cart.new()`) binds to the type's method, full-path (`std.num.by_key()`) binds to the free function in…",
-    "A construction call in Python, JavaScript, TypeScript, PHP, and Ruby now links to the class's constructor (`init`, `constructor`, `construct`, `initialize`) when the…"
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-28"
   },
   {
    "id": "new:Aaaaq-as/quota-warmup",
@@ -514,7 +514,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 101,
+   "stars": 102,
    "first_seen": "2026-12-09"
   },
   {
@@ -529,7 +529,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1189,
+   "stars": 1196,
    "first_seen": "2026-12-09"
   },
   {
@@ -594,7 +594,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 85,
+   "stars": 86,
    "first_seen": "2026-12-04"
   },
   {
@@ -645,7 +645,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 162,
+   "stars": 176,
    "first_seen": "2026-12-02"
   },
   {
@@ -1030,8 +1030,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160905,
-   "pushed": "2026-12-29",
+   "stars": 160966,
+   "pushed": "2026-12-30",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -1061,7 +1061,7 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 132843,
+   "stars": 133440,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1090,7 +1090,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 73627,
+   "stars": 73737,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1113,7 +1113,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 134975,
+   "stars": 135212,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1144,7 +1144,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 175679,
+   "stars": 176191,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1169,7 +1169,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1121,
+   "stars": 1122,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1195,7 +1195,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1222,
+   "stars": 1226,
    "pushed": "2026-08-21",
    "archived": false
   },
@@ -1215,7 +1215,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2126,
+   "stars": 2129,
    "pushed": "2026-12-23",
    "archived": false
   },
@@ -1235,7 +1235,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 265,
+   "stars": 266,
    "pushed": "2026-09-26",
    "archived": false
   },
@@ -1280,7 +1280,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1563,
+   "stars": 1568,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1342,7 +1342,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 148684,
+   "stars": 149102,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1362,7 +1362,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 19157,
+   "stars": 19173,
    "pushed": "2026-12-22",
    "archived": false,
    "release": {
@@ -1433,7 +1433,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
    "installed": false,
-   "stars": 213458,
+   "stars": 213639,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1456,7 +1456,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 131967,
+   "stars": 132036,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1481,7 +1481,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55437,
+   "stars": 55524,
    "pushed": "2026-12-29",
    "archived": false
   },
@@ -1500,8 +1500,8 @@
    "match": [],
    "url": "https://21st.dev",
    "installed": false,
-   "stars": 7320,
-   "pushed": "2026-12-28",
+   "stars": 7331,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "v0.2.3",
@@ -1551,7 +1551,7 @@
     "animate"
    ],
    "installed": true,
-   "stars": 69168,
+   "stars": 69314,
    "pushed": "2026-12-28",
    "archived": false
   },
@@ -1592,7 +1592,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 3193,
+   "stars": 3209,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1631,7 +1631,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 543,
+   "stars": 547,
    "pushed": "2026-12-03",
    "archived": false
   },
@@ -1649,7 +1649,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1728,
+   "stars": 1730,
    "pushed": "2026-12-09",
    "archived": false
   },
@@ -1669,7 +1669,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 597,
+   "stars": 604,
    "pushed": "2026-11-24",
    "archived": false
   },
@@ -1692,8 +1692,8 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 64956,
-   "pushed": "2026-12-29",
+   "stars": 64996,
+   "pushed": "2026-12-30",
    "archived": false,
    "release": {
     "tag": "chrome-devtools-mcp-v1.17.0",
@@ -1717,7 +1717,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16271,
+   "stars": 16288,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1744,7 +1744,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41650,
+   "stars": 41669,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1800,7 +1800,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
    "installed": false,
-   "stars": 213458,
+   "stars": 213639,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1823,7 +1823,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67128,
+   "stars": 67151,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1850,7 +1850,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36513,
+   "stars": 36539,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1876,7 +1876,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 360571,
+   "stars": 361567,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1901,13 +1901,13 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 28865,
-   "pushed": "2026-12-28",
+   "stars": 28873,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
-    "tag": "v3.37.1",
-    "date": "2026-12-28",
-    "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.1"
+    "tag": "v3.37.2",
+    "date": "2026-12-29",
+    "url": "https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.2"
    }
   },
   {
@@ -1929,7 +1929,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 213458,
+   "stars": 213639,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1949,7 +1949,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 15575,
+   "stars": 15577,
    "pushed": "2026-12-16",
    "archived": false,
    "release": {
@@ -1978,7 +1978,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
    "installed": false,
-   "stars": 213458,
+   "stars": 213639,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -2001,8 +2001,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160905,
-   "pushed": "2026-12-29",
+   "stars": 160966,
+   "pushed": "2026-12-30",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -2027,7 +2027,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 345521,
+   "stars": 345777,
    "pushed": "2026-12-25",
    "archived": false,
    "release": {
@@ -2055,13 +2055,13 @@
     "claude-mem"
    ],
    "installed": false,
-   "stars": 124539,
-   "pushed": "2026-12-29",
+   "stars": 124614,
+   "pushed": "2026-12-30",
    "archived": false,
    "release": {
-    "tag": "v18.1.2",
-    "date": "2026-12-29",
-    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.1.2"
+    "tag": "v18.2.0",
+    "date": "2026-12-30",
+    "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.2.0"
    }
   },
   {
@@ -2082,8 +2082,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 129426,
-   "pushed": "2026-12-28",
+   "stars": 129533,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
     "tag": "v5.1.0",
@@ -2109,13 +2109,13 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 166403,
-   "pushed": "2026-12-28",
+   "stars": 166812,
+   "pushed": "2026-12-29",
    "archived": false,
    "release": {
-    "tag": "v0.9.137",
-    "date": "2026-12-28",
-    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.137"
+    "tag": "v0.9.138",
+    "date": "2026-12-29",
+    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.138"
    }
   },
   {
@@ -2132,8 +2132,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 331647,
-   "pushed": "2026-12-29",
+   "stars": 331934,
+   "pushed": "2026-12-30",
    "archived": false,
    "release": {
     "tag": "v2.2.3",
@@ -2181,7 +2181,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 1497,
+   "stars": 1498,
    "pushed": "2026-12-07",
    "archived": false
   },
@@ -2217,7 +2217,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 2041,
+   "stars": 2042,
    "pushed": "2026-11-05",
    "archived": false
   }
