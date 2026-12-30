@@ -223,174 +223,6 @@
  ],
  "skills": [
   {
-   "source": "emilkowalski/skills",
-   "command": "npx skills add emilkowalski/skills",
-   "note": "Animation and interface-polish family. Start with `ask-emil`, which routes you to the right one.",
-   "skills": [
-    {
-     "name": "animate",
-     "state": "Off",
-     "purpose": "Build one web animation, deciding purpose, tool, properties, curve and exit.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "animate-expo",
-     "state": "Off",
-     "purpose": "Animation and gestures in React Native and Expo.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "animation-performance",
-     "state": "Off",
-     "purpose": "Fix janky or dropped-frame animation.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "animation-vocabulary",
-     "state": "Off",
-     "purpose": "Turns a vague description of an effect into its exact name.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "apple-design",
-     "state": "Off",
-     "purpose": "Apple-style fluid, physical interaction on the web.",
-     "category": "Design and UI",
-     "curated": true
-    },
-    {
-     "name": "ask-emil",
-     "state": "Active",
-     "purpose": "Router: tells you which skill fits your situation.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "ask-sonner",
-     "state": "Off",
-     "purpose": "Guide to the Sonner toast library.",
-     "category": "Design and UI",
-     "curated": true
-    },
-    {
-     "name": "break-ui",
-     "state": "Off",
-     "purpose": "Stress-tests UI with worst-case data behind a toggle.",
-     "category": "Testing and quality",
-     "curated": true
-    },
-    {
-     "name": "choreograph",
-     "state": "Off",
-     "purpose": "Coordinate several elements animating together: staggers, entrances, view swaps.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "emil-design-eng",
-     "state": "Off",
-     "purpose": "Core philosophy for UI polish and component details.",
-     "category": "Design and UI",
-     "curated": true
-    },
-    {
-     "name": "find-animation-opportunities",
-     "state": "Off",
-     "purpose": "Finds places that should animate and proposes exact values.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "fix-layout-shift",
-     "state": "Active",
-     "purpose": "Finds and fixes layout shift, with before and after video.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "gestures",
-     "state": "Off",
-     "purpose": "Drag, swipe and sheet interactions that follow the finger and stay interruptible.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "improve-animations",
-     "state": "Off",
-     "purpose": "Read-only motion audit with prioritized plans for other agents.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "interrupt-ui",
-     "state": "Off",
-     "purpose": "Makes animations interruptible: finds ones that jump, restart or block clicks and fixes them.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "learn-taste",
-     "state": "Off",
-     "purpose": "Turns a session's design corrections into rules.",
-     "category": "Design and UI",
-     "curated": true
-    },
-    {
-     "name": "mobile-native",
-     "state": "Off",
-     "purpose": "Makes a web app feel native on a phone.",
-     "category": "Design and UI",
-     "curated": true
-    },
-    {
-     "name": "pick-ui-library",
-     "state": "Off",
-     "purpose": "Chooses a library from a curated list for a frontend task.",
-     "category": "Design and UI",
-     "curated": true
-    },
-    {
-     "name": "prototype",
-     "state": "Off",
-     "purpose": "Builds several different versions behind a live picker.",
-     "category": "Design and UI",
-     "curated": true
-    },
-    {
-     "name": "remove-animations",
-     "state": "Off",
-     "purpose": "Removes motion that has no purpose.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "review-animations",
-     "state": "Active",
-     "purpose": "Strict review of motion code against a craft bar.",
-     "category": "Animation and motion",
-     "curated": true
-    },
-    {
-     "name": "ui-research",
-     "state": "Off",
-     "purpose": "Researches how the best products solve a UI problem and gives one recommendation, optionally as a handoff prompt.",
-     "category": "Design and UI",
-     "curated": true
-    },
-    {
-     "name": "write-swift",
-     "state": "Off",
-     "purpose": "Modern Swift 6 and iOS code.",
-     "category": "Design and UI",
-     "curated": true
-    }
-   ]
-  },
-  {
    "source": "bencium/bencium-marketplace",
    "command": "npx skills add bencium/bencium-marketplace",
    "note": "Design, strategy and writing skills. The three UX designers disagree: `controlled` asks before every decision, `impact` just builds.",
@@ -512,6 +344,132 @@
      "state": "Off",
      "purpose": "Reviews work for engineering done for show.",
      "category": "Planning and process",
+     "curated": true
+    }
+   ]
+  },
+  {
+   "source": "emilkowalski/skills",
+   "command": "npx skills add emilkowalski/skills",
+   "note": "Animation and interface-polish family. Start with `ask-emil`, which routes you to the right one. Since 26 December 2026, `animate` is part of `emil-design-eng`, and the review, find, remove, interrupt and performance skills are part of `improve-animations`.",
+   "skills": [
+    {
+     "name": "animate-expo",
+     "state": "Off",
+     "purpose": "Animation and gestures in React Native and Expo.",
+     "category": "Animation and motion",
+     "curated": true
+    },
+    {
+     "name": "animation-vocabulary",
+     "state": "Off",
+     "purpose": "Turns a vague description of an effect into its exact name.",
+     "category": "Animation and motion",
+     "curated": true
+    },
+    {
+     "name": "apple-design",
+     "state": "Off",
+     "purpose": "Apple-style fluid, physical interaction on the web.",
+     "category": "Design and UI",
+     "curated": true
+    },
+    {
+     "name": "ask-emil",
+     "state": "Active",
+     "purpose": "Router: tells you which skill fits your situation.",
+     "category": "Animation and motion",
+     "curated": true
+    },
+    {
+     "name": "ask-sonner",
+     "state": "Off",
+     "purpose": "Guide to the Sonner toast library.",
+     "category": "Design and UI",
+     "curated": true
+    },
+    {
+     "name": "break-ui",
+     "state": "Off",
+     "purpose": "Stress-tests UI with worst-case data behind a toggle.",
+     "category": "Testing and quality",
+     "curated": true
+    },
+    {
+     "name": "choreograph",
+     "state": "Off",
+     "purpose": "Coordinate several elements animating together: staggers, entrances, view swaps.",
+     "category": "Animation and motion",
+     "curated": true
+    },
+    {
+     "name": "emil-design-eng",
+     "state": "Off",
+     "purpose": "Builds and polishes one piece of UI: whether it should animate, then curve, timing, exit and small details.",
+     "category": "Design and UI",
+     "curated": true
+    },
+    {
+     "name": "fix-layout-shift",
+     "state": "Active",
+     "purpose": "Finds and fixes layout shift, with before and after video.",
+     "category": "Animation and motion",
+     "curated": true
+    },
+    {
+     "name": "gestures",
+     "state": "Off",
+     "purpose": "Drag, swipe and sheet interactions that follow the finger and stay interruptible.",
+     "category": "Animation and motion",
+     "curated": true
+    },
+    {
+     "name": "improve-animations",
+     "state": "Off",
+     "purpose": "Works on motion you already have: `review`, `audit`, `find`, `remove`, `interrupt` or `performance`.",
+     "category": "Animation and motion",
+     "curated": true
+    },
+    {
+     "name": "learn-taste",
+     "state": "Off",
+     "purpose": "Turns a session's design corrections into rules.",
+     "category": "Design and UI",
+     "curated": true
+    },
+    {
+     "name": "mobile-native",
+     "state": "Off",
+     "purpose": "Makes a web app feel native on a phone.",
+     "category": "Design and UI",
+     "curated": true
+    },
+    {
+     "name": "pick-ui-library",
+     "state": "Off",
+     "purpose": "Chooses a library from a curated list for a frontend task.",
+     "category": "Design and UI",
+     "curated": true
+    },
+    {
+     "name": "prototype",
+     "state": "Off",
+     "purpose": "Builds several different versions behind a live picker.",
+     "category": "Design and UI",
+     "curated": true
+    },
+    {
+     "name": "ui-research",
+     "state": "Off",
+     "purpose": "Researches how the best products solve a UI problem and gives one recommendation, optionally as a handoff prompt.",
+     "category": "Design and UI",
+     "curated": true
+    },
+    {
+     "name": "write-swift",
+     "state": "Off",
+     "purpose": "Modern Swift 6 and iOS code.",
+     "category": "Design and UI",
      "curated": true
     }
    ]
@@ -1218,7 +1176,7 @@
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-30T17:08+05:30",
+  "checked_at": "2026-12-30T17:47+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1360,6 +1318,19 @@
   {
    "date": "2026-12-30",
    "added": [],
+   "removed": [
+    "animate",
+    "animation-performance",
+    "find-animation-opportunities",
+    "interrupt-ui",
+    "remove-animations",
+    "review-animations"
+   ],
+   "changed": []
+  },
+  {
+   "date": "2026-12-30",
+   "added": [],
    "removed": [],
    "changed": [
     "animate: Active → Off",
@@ -1485,7 +1456,7 @@
  "counts": {
   "plugins": 8,
   "cloud": 8,
-  "skills": 84
+  "skills": 78
  },
- "generated_at": "2026-12-30T17:08+05:30"
+ "generated_at": "2026-12-30T17:47+05:30"
 }
