@@ -62,6 +62,7 @@
    "name": "figma",
    "skills": 19,
    "version": "2.2.211",
+   "state": "Enabled",
    "purpose": "Figma to code and code to Figma, design systems, Code Connect, FigJam, Slides, motion, shaders. Needs the Figma tool server.",
    "skill_names": [
     "figma-3d-transforms",
@@ -89,6 +90,7 @@
    "name": "engineering",
    "skills": 9,
    "version": "1.2.1",
+   "state": "Disabled",
    "purpose": "Team workflows: architecture decision records, structured debugging, deploy checklists, docs, incident response, standup, system design, tech debt, test strategy.",
    "skill_names": [
     "architecture",
@@ -106,6 +108,7 @@
    "name": "design",
    "skills": 6,
    "version": "1.2.0",
+   "state": "Enabled",
    "purpose": "Accessibility audit (WCAG 2.1 AA), design critique, developer handoff specs, research synthesis, user research, UX copy.",
    "skill_names": [
     "accessibility-review",
@@ -120,6 +123,7 @@
    "name": "desktop-commander",
    "skills": 6,
    "version": "0.2.0",
+   "state": "Disabled",
    "purpose": "Persistent shells and REPLs, PC health check, MCP setup repair, Markdown knowledge base, Obsidian vault tools.",
    "skill_names": [
     "ai-tools-setup",
@@ -134,6 +138,7 @@
    "name": "cowork-plugin-management",
    "skills": 2,
    "version": "0.2.2",
+   "state": "Disabled",
    "purpose": "Create a new plugin or customize one for an organization's tools.",
    "skill_names": [
     "cowork-plugin-customizer",
@@ -144,6 +149,7 @@
    "name": "modern-web-guidance",
    "skills": 2,
    "version": "0.0.194",
+   "state": "Disabled",
    "purpose": "Best-practice search for HTML, CSS and client JS, plus Chrome extension (Manifest V3) guidance.",
    "skill_names": [
     "chrome-extensions",
@@ -154,6 +160,7 @@
    "name": "frontend-design",
    "skills": 1,
    "version": "1.1.1",
+   "state": "Enabled",
    "purpose": "Distinctive visual design guidance (also installed from the marketplace, disabled).",
    "skill_names": [
     "frontend-design"
@@ -163,6 +170,7 @@
    "name": "github",
    "skills": 0,
    "version": "",
+   "state": "Disabled",
    "purpose": "Tool server only: GitHub access. Currently fails to connect.",
    "skill_names": []
   }
@@ -221,35 +229,35 @@
    "skills": [
     {
      "name": "animate",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Build one web animation, deciding purpose, tool, properties, curve and exit.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "animate-expo",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Animation and gestures in React Native and Expo.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "animation-performance",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Fix janky or dropped-frame animation.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "animation-vocabulary",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Turns a vague description of an effect into its exact name.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "apple-design",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Apple-style fluid, physical interaction on the web.",
      "category": "Design and UI",
      "curated": true
@@ -263,35 +271,35 @@
     },
     {
      "name": "ask-sonner",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Guide to the Sonner toast library.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "break-ui",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Stress-tests UI with worst-case data behind a toggle.",
      "category": "Testing and quality",
      "curated": true
     },
     {
      "name": "choreograph",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Coordinate several elements animating together: staggers, entrances, view swaps.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "emil-design-eng",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Core philosophy for UI polish and component details.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "find-animation-opportunities",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Finds places that should animate and proposes exact values.",
      "category": "Animation and motion",
      "curated": true
@@ -305,56 +313,56 @@
     },
     {
      "name": "gestures",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Drag, swipe and sheet interactions that follow the finger and stay interruptible.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "improve-animations",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Read-only motion audit with prioritized plans for other agents.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "interrupt-ui",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Makes animations interruptible: finds ones that jump, restart or block clicks and fixes them.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "learn-taste",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Turns a session's design corrections into rules.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "mobile-native",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Makes a web app feel native on a phone.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "pick-ui-library",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Chooses a library from a curated list for a frontend task.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "prototype",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Builds several different versions behind a live picker.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "remove-animations",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Removes motion that has no purpose.",
      "category": "Animation and motion",
      "curated": true
@@ -368,14 +376,14 @@
     },
     {
      "name": "ui-research",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Researches how the best products solve a UI problem and gives one recommendation, optionally as a handoff prompt.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "write-swift",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Modern Swift 6 and iOS code.",
      "category": "Design and UI",
      "curated": true
@@ -389,35 +397,35 @@
    "skills": [
     {
      "name": "adaptive-communication",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Handles ambiguous or hedged requests.",
      "category": "Writing and content",
      "curated": true
     },
     {
      "name": "agentic-ux-design-relationship-centric-interfaces",
-     "state": "Active",
+     "state": "Off",
      "purpose": "UI for AI products that build memory and trust.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "bencium-aeo",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Content tuned for AI search citations.",
      "category": "Writing and content",
      "curated": true
     },
     {
      "name": "bencium-code-conventions",
-     "state": "Active",
+     "state": "Off",
      "purpose": "One author's code style and stack conventions.",
      "category": "Planning and process",
      "curated": true
     },
     {
      "name": "bencium-controlled-ux-designer",
-     "state": "Active",
+     "state": "Off",
      "purpose": "UI/UX guidance that asks before making design decisions.",
      "category": "Design and UI",
      "curated": true
@@ -431,14 +439,14 @@
     },
     {
      "name": "bencium-innovative-ux-designer",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Builds an original visual language from ten type-led directions.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "design-audit",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Visual audit and phased polish plan.",
      "category": "Design and UI",
      "curated": true
@@ -452,56 +460,56 @@
     },
     {
      "name": "eu-ai-act-reviewer",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Flags EU AI Act provisions with citations. Not legal advice.",
      "category": "Security and compliance",
      "curated": true
     },
     {
      "name": "human-architect-mindset",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Architectural thinking and problem decomposition.",
      "category": "Thinking and strategy",
      "curated": true
     },
     {
      "name": "hungarian-humanizer",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Removes AI markers from Hungarian text.",
      "category": "Writing and content",
      "curated": true
     },
     {
      "name": "insurgent-campaign",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Campaign strategy framework.",
      "category": "Thinking and strategy",
      "curated": true
     },
     {
      "name": "negentropy-lens",
-     "state": "Active",
+     "state": "Off",
      "purpose": "A lens for reducing disorder in a system.",
      "category": "Thinking and strategy",
      "curated": true
     },
     {
      "name": "renaissance-architecture",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Principles for building new solutions, not derivative ones.",
      "category": "Thinking and strategy",
      "curated": true
     },
     {
      "name": "ui-typography",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Typography guidance for interfaces.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "vanity-engineering-review",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Reviews work for engineering done for show.",
      "category": "Planning and process",
      "curated": true
@@ -522,21 +530,21 @@
     },
     {
      "name": "vercel-cli-with-tokens",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Vercel CLI using access tokens instead of login.",
      "category": "Frontend and React",
      "curated": true
     },
     {
      "name": "vercel-composition-patterns",
-     "state": "Active",
+     "state": "Off",
      "purpose": "React component composition patterns.",
      "category": "Frontend and React",
      "curated": true
     },
     {
      "name": "vercel-optimize",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Cost and performance tuning for deployed Vercel projects.",
      "category": "Frontend and React",
      "curated": true
@@ -550,14 +558,14 @@
     },
     {
      "name": "vercel-react-native-skills",
-     "state": "Active",
+     "state": "Off",
      "purpose": "React Native guidance.",
      "category": "Frontend and React",
      "curated": true
     },
     {
      "name": "vercel-react-view-transitions",
-     "state": "Active",
+     "state": "Off",
      "purpose": "React View Transition API for native-feeling animation.",
      "category": "Animation and motion",
      "curated": true
@@ -571,7 +579,7 @@
     },
     {
      "name": "writing-guidelines",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Reviews docs against a writing handbook.",
      "category": "Writing and content",
      "curated": true
@@ -581,25 +589,25 @@
   {
    "source": "addyosmani/agent-skills",
    "command": "npx skills add addyosmani/agent-skills",
-   "note": "Engineering process skills. Four are live; the rest sit in `~/.claude/skills-disabled`. The same content ships in the Addy plugin, so install one or the other.",
+   "note": "Engineering process skills. The same content ships in the Addy plugin, so install one or the other.",
    "skills": [
     {
      "name": "browser-testing-with-devtools",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Real-browser debugging through Chrome DevTools.",
      "category": "Frontend and React",
      "curated": true
     },
     {
      "name": "performance-optimization",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Frontend, backend and query performance.",
      "category": "Frontend and React",
      "curated": true
     },
     {
      "name": "test-driven-development",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Red, green, refactor loop.",
      "category": "Testing and quality",
      "curated": true
@@ -648,56 +656,56 @@
    "skills": [
     {
      "name": "gsap-core",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Tweens, easing, stagger, matchMedia.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "gsap-frameworks",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Vue, Svelte and other frameworks.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "gsap-performance",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Smooth 60fps animation.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "gsap-plugins",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Flip, Draggable, SplitText and other plugins.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "gsap-react",
-     "state": "Active",
+     "state": "Off",
      "purpose": "The useGSAP hook and cleanup.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "gsap-scrolltrigger",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Scroll-linked animation and pinning.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "gsap-timeline",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Sequencing with timelines.",
      "category": "Animation and motion",
      "curated": true
     },
     {
      "name": "gsap-utils",
-     "state": "Active",
+     "state": "Off",
      "purpose": "clamp, mapRange, snap and other helpers.",
      "category": "Animation and motion",
      "curated": true
@@ -711,28 +719,28 @@
    "skills": [
     {
      "name": "remotion-best-practices",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Router for all Remotion skills: picks the right one for a video task.",
      "category": "Video",
      "curated": true
     },
     {
      "name": "remotion-create",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Start a new Remotion video project.",
      "category": "Video",
      "curated": true
     },
     {
      "name": "remotion-docs",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Search the Remotion documentation.",
      "category": "Video",
      "curated": true
     },
     {
      "name": "remotion-render",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Export a Remotion video, still image or editable timeline.",
      "category": "Video",
      "curated": true
@@ -746,7 +754,7 @@
    "skills": [
     {
      "name": "hallmark",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Builds new websites and pages that look designed, not generated. Opt-in only.",
      "category": "Design and UI",
      "curated": true
@@ -760,7 +768,7 @@
    "skills": [
     {
      "name": "glassyui",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Build or restyle React, Next.js and Expo screens with the Glassy UI glass components.",
      "category": "Design and UI",
      "curated": true
@@ -774,7 +782,7 @@
    "skills": [
     {
      "name": "avoid-ai-design",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Audits and rewrites UI to remove generic AI design patterns.",
      "category": "Design and UI",
      "curated": true
@@ -788,7 +796,7 @@
    "skills": [
     {
      "name": "shadcn",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Add, fix, style and compose shadcn/ui components and presets (official skill).",
      "category": "Design and UI",
      "curated": true
@@ -802,7 +810,7 @@
    "skills": [
     {
      "name": "find-skills",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Finds and installs skills when you ask how to do something.",
      "category": "Skills tooling",
      "curated": true
@@ -816,21 +824,21 @@
    "skills": [
     {
      "name": "banner-design",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Social, ad and web banners.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "brand",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Brand voice and visual identity.",
      "category": "Design and UI",
      "curated": true
     },
     {
      "name": "design",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Brand identity, logos, banners, slides and icons.",
      "category": "Design and UI",
      "curated": true
@@ -858,14 +866,14 @@
     },
     {
      "name": "security-audit",
-     "state": "Active",
+     "state": "Off",
      "purpose": "Security review and pen-test guidance.",
      "category": "Security and compliance",
      "curated": true
     },
     {
      "name": "slides",
-     "state": "Active",
+     "state": "Off",
      "purpose": "HTML presentations with Chart.js.",
      "category": "Design and UI",
      "curated": true
@@ -901,7 +909,7 @@
   {
    "name": "playwright",
    "use": "Scripted browser automation and testing.",
-   "note": "Installed twice; keep one."
+   "note": "Switched off on this PC. Turn on in `/plugin` if you need it."
   },
   {
    "name": "context7",
@@ -921,7 +929,7 @@
   {
    "name": "github",
    "use": "Repos, issues and pull requests.",
-   "note": "Fails with a malformed Authorization header. Re-enter the token."
+   "note": "Switched off on this PC. The `gh` command line tool does the same jobs."
   },
   {
    "name": "gmail, google calendar, claude docs",
@@ -936,12 +944,12 @@
   {
    "name": "desktop-commander",
    "use": "Persistent terminals and file tools beyond the workspace.",
-   "note": "Built-in shell and file tools cover most needs."
+   "note": "Switched off on this PC. Built-in shell and file tools cover most needs."
   },
   {
    "name": "openai-image",
    "use": "Generate images with OpenAI gpt-image from Claude Code (tool generate_image). Saved to your Pictures folder; quality defaults to low to keep cost down.",
-   "note": "Add once: claude mcp add-json openai-image --scope user '{\"command\":\"cmd\",\"args\":[\"/c\",\"npx\",\"-y\",\"openai-image-mcp-for-claude\"]}' (Windows; run it in PowerShell, since Git Bash rewrites /c). Needs OPENAI_API_KEY. Remove: claude mcp remove openai-image -s user."
+   "note": "Not connected on this PC right now. Add once: claude mcp add-json openai-image --scope user '{\"command\":\"cmd\",\"args\":[\"/c\",\"npx\",\"-y\",\"openai-image-mcp-for-claude\"]}' (Windows; run it in PowerShell, since Git Bash rewrites /c). Needs OPENAI_API_KEY. Remove: claude mcp remove openai-image -s user. Full steps: the Claude + OpenAI Image Guide page."
   },
   {
    "name": "figma-dev-mode-mcp-server",
@@ -953,7 +961,7 @@
   {
    "job": "Remove the AI look from UI",
    "tools": "`unslop`, `avoid-ai-design`, `impeccable`, `frontend-design`, `design-audit`",
-   "keep": "`impeccable` and `unslop`"
+   "keep": "`impeccable`"
   },
   {
    "job": "Build a distinctive UI",
@@ -972,7 +980,7 @@
   },
   {
    "job": "Browser control",
-   "tools": "claude-in-chrome, Chrome DevTools, Chrome DevTools mobile, two Playwright servers",
+   "tools": "claude-in-chrome, Chrome DevTools, Playwright",
    "keep": "DevTools plus one automation server"
   },
   {
@@ -1206,11 +1214,11 @@
    "env": "OPENAI_API_KEY",
    "needed_by": "openai-image",
    "how": "Create a key at platform.openai.com. It is billed per image and is separate from a ChatGPT subscription. Set it as an environment variable (or the file %APPDATA%\\openai\\api_key), then restart Claude Code.",
-   "set": false
+   "set": true
   }
  ],
  "freshness": {
-  "checked_at": "2026-12-30T15:34+05:30",
+  "checked_at": "2026-12-30T17:08+05:30",
   "checks": [
    {
     "label": "Windows PowerShell install command",
@@ -1276,10 +1284,15 @@
     "label": "Gemini tool: image model (Claude + Gemini Guide)",
     "url": "https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-cli/SKILL.md",
     "status": "ok"
+   },
+   {
+    "label": "Add an MCP server from JSON (Claude + OpenAI Image Guide)",
+    "url": "https://code.claude.com/docs/en/mcp.md",
+    "status": "ok"
    }
   ],
   "claude_latest": "2.1.358",
-  "claude_local": "2.1.353",
+  "claude_local": "2.1.358",
   "winget": {
    "Node.js (current LTS)": true,
    "Git": true,
@@ -1345,6 +1358,79 @@
  },
  "changes": [
   {
+   "date": "2026-12-30",
+   "added": [],
+   "removed": [],
+   "changed": [
+    "animate: Active → Off",
+    "animate-expo: Active → Off",
+    "animation-performance: Active → Off",
+    "animation-vocabulary: Active → Off",
+    "apple-design: Active → Off",
+    "ask-sonner: Active → Off",
+    "break-ui: Active → Off",
+    "choreograph: Active → Off",
+    "emil-design-eng: Active → Off",
+    "find-animation-opportunities: Active → Off",
+    "gestures: Active → Off",
+    "improve-animations: Active → Off",
+    "interrupt-ui: Active → Off",
+    "learn-taste: Active → Off",
+    "mobile-native: Active → Off",
+    "pick-ui-library: Active → Off",
+    "prototype: Active → Off",
+    "remove-animations: Active → Off",
+    "ui-research: Active → Off",
+    "write-swift: Active → Off",
+    "adaptive-communication: Active → Off",
+    "agentic-ux-design-relationship-centric-interfaces: Active → Off",
+    "bencium-aeo: Active → Off",
+    "bencium-code-conventions: Active → Off",
+    "bencium-controlled-ux-designer: Active → Off",
+    "bencium-innovative-ux-designer: Active → Off",
+    "design-audit: Active → Off",
+    "eu-ai-act-reviewer: Active → Off",
+    "human-architect-mindset: Active → Off",
+    "hungarian-humanizer: Active → Off",
+    "insurgent-campaign: Active → Off",
+    "negentropy-lens: Active → Off",
+    "renaissance-architecture: Active → Off",
+    "ui-typography: Active → Off",
+    "vanity-engineering-review: Active → Off",
+    "vercel-cli-with-tokens: Active → Off",
+    "vercel-composition-patterns: Active → Off",
+    "vercel-optimize: Active → Off",
+    "vercel-react-native-skills: Active → Off",
+    "vercel-react-view-transitions: Active → Off",
+    "writing-guidelines: Active → Off",
+    "browser-testing-with-devtools: Active → Off",
+    "performance-optimization: Active → Off",
+    "test-driven-development: Active → Off",
+    "gsap-core: Active → Off",
+    "gsap-frameworks: Active → Off",
+    "gsap-performance: Active → Off",
+    "gsap-plugins: Active → Off",
+    "gsap-react: Active → Off",
+    "gsap-scrolltrigger: Active → Off",
+    "gsap-timeline: Active → Off",
+    "gsap-utils: Active → Off",
+    "remotion-best-practices: Active → Off",
+    "remotion-create: Active → Off",
+    "remotion-docs: Active → Off",
+    "remotion-render: Active → Off",
+    "hallmark: Active → Off",
+    "glassyui: Active → Off",
+    "avoid-ai-design: Active → Off",
+    "shadcn: Active → Off",
+    "find-skills: Active → Off",
+    "banner-design: Active → Off",
+    "brand: Active → Off",
+    "design: Active → Off",
+    "security-audit: Active → Off",
+    "slides: Active → Off"
+   ]
+  },
+  {
    "date": "2026-12-21",
    "added": [
     "claude-md-management@claude-plugins-official",
@@ -1401,5 +1487,5 @@
   "cloud": 8,
   "skills": 84
  },
- "generated_at": "2026-12-30T15:34+05:30"
+ "generated_at": "2026-12-30T17:08+05:30"
 }
