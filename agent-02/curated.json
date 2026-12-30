@@ -254,7 +254,7 @@
   {
    "name": "openai-image",
    "use": "Generate images with OpenAI gpt-image from Claude Code (tool generate_image). Saved to your Pictures folder; quality defaults to low to keep cost down.",
-   "note": "Add once: claude mcp add-json openai-image --scope user '{\"command\":\"cmd\",\"args\":[\"/c\",\"npx\",\"-y\",\"openai-image-mcp-for-claude\"]}' (Windows; run it in PowerShell, since Git Bash rewrites /c). Needs OPENAI_API_KEY. Remove: claude mcp remove openai-image -s user."
+   "note": "Add once: claude mcp add-json openai-image --scope user '{\"command\":\"cmd\",\"args\":[\"/c\",\"npx\",\"-y\",\"openai-image-mcp-for-claude\"]}' (Windows; run it in PowerShell, since Git Bash rewrites /c). Needs OPENAI_API_KEY. Remove: claude mcp remove openai-image -s user. Full steps: the Claude + OpenAI Image Guide page."
   }
  ],
  "overlaps": [
@@ -639,6 +639,11 @@
    "label": "Gemini tool: image model (Claude + Gemini Guide)",
    "url": "https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-cli/SKILL.md",
    "contains": "gemini-nano-banana-3"
+  },
+  {
+   "label": "Add an MCP server from JSON (Claude + OpenAI Image Guide)",
+   "url": "https://code.claude.com/docs/en/mcp.md",
+   "contains": "claude mcp add-json"
   }
  ],
  "reviewed": [

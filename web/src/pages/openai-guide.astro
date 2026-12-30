@@ -1,0 +1,178 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CopyBlock from '../components/CopyBlock.astro';
+const nav: [string, string][] = [["Overview", "top"], ["What this is", "what"], ["What it costs", "cost"], ["Set it up", "setup"], ["Test it", "test"], ["Use it well", "use"], ["Stay safe", "safe"], ["Fix problems", "fix"], ["Remove or change it", "remove"], ["Sources", "sources"]];
+---
+<Layout
+  title="Claude + OpenAI Image Guide"
+  crumb="openai-guide"
+  heading="Claude + OpenAI Image Guide"
+  lead="Let Claude Code make images by calling OpenAI's image model for you, set up once for every project."
+  nav={nav}
+  footer="Hand-written guide. Prices are from OpenAI's image guide on 30 December 2026; check the pricing page before a big job. The setup was run on a real PC, but no image was generated with a live key. Never put a real key on this page."
+>
+    <section id="what">
+      <div class="sec-head"><div class="st"><em>01</em>What this is</div>
+        <div class="cap">Claude cannot make photos by itself. This adds one tool, <code>generate_image</code>, that sends your prompt to OpenAI and saves the picture on your PC.</div></div>
+      <div class="cols">
+        <div class="card"><h3>1. You ask Claude</h3><p>"Make a hero image for this page, landscape."</p></div>
+        <div class="card"><h3>2. Claude calls the tool</h3><p>The MCP server <code>openai-image</code> runs on your PC and sends the prompt to OpenAI.</p></div>
+        <div class="card"><h3>3. OpenAI draws it</h3><p>The image comes back and is saved as a file, in your Pictures folder or the path Claude is given.</p></div>
+        <div class="card"><h3>4. Claude carries on</h3><p>It sees a small preview and tells you the file path, then uses the file in your page.</p></div>
+      </div>
+      <div class="note"><b>A ChatGPT subscription does not work here.</b> ChatGPT Plus or Pro and the OpenAI API are billed separately. You need an <b>API key</b> from platform.openai.com with its own credit. The tool is an MCP server, so it works in Claude Code on your own computer.</div>
+    </section>
+
+    <section id="cost">
+      <div class="sec-head"><div class="st"><em>02</em>What it costs</div>
+        <div class="cap">OpenAI charges per image. Quality is the big lever, so the tool defaults to <code>low</code>.</div></div>
+      <div class="card tw"><table>
+        <thead><tr><th>Quality</th><th>Square 1024x1024</th><th>Landscape or portrait</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td><code>low</code></td><td>About $0.006</td><td>About $0.005</td><td>Drafts and trying ideas</td></tr>
+          <tr><td><code>medium</code></td><td>About $0.053</td><td>About $0.041</td><td>Most finished work</td></tr>
+          <tr><td><code>high</code></td><td>About $0.211</td><td>About $0.165</td><td>The final image only</td></tr>
+        </tbody>
+      </table></div>
+      <p>Prices are for the <code>gpt-image-2</code> model on 30 December 2026. Example: 20 low drafts and 3 high finals cost about $0.75. <b>Try ideas at low, make only the final one at high.</b></p>
+      <div class="note">Add credit to your OpenAI account first, and set a monthly spend limit in its billing settings. If a key leaks, the limit is what protects you.</div>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><div class="st"><em>03</em>Set it up</div>
+        <div class="cap">About ten minutes, once per computer. Run these in <b>PowerShell</b> yourself, not through Claude, so the key never enters a chat.</div></div>
+
+      <h3>1. Check Node.js</h3>
+      <p>The server starts through <code>npx</code>, which comes with Node.js 20 or newer.</p>
+      <CopyBlock code={"node --version"} />
+      <p>If it is missing or older than 20: <code>winget install OpenJS.NodeJS.LTS</code>, then open a new terminal.</p>
+
+      <h3>2. Create an OpenAI API key</h3>
+      <ol class="pts">
+        <li>Sign in at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>. This is the API site, not chatgpt.com.</li>
+        <li>Add credit in the billing settings and set a monthly limit.</li>
+        <li>Choose <b>Create new secret key</b>, name it (for example <code>claude-code-pc</code>) and copy it. It starts with <code>sk-</code> and is shown only once.</li>
+      </ol>
+      <p>Keep the key in your clipboard for step 4. Do not paste it into Claude, a note or a screenshot.</p>
+
+      <h3>3. Register the server for every project</h3>
+      <p>Use <code>add-json</code>. It avoids a Windows problem: in Git Bash the <code>/c</code> in <code>cmd /c</code> is rewritten to <code>C:/</code> and the server times out. PowerShell passes it correctly.</p>
+      <CopyBlock code={"claude mcp add-json openai-image --scope user '{\"command\":\"cmd\",\"args\":[\"/c\",\"npx\",\"-y\",\"openai-image-mcp-for-claude\"]}'"} />
+      <p><code>--scope user</code> makes it available in all your projects. On Mac or Linux use <code>claude mcp add openai-image --scope user -- npx -y openai-image-mcp-for-claude</code> instead.</p>
+      <CopyBlock code={"claude mcp get openai-image"} />
+      <p>You should see <code>Status: Connected</code>. It connects before a key exists, so this does not prove the key works.</p>
+
+      <h3>4. Save the key</h3>
+      <p>Pick <b>one</b> way. The file is the one to use.</p>
+      <h4>Way A: a key file (recommended)</h4>
+      <p>PowerShell asks for the key and writes it to a file. The key is never typed into a command, so it stays out of your shell history.</p>
+      <CopyBlock code={"New-Item -ItemType Directory -Force \"$env:APPDATA\\openai\" | Out-Null\nRead-Host \"OpenAI API key\" | Set-Content -NoNewline -Encoding ascii \"$env:APPDATA\\openai\\api_key\""} />
+      <p>The file is <code>%APPDATA%\openai\api_key</code> and holds only the key. The server finds it by itself.</p>
+      <h4>Way B: an environment variable</h4>
+      <CopyBlock code={"setx OPENAI_API_KEY \"sk-...\""} />
+      <p>Replace <code>sk-...</code> with your key. This is quicker but weaker: the key lands in your PowerShell history, and every program you run can read it. The variable exists only in terminals opened <b>after</b> you run it. If you used this, clear the history line (<code>Clear-History</code>) and close the window.</p>
+      <p>If both exist, the variable wins over the file.</p>
+
+      <h3>5. Restart Claude Code</h3>
+      <p>Quit Claude Code completely and start it again so the server starts with the key. Type <code>/mcp</code>: <code>openai-image</code> should be listed as connected.</p>
+
+      <h3>Other install routes (not tested here)</h3>
+      <p>The author has since renamed the project <code>image-gen-for-claude</code> and added a Claude Code plugin that asks for the key in a form and keeps it in the system keychain, which is safer than a file. At the time of writing the old npm name above still works, and the new npm name was not yet on the npm registry. Read the <a href="https://github.com/Ozaiy/image-gen-for-claude" target="_blank" rel="noopener">project page</a> before you switch.</p>
+    </section>
+
+    <section id="test">
+      <div class="sec-head"><div class="st"><em>04</em>Test it</div>
+        <div class="cap">Start with a cheap one.</div></div>
+      <CopyBlock code={"Use the openai-image tool to make one low-quality draft of a simple coffee cup icon on a plain background. Tell me the file path."} />
+      <p>Claude calls <code>generate_image</code> and replies with a path. Open the file to check it. If it works, the cost was under one cent.</p>
+      <div class="note">The first call may ask your permission to use the tool. That is normal. Choose the option for this session, not "always", until you are happy with how it behaves.</div>
+    </section>
+
+    <section id="use">
+      <div class="sec-head"><div class="st"><em>05</em>Use it well</div>
+        <div class="cap">What you can ask for.</div></div>
+      <div class="card tw"><table>
+        <thead><tr><th>Setting</th><th>Options</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>quality</code></td><td>low, medium, high</td><td>low</td></tr>
+          <tr><td><code>size</code></td><td>1024x1024, 1536x1024 (landscape), 1024x1536 (portrait)</td><td>1024x1024</td></tr>
+          <tr><td><code>background</code></td><td>auto, opaque, transparent (for logos)</td><td>auto</td></tr>
+          <tr><td><code>output_format</code></td><td>png, jpeg, webp</td><td>png</td></tr>
+          <tr><td><code>output_path</code></td><td>A file or folder to save to</td><td>Your Pictures folder</td></tr>
+        </tbody>
+      </table></div>
+      <h3>A good request</h3>
+      <CopyBlock code={"Use the openai-image tool. Make a landscape hero image for the home page:\na developer at a desk at night, green light behind, empty space on the left for a title.\nShow me the prompt first and wait for my OK. Make it at low quality, save it in public/images/hero-draft.png.\nAfter I pick one, make the final at high quality."} />
+      <ul class="pts">
+        <li><b>Approve the prompt first.</b> Each try costs money.</li>
+        <li><b>Give a path inside the project</b>, such as <code>public/images/hero.png</code>, so you do not hunt through Pictures.</li>
+        <li><b>Put titles in HTML</b>, not in the picture, so you can edit and translate them. If text must be in the image, give the exact words in quotation marks and check the spelling.</li>
+        <li><b>Icons, logos and charts:</b> ask for SVG instead. It is free, sharp and editable.</li>
+        <li><b>Name the tool</b> ("Use the openai-image tool") if Claude tries to draw with code instead.</li>
+        <li>Change the default folder with the <code>OPENAI_IMAGE_OUTPUT_DIR</code> variable.</li>
+        <li><b>Rights:</b> check OpenAI's terms and your client's wishes before you use generated images in client work. Say so if the client asks whether images were made by AI.</li>
+      </ul>
+    </section>
+
+    <section id="safe">
+      <div class="sec-head"><div class="st"><em>06</em>Stay safe</div>
+        <div class="cap">A leaked key lets other people spend your money.</div></div>
+      <ul class="pts">
+        <li><b>Never paste the key</b> into a chat, CLAUDE.md, code, a screenshot or a commit. This guide only names the variable, <code>OPENAI_API_KEY</code>.</li>
+        <li><b>If it leaks:</b> delete the key on platform.openai.com/api-keys, create a new one, and save it again (step 4).</li>
+        <li><b>Set a spend limit</b> and a small amount of credit while you learn.</li>
+        <li><b>Your prompts leave your PC.</b> They go to OpenAI. Do not put confidential client details in a prompt.</li>
+        <li><b>The package is third party.</b> It was read before install and only contacts OpenAI, but <code>npx -y</code> fetches its newest version each time it starts. If that worries you, pin a version: replace the package name with <code>openai-image-mcp-for-claude@0.5.0</code>.</li>
+      </ul>
+    </section>
+
+    <section id="fix">
+      <div class="sec-head"><div class="st"><em>07</em>Fix problems</div>
+        <div class="cap">Start with <code>claude mcp get openai-image</code> and <code>/mcp</code>.</div></div>
+      <div class="card tw"><table>
+        <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>Status: Failed to connect, timed out</td><td style="white-space:normal">Usually the <code>/c</code> problem. Remove it and add it again from PowerShell with <code>add-json</code> (step 3). Also check <code>node --version</code>.</td></tr>
+          <tr><td>The tool says no key was found</td><td style="white-space:normal">Its message lists the exact paths it checked. Make sure <code>%APPDATA%\openai\api_key</code> exists and holds only the key, or open a new terminal if you used <code>setx</code>. Then restart Claude Code.</td></tr>
+          <tr><td>Error 401, invalid key</td><td style="white-space:normal">The key was copied wrongly, has a space or new line, or was deleted. Create a new key and save it again.</td></tr>
+          <tr><td>Billing or quota error</td><td style="white-space:normal">Your credit is used up or your monthly limit was reached. Add credit or raise the limit on platform.openai.com.</td></tr>
+          <tr><td>An error about organization verification</td><td style="white-space:normal">Some image models need a verified OpenAI organization. Verify it in your OpenAI organization settings, or ask Claude to use another OpenAI image model. This could not be confirmed from OpenAI's pages when this guide was written.</td></tr>
+          <tr><td>Blocked by moderation</td><td style="white-space:normal">OpenAI refused the prompt. Reword it.</td></tr>
+          <tr><td>The tool does not appear in Claude</td><td style="white-space:normal">Quit and restart Claude Code. Run <code>claude mcp list</code> and look for <code>openai-image</code>.</td></tr>
+          <tr><td>Claude cannot find the saved image</td><td style="white-space:normal">Ask for a full path inside your project. Relative paths are saved under the Pictures folder, not the project.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="remove">
+      <div class="sec-head"><div class="st"><em>08</em>Remove or change it</div>
+        <div class="cap">Everything this guide did can be undone.</div></div>
+      <CopyBlock code={"claude mcp remove openai-image -s user"} />
+      <p>Then delete the key file, and delete the key itself on platform.openai.com so it cannot be used again:</p>
+      <CopyBlock code={"Remove-Item \"$env:APPDATA\\openai\\api_key\""} />
+      <p>If you used <code>setx</code>: <code>[Environment]::SetEnvironmentVariable('OPENAI_API_KEY', $null, 'User')</code>.</p>
+    </section>
+
+    <section id="sources">
+      <div class="sec-head"><div class="st"><em>09</em>Sources</div>
+        <div class="cap">Official pages and the package's own page. Prices and model names change, so check these first.</div></div>
+      <ul class="pts">
+        <li><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">OpenAI: image generation guide</a> and <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">pricing</a></li>
+        <li><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI API keys</a></li>
+        <li><a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety" target="_blank" rel="noopener">OpenAI: API key safety</a></li>
+        <li><a href="https://github.com/Ozaiy/image-gen-for-claude" target="_blank" rel="noopener">The MCP server's project page</a> (third party, MIT licence)</li>
+        <li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code: connect to MCP servers</a></li>
+      </ul>
+    </section>
+</Layout>
+
+<style is:global>
+  .pts{margin:.6rem 0 0;padding-left:1.1rem}.pts li{margin:.35rem 0}.pts a{display:inline-block;min-height:24px;line-height:24px}
+  main td{white-space:normal;overflow-wrap:anywhere}
+  @media (max-width:640px){
+    main thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    main table,main tbody,main tr,main td{display:block;width:auto;min-width:0}
+    main tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+    main td,main td:first-child{padding:2px 0;border:0;white-space:normal}
+  }
+</style>
