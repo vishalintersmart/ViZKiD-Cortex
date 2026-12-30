@@ -2,10 +2,10 @@
   "agent": "Daily Email Brief Agent",
   "schedule": "Every day at 9:30 AM IST",
   "state": "success",
-  "updated_at": "2026-12-30T04:25:00Z",
+  "updated_at": "2026-12-30T11:58:48Z",
   "next_run": "2026-12-31T04:00:00Z",
   "last_run": {
-    "started_at": "2026-12-30T04:01:30Z",
+    "started_at": "2026-12-30T04:00:00Z",
     "finished_at": "2026-12-30T04:02:07Z",
     "status": "success",
     "threads_reviewed": null,
