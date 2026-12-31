@@ -183,6 +183,38 @@
  ],
  "items": [
   {
+   "id": "vercel:https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+   "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+   "date": "2026-12-30",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-31",
+   "relevant": false,
+   "why": ""
+  },
+  {
+   "id": "vercel:https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography",
+   "source": "vercel",
+   "group": "Platforms",
+   "label": "Vercel changelog",
+   "title": "Vercel’s response to the NSA guidance on post-quantum cryptography",
+   "url": "https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography",
+   "date": "2026-12-30",
+   "summary": "",
+   "points": [],
+   "breaking": false,
+   "security": false,
+   "first_seen": "2026-12-31",
+   "relevant": false,
+   "why": ""
+  },
+  {
    "id": "vercel:https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
    "source": "vercel",
    "group": "Platforms",
@@ -353,38 +385,6 @@
    "label": "Vercel changelog",
    "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
    "url": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
-   "date": "2026-12-24",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-30",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vercel:https://vercel.com/blog/nitro-v3-on-vercel",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Nitro v3 on Vercel",
-   "url": "https://vercel.com/blog/nitro-v3-on-vercel",
-   "date": "2026-12-24",
-   "summary": "",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-30",
-   "relevant": false,
-   "why": ""
-  },
-  {
-   "id": "vercel:https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
-   "source": "vercel",
-   "group": "Platforms",
-   "label": "Vercel changelog",
-   "title": "Building vgpu, a WebGPU library designed by and for agents",
-   "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
    "date": "2026-12-24",
    "summary": "",
    "points": [],
@@ -1745,42 +1745,6 @@
    "first_seen": "2026-12-18",
    "relevant": false,
    "why": ""
-  },
-  {
-   "id": "playwright-mcp:https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.84",
-   "source": "playwright-mcp",
-   "group": "MCP",
-   "label": "Playwright MCP releases",
-   "title": "v0.0.84",
-   "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.84",
-   "date": "2026-10-31",
-   "summary": "✨ Highlights 👥 Separate sessions in one browser — work with multiple accounts without sharing their cookies or storage. browser_tabs with action: \"new\" now accepts isolatedContext: \"<name>\" : tabs with the same name share a context, while different names…",
-   "points": [
-    "👥 Separate sessions in one browser — work with multiple accounts without sharing their cookies or storage. browser_tabs with action: \"new\" now…",
-    "🙈 Redact runtime values in URLs ( #1791 ) — session and grant values minted at runtime cannot be listed in a secrets file ahead of time.…",
-    "🔎 Bound find results ( microsoft/playwright#42077 ) — common search terms no longer have to fill the response with every match. browser_find accepts…"
-   ],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-16",
-   "relevant": true,
-   "why": "you use playwright"
-  },
-  {
-   "id": "astro:https://astro.build/blog/whats-new-october-2026/",
-   "source": "astro",
-   "group": "Frameworks",
-   "label": "Astro blog",
-   "title": "What's new in Astro - October 2026",
-   "url": "https://astro.build/blog/whats-new-october-2026/",
-   "date": "2026-10-31",
-   "summary": "October 2026 - Astro 7.4, conference talks, and more!",
-   "points": [],
-   "breaking": false,
-   "security": false,
-   "first_seen": "2026-12-18",
-   "relevant": false,
-   "why": ""
   }
  ],
  "catalogs": [
@@ -1953,20 +1917,7 @@
    "new": []
   }
  ],
- "advice": [
-  {
-   "kind": "update",
-   "target": "emilkowalski/skills",
-   "title": "6 new change(s) in emilkowalski/skills",
-   "why": "You use 23 skills from here. Refresh with `npx skills add emilkowalski/skills` and check the guide's purpose lines.",
-   "evidence": [
-    [
-     "Read a flick from its last moment, and let a flick back cancel",
-     "https://github.com/emilkowalski/skills/commit/ee43e8acf468c18d5616cbab8860d5760ae11244"
-    ]
-   ]
-  }
- ],
+ "advice": [],
  "stack": [
   {
    "name": "Node.js",
@@ -2025,11 +1976,11 @@
    "url": "https://github.com/microsoft/vscode/releases/tag/1.151.1"
   }
  ],
- "toolkit_generated_at": "2026-12-30T17:08+05:30",
+ "toolkit_generated_at": "2026-12-31T09:30+05:30",
  "counts": {
-  "items": 93,
-  "new_today": 32,
-  "advice": 1
+  "items": 91,
+  "new_today": 2,
+  "advice": 0
  },
- "generated_at": "2026-12-30T17:41+05:30"
+ "generated_at": "2026-12-31T09:45+05:30"
 }
