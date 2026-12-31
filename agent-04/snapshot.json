@@ -109,6 +109,7 @@
   "claude_latest": "2.1.358",
   "broken": [],
   "items": [
+   "art:https://chaseai.io/blog/claude-code-expert-three-things",
    "rel:safishamsi/graphify:v0.9.139",
    "new:frankchu91/elemental-agent-skills",
    "rel:upstash/context7:@upstash/context7-mcp@4.9.21",
@@ -151,7 +152,6 @@
    "art:https://chaseai.io/blog/motion-design-fable-5-2-workflow",
    "art:https://chaseai.io/blog/claude-code-design-github-repos",
    "art:https://chaseai.io/blog/claude-10-new-features-anthropic",
-   "art:https://chaseai.io/blog/mcp-2-0-biggest-upgrade-skills-tasks-elicitation",
    "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0",
    "art:https://agentcraft.dev/en/blog/grill-me-skill-claude-code-test-2026-11/",
    "art:https://agentcraft.dev/en/blog/impeccable-emil-web-design-guidelines-2026-11/",

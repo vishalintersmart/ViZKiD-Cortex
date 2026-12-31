@@ -1,12 +1,32 @@
 {
- "generated_at": "2026-12-31T00:55+05:30",
+ "generated_at": "2026-12-31T16:10+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 51,
-  "new_today": 1,
+  "new_today": 2,
   "tools": 20
  },
  "updates": [
+  {
+   "id": "art:https://chaseai.io/blog/claude-code-expert-three-things",
+   "source": "chaseai",
+   "group": "Guides",
+   "label": "Chase AI",
+   "title": "How to Become a Claude Code Expert in 5 Minutes",
+   "url": "https://chaseai.io/blog/claude-code-expert-three-things",
+   "date": "2026-12-31",
+   "what": "You only need three things to go pro with Claude Code: prompting, skills, and outside tools. Here's exactly how each one works and how to set it up.",
+   "points": [
+    "What Setup Should You Use for Claude Code?",
+    "What Are the Three Things That Make You a Claude Code Expert?",
+    "How Should You Prompt Claude Code?",
+    "What Are Claude Skills and How Do You Use Them?",
+    "What Are Connectors, Plugins, CLIs, and MCPs in Claude?"
+   ],
+   "relevant": false,
+   "reviewed": false,
+   "first_seen": "2026-12-31"
+  },
   {
    "id": "rel:safishamsi/graphify:v0.9.139",
    "source": "rel:safishamsi/graphify",
@@ -36,7 +56,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 227,
+   "stars": 279,
    "first_seen": "2026-12-30"
   },
   {
@@ -450,7 +470,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 131,
+   "stars": 133,
    "first_seen": "2026-12-10"
   },
   {
@@ -480,7 +500,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 102,
+   "stars": 103,
    "first_seen": "2026-12-09"
   },
   {
@@ -495,7 +515,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1204,
+   "stars": 1208,
    "first_seen": "2026-12-09"
   },
   {
@@ -560,7 +580,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 86,
+   "stars": 87,
    "first_seen": "2026-12-04"
   },
   {
@@ -611,7 +631,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 183,
+   "stars": 202,
    "first_seen": "2026-12-02"
   },
   {
@@ -702,25 +722,6 @@
    "relevant": false,
    "reviewed": false,
    "first_seen": "2026-11-26"
-  },
-  {
-   "id": "art:https://chaseai.io/blog/mcp-2-0-biggest-upgrade-skills-tasks-elicitation",
-   "source": "chaseai",
-   "group": "Guides",
-   "label": "Chase AI",
-   "title": "MCP 2.0: The Biggest MCP Upgrade in Two Years",
-   "url": "https://chaseai.io/blog/mcp-2-0-biggest-upgrade-skills-tasks-elicitation",
-   "date": "2026-11-25",
-   "what": "A look at four changes to MCP, the way Claude connects to outside tools and services.",
-   "points": [
-    "The author describes servers that ship their own skills, long jobs that run in the background while Claude keeps working, and servers that ask you to confirm before a risky action such as deleting a repo.",
-    "The fourth, sending a file to a server without loading it into the chat, had not shipped when the article was written.",
-    "In the author's demo with GitHub's server, deleting a repo required typing its name. Background jobs were not shown.",
-    "This is one person's demo with no measurements and no link to official notes, and not every server supports all four. Check the official docs before relying on it."
-   ],
-   "relevant": false,
-   "reviewed": true,
-   "first_seen": "2026-11-25"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0",
@@ -957,8 +958,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 160999,
-   "pushed": "2026-12-30",
+   "stars": 161059,
+   "pushed": "2026-12-31",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -988,8 +989,8 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 133829,
-   "pushed": "2026-12-29",
+   "stars": 134417,
+   "pushed": "2026-12-31",
    "archived": false,
    "release": {
     "tag": "engine-v0.1.58",
@@ -1017,7 +1018,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 73822,
+   "stars": 73927,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1040,7 +1041,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 135403,
+   "stars": 135707,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1071,7 +1072,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 176517,
+   "stars": 177001,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1100,7 +1101,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1573,
+   "stars": 1574,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1119,7 +1120,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 149290,
+   "stars": 149601,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1142,8 +1143,8 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 132068,
-   "pushed": "2026-12-29",
+   "stars": 132126,
+   "pushed": "2026-12-31",
    "archived": false,
    "release": {
     "tag": "shadcn@4.24.1",
@@ -1167,7 +1168,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55568,
+   "stars": 55695,
    "pushed": "2026-12-29",
    "archived": false
   },
@@ -1189,7 +1190,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2682,
+   "stars": 2686,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1212,7 +1213,7 @@
     "emil-design-eng"
    ],
    "installed": true,
-   "stars": 69405,
+   "stars": 69559,
    "pushed": "2026-12-28",
    "archived": false
   },
@@ -1235,7 +1236,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 65009,
+   "stars": 65047,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1260,7 +1261,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16294,
+   "stars": 16298,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1287,7 +1288,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41688,
+   "stars": 41708,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1315,8 +1316,8 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67177,
-   "pushed": "2026-12-30",
+   "stars": 67196,
+   "pushed": "2026-12-31",
    "archived": false,
    "release": {
     "tag": "mcpb-v4.9.21",
@@ -1342,7 +1343,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36557,
+   "stars": 36579,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1370,7 +1371,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 213738,
+   "stars": 213907,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1393,8 +1394,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 160999,
-   "pushed": "2026-12-30",
+   "stars": 161059,
+   "pushed": "2026-12-31",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -1419,8 +1420,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 346015,
-   "pushed": "2026-12-30",
+   "stars": 346398,
+   "pushed": "2026-12-31",
    "archived": false,
    "release": {
     "tag": "v7.1.0",
@@ -1446,7 +1447,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 167080,
+   "stars": 167353,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
