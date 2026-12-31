@@ -1,12 +1,58 @@
 {
- "generated_at": "2026-12-31T16:10+05:30",
+ "generated_at": "2027-01-01T01:17+05:30",
  "reviewed": "2026-12-24",
  "counts": {
-  "updates": 51,
-  "new_today": 2,
+  "updates": 52,
+  "new_today": 3,
   "tools": 20
  },
  "updates": [
+  {
+   "id": "rel:upstash/context7:ctx7@0.13.10",
+   "source": "rel:upstash/context7",
+   "group": "Tools",
+   "label": "Context7",
+   "title": "Context7 ctx7@0.13.10",
+   "url": "https://github.com/upstash/context7/releases/tag/ctx7%400.13.10",
+   "date": "2026-12-31",
+   "what": "Fetches the current documentation for the library version you use.",
+   "points": [
+    "65ac339: `ctx7 setup --project` and `ctx7 remove --project` now resolve the target of a symbolic link the way the system does when they check that a path stays inside…",
+    "98a38b7: Library search results show each title and description on one line, also when the text contains line breaks."
+   ],
+   "relevant": true,
+   "first_seen": "2027-01-01"
+  },
+  {
+   "id": "new:yasirnoori/unslop-dashboard",
+   "source": "discover",
+   "group": "New tools",
+   "label": "yasirnoori/unslop-dashboard",
+   "title": "unslop-dashboard",
+   "url": "https://github.com/yasirnoori/unslop-dashboard",
+   "date": "2026-12-31",
+   "what": "A Claude skill that turns a vibecoded dashboard into one that looks designed.",
+   "points": [],
+   "relevant": false,
+   "reviewed": false,
+   "stars": 265,
+   "first_seen": "2027-01-01"
+  },
+  {
+   "id": "astro:https://astro.build/blog/whats-new-december-2026/",
+   "source": "astro",
+   "group": "Frameworks and web",
+   "label": "Astro blog",
+   "title": "What's new in Astro - December 2026",
+   "url": "https://astro.build/blog/whats-new-december-2026/",
+   "date": "2026-12-31",
+   "what": "News about Astro, the framework this site is built with.",
+   "points": [
+    "December 2026 - Astro 7.5, and more!"
+   ],
+   "relevant": false,
+   "first_seen": "2027-01-01"
+  },
   {
    "id": "art:https://chaseai.io/blog/claude-code-expert-three-things",
    "source": "chaseai",
@@ -56,25 +102,8 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 279,
+   "stars": 295,
    "first_seen": "2026-12-30"
-  },
-  {
-   "id": "rel:upstash/context7:@upstash/context7-mcp@4.9.21",
-   "source": "rel:upstash/context7",
-   "group": "Tools",
-   "label": "Context7",
-   "title": "Context7 @upstash/context7-mcp@4.9.21",
-   "url": "https://github.com/upstash/context7/releases/tag/%40upstash/context7-mcp%404.9.21",
-   "date": "2026-12-29",
-   "what": "Fetches the current documentation for the library version you use.",
-   "points": [
-    "0140d29: Add `query` to `get-upgrade-guide`: the tool returns only the changes that match it, or a short overview of the whole upgrade, instead of long pages.",
-    "0787f1a: The hosted instructions A/B test leaves out callers with experimental tools: they keep the instructions of those tools.",
-    "b7915d6: The hosted server can give an experimental tool to a percentage of the callers who did not turn on any. Each tool's percentage starts at 0."
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-29"
   },
   {
    "id": "rel:pbakaus/impeccable:ext-v1.5.8",
@@ -500,7 +529,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 103,
+   "stars": 105,
    "first_seen": "2026-12-09"
   },
   {
@@ -515,7 +544,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1208,
+   "stars": 1212,
    "first_seen": "2026-12-09"
   },
   {
@@ -618,21 +647,6 @@
    "relevant": false,
    "reviewed": true,
    "first_seen": "2026-12-03"
-  },
-  {
-   "id": "new:aaldrich29/gridfinity-workshop",
-   "source": "discover",
-   "group": "New tools",
-   "label": "aaldrich29/gridfinity-workshop",
-   "title": "gridfinity-workshop",
-   "url": "https://github.com/aaldrich29/gridfinity-workshop",
-   "date": "2026-12-02",
-   "what": "Claude skill + Claude Code plugin: design Gridfinity bins, baseplates and custom tool bins traced from a photo (OpenSCAD)",
-   "points": [],
-   "relevant": false,
-   "reviewed": false,
-   "stars": 202,
-   "first_seen": "2026-12-02"
   },
   {
    "id": "chrome-devtools-mcp:https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
@@ -958,7 +972,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 161059,
+   "stars": 161116,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -989,7 +1003,7 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 134417,
+   "stars": 134623,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -1018,7 +1032,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 73927,
+   "stars": 74007,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1041,7 +1055,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 135707,
+   "stars": 135873,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1072,7 +1086,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 177001,
+   "stars": 177274,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1101,7 +1115,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1574,
+   "stars": 1576,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1120,7 +1134,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 149601,
+   "stars": 149843,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1143,7 +1157,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 132126,
+   "stars": 132160,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -1168,7 +1182,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55695,
+   "stars": 55920,
    "pushed": "2026-12-29",
    "archived": false
   },
@@ -1190,7 +1204,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2686,
+   "stars": 2687,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1213,7 +1227,7 @@
     "emil-design-eng"
    ],
    "installed": true,
-   "stars": 69559,
+   "stars": 69672,
    "pushed": "2026-12-28",
    "archived": false
   },
@@ -1236,7 +1250,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 65047,
+   "stars": 65059,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1261,7 +1275,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16298,
+   "stars": 16302,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1288,7 +1302,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41708,
+   "stars": 41718,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1316,13 +1330,13 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67196,
+   "stars": 67213,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
-    "tag": "mcpb-v4.9.21",
-    "date": "2026-12-29",
-    "url": "https://github.com/upstash/context7/releases/tag/mcpb-v4.9.21"
+    "tag": "mcpb-v4.9.22",
+    "date": "2026-12-31",
+    "url": "https://github.com/upstash/context7/releases/tag/mcpb-v4.9.22"
    }
   },
   {
@@ -1343,7 +1357,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36579,
+   "stars": 36596,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1371,7 +1385,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 213907,
+   "stars": 214020,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1394,7 +1408,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 161059,
+   "stars": 161116,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -1420,7 +1434,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 346398,
+   "stars": 346538,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -1447,7 +1461,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 167353,
+   "stars": 167517,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1941,7 +1955,7 @@
    "id": "astro",
    "label": "Astro blog",
    "status": "ok",
-   "count": 193,
+   "count": 194,
    "url": "https://astro.build/rss.xml"
   },
   {
