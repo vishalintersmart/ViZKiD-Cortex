@@ -1,12 +1,29 @@
 {
- "generated_at": "2027-01-01T16:26+05:30",
+ "generated_at": "2027-01-02T01:15+05:30",
  "reviewed": "2026-12-24",
  "counts": {
-  "updates": 52,
-  "new_today": 4,
+  "updates": 50,
+  "new_today": 1,
   "tools": 20
  },
  "updates": [
+  {
+   "id": "rel:safishamsi/graphify:v0.9.140",
+   "source": "rel:safishamsi/graphify",
+   "group": "Tools",
+   "label": "Graphify",
+   "title": "Graphify v0.9.140",
+   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.140",
+   "date": "2027-01-01",
+   "what": "Builds a map of your code so Claude can find things faster.",
+   "points": [
+    "python A capitalized, unaliased `from pkg import CapMod` submodule import did not resolve `CapMod.run()` to the module, and a capitalized module reference in a dispatch…",
+    "swift A call made directly on a freshly constructed instance (`Service().fetch()`) bound only to the type, not to the method, so the call edge to `Service.fetch` was…",
+    "java A method that declared a local variable of some type and used it did not record a reference from the method to that type, so impact queries (\"which methods use…"
+   ],
+   "relevant": true,
+   "first_seen": "2027-01-02"
+  },
   {
    "id": "rel:pbakaus/impeccable:ext-v1.5.9",
    "source": "rel:pbakaus/impeccable",
@@ -52,7 +69,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 453,
+   "stars": 966,
    "first_seen": "2027-01-01"
   },
   {
@@ -91,23 +108,6 @@
    "first_seen": "2026-12-31"
   },
   {
-   "id": "rel:safishamsi/graphify:v0.9.139",
-   "source": "rel:safishamsi/graphify",
-   "group": "Tools",
-   "label": "Graphify",
-   "title": "Graphify v0.9.139",
-   "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.139",
-   "date": "2026-12-30",
-   "what": "Builds a map of your code so Claude can find things faster.",
-   "points": [
-    "python After the 0.9.138 fix that resolves a capitalized module alias (`import m as M; M.f()`), a later module-level `class` or `def` that rebinds the same name was…",
-    "extract A `new X()` whose class declared a static method named like the constructor (a JS/TS `static constructor()`) retargeted the construction edge onto that static…",
-    "php PHP method names are case-insensitive, so a constructor written `Construct` or `CONSTRUCT` was not matched as the constructor and a `new X()` edge was not…"
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-31"
-  },
-  {
    "id": "new:frankchu91/elemental-agent-skills",
    "source": "discover",
    "group": "New tools",
@@ -119,7 +119,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 311,
+   "stars": 327,
    "first_seen": "2026-12-30"
   },
   {
@@ -499,7 +499,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 133,
+   "stars": 134,
    "first_seen": "2026-12-10"
   },
   {
@@ -544,7 +544,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1216,
+   "stars": 1222,
    "first_seen": "2026-12-09"
   },
   {
@@ -847,36 +847,6 @@
    ],
    "relevant": true,
    "first_seen": "2026-11-18"
-  },
-  {
-   "id": "nextjs-blog:https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
-   "source": "nextjs-blog",
-   "group": "Frameworks and web",
-   "label": "Next.js blog",
-   "title": "How we're using AI to make Next.js more secure",
-   "url": "https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
-   "date": "2026-11-17",
-   "what": "News from the team behind Next.js.",
-   "points": [
-    "Why you're seeing more Next.js security advisories, and what we're doing about it."
-   ],
-   "relevant": false,
-   "first_seen": "2026-11-17"
-  },
-  {
-   "id": "chrome-blog:https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
-   "source": "chrome-blog",
-   "group": "Frameworks and web",
-   "label": "Chrome for Developers",
-   "title": "Build and import agent skills in Gemini in Chrome",
-   "url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
-   "date": "2026-11-17",
-   "what": "Chrome's news for web developers, filtered to AI topics.",
-   "points": [
-    "Learn how to build and import agent skills in Gemini in Chrome."
-   ],
-   "relevant": true,
-   "first_seen": "2026-11-17"
   }
  ],
  "starter": [
@@ -972,7 +942,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 161165,
+   "stars": 161194,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -1003,7 +973,7 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 134849,
+   "stars": 135043,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
@@ -1032,7 +1002,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 74104,
+   "stars": 74185,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1055,8 +1025,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 136077,
-   "pushed": "2026-12-28",
+   "stars": 136226,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
     "tag": "v2.6.0",
@@ -1086,8 +1056,8 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 177621,
-   "pushed": "2026-12-29",
+   "stars": 177865,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
     "tag": "v2.15.0",
@@ -1115,7 +1085,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1579,
+   "stars": 1582,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1134,7 +1104,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 150077,
+   "stars": 150247,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1157,7 +1127,7 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 132202,
+   "stars": 132241,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
@@ -1182,7 +1152,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 56079,
+   "stars": 56486,
    "pushed": "2027-01-01",
    "archived": false
   },
@@ -1227,9 +1197,14 @@
     "emil-design-eng"
    ],
    "installed": true,
-   "stars": 69784,
-   "pushed": "2026-12-28",
-   "archived": false
+   "stars": 69907,
+   "pushed": "2027-01-01",
+   "archived": false,
+   "release": {
+    "tag": "v2.1.0",
+    "date": "2027-01-01",
+    "url": "https://github.com/emilkowalski/skills/releases/tag/v2.1.0"
+   }
   },
   {
    "name": "Chrome DevTools MCP",
@@ -1250,7 +1225,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 65084,
+   "stars": 65114,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1275,7 +1250,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16307,
+   "stars": 16309,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1302,7 +1277,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41731,
+   "stars": 41742,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1330,7 +1305,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67231,
+   "stars": 67246,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
@@ -1357,7 +1332,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36613,
+   "stars": 36627,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1385,7 +1360,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 214148,
+   "stars": 214254,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1408,7 +1383,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 161165,
+   "stars": 161194,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -1434,7 +1409,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 346725,
+   "stars": 346914,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
@@ -1461,13 +1436,13 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 167749,
-   "pushed": "2026-12-30",
+   "stars": 167977,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
-    "tag": "v0.9.139",
-    "date": "2026-12-30",
-    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.139"
+    "tag": "v0.9.140",
+    "date": "2027-01-01",
+    "url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.140"
    }
   }
  ],
@@ -1892,7 +1867,7 @@
    "id": "emil-skills",
    "label": "emilkowalski/skills",
    "status": "ok",
-   "count": 11,
+   "count": 12,
    "url": "https://github.com/emilkowalski/skills/commits/main.atom"
   },
   {
