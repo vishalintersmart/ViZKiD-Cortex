@@ -1,12 +1,29 @@
 {
- "generated_at": "2027-01-01T01:17+05:30",
+ "generated_at": "2027-01-01T16:26+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 52,
-  "new_today": 3,
+  "new_today": 4,
   "tools": 20
  },
  "updates": [
+  {
+   "id": "rel:pbakaus/impeccable:ext-v1.5.9",
+   "source": "rel:pbakaus/impeccable",
+   "group": "Tools",
+   "label": "Impeccable",
+   "title": "Impeccable ext-v1.5.9",
+   "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.9",
+   "date": "2027-01-01",
+   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
+   "points": [
+    "Journeys work inside Claude artifacts. When your site is open in a Claude artifact, the artifact now loads during a Journey, and your persona can click, scroll and type…",
+    "Stuck says stuck. If nothing your persona tries works, the side panel says they got stuck, marks the steps that didn’t work, and tells you what to do.",
+    "A dropped connection is explained. If Chrome drops a Journey partway, the side panel says so, makes clear your site isn’t broken, and offers Try again and Write to us."
+   ],
+   "relevant": true,
+   "first_seen": "2027-01-01"
+  },
   {
    "id": "rel:upstash/context7:ctx7@0.13.10",
    "source": "rel:upstash/context7",
@@ -35,7 +52,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 265,
+   "stars": 453,
    "first_seen": "2027-01-01"
   },
   {
@@ -102,25 +119,8 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 295,
+   "stars": 311,
    "first_seen": "2026-12-30"
-  },
-  {
-   "id": "rel:pbakaus/impeccable:ext-v1.5.8",
-   "source": "rel:pbakaus/impeccable",
-   "group": "Tools",
-   "label": "Impeccable",
-   "title": "Impeccable ext-v1.5.8",
-   "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.8",
-   "date": "2026-12-28",
-   "what": "A set of design commands. It finds AI-looking patterns, improves what is there, and checks the result with `critique` and `audit`.",
-   "points": [
-    "Questions stay on a phone screen. When a phone-size Journey asks before deleting, paying or sending, a long question now wraps, with No, Yes and Stop in reach.",
-    "Clear where to answer. If a question is still too long for the page and the side panel is closed, the on-page pill tells you to click the Impeccable icon.",
-    "Long button labels show in the question. When a Journey asks about a button with a long label, the question shows its words instead of saying the page doesn’t name it."
-   ],
-   "relevant": true,
-   "first_seen": "2026-12-29"
   },
   {
    "id": "new:Aaaaq-as/quota-warmup",
@@ -529,7 +529,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 105,
+   "stars": 107,
    "first_seen": "2026-12-09"
   },
   {
@@ -544,7 +544,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1212,
+   "stars": 1216,
    "first_seen": "2026-12-09"
   },
   {
@@ -972,7 +972,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 161116,
+   "stars": 161165,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -1003,13 +1003,13 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 134623,
-   "pushed": "2026-12-31",
+   "stars": 134849,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
-    "tag": "engine-v0.1.58",
-    "date": "2026-12-29",
-    "url": "https://github.com/pbakaus/impeccable/releases/tag/engine-v0.1.58"
+    "tag": "ext-v1.5.9",
+    "date": "2027-01-01",
+    "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.9"
    }
   },
   {
@@ -1032,7 +1032,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 74007,
+   "stars": 74104,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1055,7 +1055,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 135873,
+   "stars": 136077,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1086,7 +1086,7 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 177274,
+   "stars": 177621,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1115,7 +1115,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1576,
+   "stars": 1579,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1134,7 +1134,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 149843,
+   "stars": 150077,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1157,8 +1157,8 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 132160,
-   "pushed": "2026-12-31",
+   "stars": 132202,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
     "tag": "shadcn@4.24.1",
@@ -1182,8 +1182,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 55920,
-   "pushed": "2026-12-29",
+   "stars": 56079,
+   "pushed": "2027-01-01",
    "archived": false
   },
   {
@@ -1204,7 +1204,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2687,
+   "stars": 2691,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1227,7 +1227,7 @@
     "emil-design-eng"
    ],
    "installed": true,
-   "stars": 69672,
+   "stars": 69784,
    "pushed": "2026-12-28",
    "archived": false
   },
@@ -1250,7 +1250,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 65059,
+   "stars": 65084,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1275,7 +1275,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16302,
+   "stars": 16307,
    "pushed": "2026-12-29",
    "archived": false,
    "release": {
@@ -1302,7 +1302,7 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41718,
+   "stars": 41731,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1330,8 +1330,8 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67213,
-   "pushed": "2026-12-31",
+   "stars": 67231,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
     "tag": "mcpb-v4.9.22",
@@ -1357,7 +1357,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36596,
+   "stars": 36613,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1385,7 +1385,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 214020,
+   "stars": 214148,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1408,7 +1408,7 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 161116,
+   "stars": 161165,
    "pushed": "2026-12-31",
    "archived": false,
    "release": {
@@ -1434,8 +1434,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 346538,
-   "pushed": "2026-12-31",
+   "stars": 346725,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
     "tag": "v7.1.0",
@@ -1461,7 +1461,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 167517,
+   "stars": 167749,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
