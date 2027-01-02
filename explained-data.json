@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T01:15+05:30",
+ "generated_at": "2027-01-02T15:42+05:30",
  "reviewed": "2026-12-24",
  "counts": {
   "updates": 50,
@@ -69,7 +69,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 966,
+   "stars": 1548,
    "first_seen": "2027-01-01"
   },
   {
@@ -119,7 +119,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 327,
+   "stars": 343,
    "first_seen": "2026-12-30"
   },
   {
@@ -544,7 +544,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 1222,
+   "stars": 1230,
    "first_seen": "2026-12-09"
   },
   {
@@ -609,7 +609,7 @@
    "points": [],
    "relevant": false,
    "reviewed": false,
-   "stars": 87,
+   "stars": 89,
    "first_seen": "2026-12-04"
   },
   {
@@ -942,8 +942,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
    "installed": true,
-   "stars": 161194,
-   "pushed": "2026-12-31",
+   "stars": 161239,
+   "pushed": "2027-01-02",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -973,13 +973,13 @@
     "impeccable"
    ],
    "installed": true,
-   "stars": 135043,
-   "pushed": "2027-01-01",
+   "stars": 135262,
+   "pushed": "2027-01-02",
    "archived": false,
    "release": {
-    "tag": "ext-v1.5.9",
+    "tag": "skill-v4.13.24",
     "date": "2027-01-01",
-    "url": "https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.9"
+    "url": "https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.24"
    }
   },
   {
@@ -1002,7 +1002,7 @@
     "hallmark"
    ],
    "installed": true,
-   "stars": 74185,
+   "stars": 74278,
    "pushed": "2026-11-11",
    "archived": false
   },
@@ -1025,8 +1025,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 136226,
-   "pushed": "2027-01-01",
+   "stars": 136422,
+   "pushed": "2027-01-02",
    "archived": false,
    "release": {
     "tag": "v2.6.0",
@@ -1056,8 +1056,8 @@
     "ui-ux-pro-max"
    ],
    "installed": true,
-   "stars": 177865,
-   "pushed": "2027-01-01",
+   "stars": 178226,
+   "pushed": "2027-01-02",
    "archived": false,
    "release": {
     "tag": "v2.15.0",
@@ -1085,7 +1085,7 @@
     "web-design-guidelines"
    ],
    "installed": true,
-   "stars": 1582,
+   "stars": 1585,
    "pushed": "2026-10-05",
    "archived": false
   },
@@ -1104,7 +1104,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 150247,
+   "stars": 150555,
    "pushed": "2026-12-21",
    "archived": false
   },
@@ -1127,13 +1127,13 @@
    ],
    "url": "https://ui.shadcn.com/docs/mcp",
    "installed": true,
-   "stars": 132241,
+   "stars": 132290,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
-    "tag": "shadcn@4.24.1",
-    "date": "2026-12-04",
-    "url": "https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.1"
+    "tag": "shadcn@4.24.2",
+    "date": "2027-01-01",
+    "url": "https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.2"
    }
   },
   {
@@ -1152,7 +1152,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 56486,
+   "stars": 57049,
    "pushed": "2027-01-01",
    "archived": false
   },
@@ -1174,7 +1174,7 @@
     "figma"
    ],
    "installed": true,
-   "stars": 2691,
+   "stars": 2694,
    "pushed": "2026-12-17",
    "archived": false
   },
@@ -1197,7 +1197,7 @@
     "emil-design-eng"
    ],
    "installed": true,
-   "stars": 69907,
+   "stars": 70026,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
@@ -1225,7 +1225,7 @@
     "chrome-devtools"
    ],
    "installed": true,
-   "stars": 65114,
+   "stars": 65148,
    "pushed": "2026-12-30",
    "archived": false,
    "release": {
@@ -1250,8 +1250,8 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 16309,
-   "pushed": "2026-12-29",
+   "stars": 16318,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
     "tag": "v0.1.27",
@@ -1277,8 +1277,8 @@
     "playwright"
    ],
    "installed": true,
-   "stars": 41742,
-   "pushed": "2026-12-28",
+   "stars": 41766,
+   "pushed": "2027-01-01",
    "archived": false,
    "release": {
     "tag": "v0.0.88",
@@ -1305,7 +1305,7 @@
     "context7"
    ],
    "installed": true,
-   "stars": 67246,
+   "stars": 67277,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
@@ -1332,7 +1332,7 @@
     "vercel-react-best-practices"
    ],
    "installed": true,
-   "stars": 36627,
+   "stars": 36646,
    "pushed": "2026-12-28",
    "archived": false,
    "release": {
@@ -1360,7 +1360,7 @@
    ],
    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
    "installed": false,
-   "stars": 214254,
+   "stars": 214396,
    "pushed": "2026-12-22",
    "archived": false
   },
@@ -1383,8 +1383,8 @@
    ],
    "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance",
    "installed": false,
-   "stars": 161194,
-   "pushed": "2026-12-31",
+   "stars": 161239,
+   "pushed": "2027-01-02",
    "archived": false,
    "release": {
     "tag": "v2.1.358",
@@ -1409,7 +1409,7 @@
    ],
    "match": [],
    "installed": false,
-   "stars": 346914,
+   "stars": 347150,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
@@ -1436,7 +1436,7 @@
     "graphify"
    ],
    "installed": true,
-   "stars": 167977,
+   "stars": 168336,
    "pushed": "2027-01-01",
    "archived": false,
    "release": {
